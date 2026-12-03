@@ -1651,6 +1651,7 @@ function loadState() {
   // 2026-12-03 1회성: 월~금 저녁 목록 끝에 '손닦고 얼굴 로션 바르기' 추가.
   // 이미 기록이 있는 기기에서도 보이게 하되, 한 번 넣은 뒤 설정에서 직접 지우면 다시 생기지 않는다.
   const alreadyMigrated = saved[EVENING_LOTION_FLAG] === true;
+  const progress = saved.progress && typeof saved.progress === "object" ? saved.progress : {};
   if (!alreadyMigrated) {
     EVENING_LOTION_DAYS.forEach(dayId => {
       const list = tasksByDay[dayId] && tasksByDay[dayId].evening;
@@ -1658,12 +1659,26 @@ function loadState() {
         list.push(EVENING_LOTION_TASK);
       }
     });
+    // 지난 날짜는 이미 다 해서 스티커를 받은 날이면 체크를 그대로 다 한 상태로 둔다.
+    // (오늘 이후는 새 항목이라 직접 체크해야 한다)
+    const todayStr = getTodayDateStr();
+    Object.keys(progress).forEach(dateStr => {
+      if (dateStr >= todayStr) return;
+      const p = progress[dateStr];
+      const dayId = getDayMetaForDate(dateStr).id;
+      if (EVENING_LOTION_DAYS.indexOf(dayId) === -1) return;
+      const list = tasksByDay[dayId] && tasksByDay[dayId].evening;
+      const done = p && p.eveningDone;
+      if (Array.isArray(list) && Array.isArray(done) && done.length > 0 && done.length < list.length && done.every(Boolean)) {
+        while (done.length < list.length) done.push(true);
+      }
+    });
   }
   const next = {
     childName: saved.childName || DEFAULT_DATA.childName,
     soundOn: typeof saved.soundOn === "boolean" ? saved.soundOn : true,
     tasksByDay,
-    progress: saved.progress && typeof saved.progress === "object" ? saved.progress : {}
+    progress
   };
   next[EVENING_LOTION_FLAG] = true;
   if (!alreadyMigrated) safeSet(STORAGE_KEY, next);
