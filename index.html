@@ -1503,18 +1503,23 @@ const DEFAULT_MORNING_TASKS = [
   "세수양치하고 로션 꼼꼼히 바르기🙋",
   "아침밥 먹고 유산균( 영어책 읽기)🍚"
 ];
+const EVENING_LOTION_TASK = "손닦고 얼굴 로션 바르기";
+const EVENING_LOTION_FLAG = "migratedEveningLotion20261203";
+const EVENING_LOTION_DAYS = ["mon", "tue", "wed", "thu", "fri"];
 const DEFAULT_EVENING_4 = [
   "나머지 숙제(디딤돌,기계)",
   "하루 한장 한자㊗️",
   "영어 북퀴즈 톡트리🔤",
-  "가방 챙기기🏫"
+  "가방 챙기기🏫",
+  EVENING_LOTION_TASK
 ];
 const DEFAULT_EVENING_TUE = [
   "나머지 숙제(디딤돌,기계)",
   "하루 한장 한자㊗️",
   "어휘가 문해력 강의듣기👨🏻‍💻",
   "영어 북퀴즈 톡트리🔤",
-  "가방 챙기기🏫"
+  "가방 챙기기🏫",
+  EVENING_LOTION_TASK
 ];
 const DEFAULT_EVENING_WEEKEND = [
   "나머지 숙제(디딤돌,기계)",
@@ -1554,7 +1559,8 @@ const DEFAULT_DATA = {
   childName: "오늘의 할 일",
   soundOn: true,
   tasksByDay: createDefaultTasksByDay(),
-  progress: {}
+  progress: {},
+  migratedEveningLotion20261203: true
 };
 
 function safeGet(key, fallback) {
@@ -1642,12 +1648,26 @@ function loadState() {
       }
     });
   }
-  return {
+  // 2026-12-03 1회성: 월~금 저녁 목록 끝에 '손닦고 얼굴 로션 바르기' 추가.
+  // 이미 기록이 있는 기기에서도 보이게 하되, 한 번 넣은 뒤 설정에서 직접 지우면 다시 생기지 않는다.
+  const alreadyMigrated = saved[EVENING_LOTION_FLAG] === true;
+  if (!alreadyMigrated) {
+    EVENING_LOTION_DAYS.forEach(dayId => {
+      const list = tasksByDay[dayId] && tasksByDay[dayId].evening;
+      if (Array.isArray(list) && list.indexOf(EVENING_LOTION_TASK) === -1) {
+        list.push(EVENING_LOTION_TASK);
+      }
+    });
+  }
+  const next = {
     childName: saved.childName || DEFAULT_DATA.childName,
     soundOn: typeof saved.soundOn === "boolean" ? saved.soundOn : true,
     tasksByDay,
     progress: saved.progress && typeof saved.progress === "object" ? saved.progress : {}
   };
+  next[EVENING_LOTION_FLAG] = true;
+  if (!alreadyMigrated) safeSet(STORAGE_KEY, next);
+  return next;
 }
 
 function getTasksForDate(dateStr, kind) {
@@ -2198,12 +2218,14 @@ function normalizeBackupState(raw) {
     });
   }
   const progress = (src.progress && typeof src.progress === "object") ? src.progress : {};
-  return {
+  const next = {
     childName: (typeof src.childName === "string" && src.childName.trim()) ? src.childName.trim() : (state.childName || DEFAULT_DATA.childName),
     soundOn: typeof src.soundOn === "boolean" ? src.soundOn : state.soundOn,
     tasksByDay,
     progress: JSON.parse(JSON.stringify(progress))
   };
+  if (src[EVENING_LOTION_FLAG] === true) next[EVENING_LOTION_FLAG] = true;
+  return next;
 }
 
 function makeBackupPayload() {
