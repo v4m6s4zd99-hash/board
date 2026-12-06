@@ -1505,21 +1505,22 @@ const DEFAULT_MORNING_TASKS = [
 ];
 const EVENING_LOTION_TASK = "손닦고 얼굴 로션 바르기";
 const EVENING_LOTION_FLAG = "migratedEveningLotion20261203";
+const EVENING_LOTION_TOP_FLAG = "migratedEveningLotionTop20261206";
 const EVENING_LOTION_DAYS = ["mon", "tue", "wed", "thu", "fri"];
 const DEFAULT_EVENING_4 = [
+  EVENING_LOTION_TASK,
   "나머지 숙제(디딤돌,기계)",
   "하루 한장 한자㊗️",
   "영어 북퀴즈 톡트리🔤",
-  "가방 챙기기🏫",
-  EVENING_LOTION_TASK
+  "가방 챙기기🏫"
 ];
 const DEFAULT_EVENING_TUE = [
+  EVENING_LOTION_TASK,
   "나머지 숙제(디딤돌,기계)",
   "하루 한장 한자㊗️",
   "어휘가 문해력 강의듣기👨🏻‍💻",
   "영어 북퀴즈 톡트리🔤",
-  "가방 챙기기🏫",
-  EVENING_LOTION_TASK
+  "가방 챙기기🏫"
 ];
 const DEFAULT_EVENING_WEEKEND = [
   "나머지 숙제(디딤돌,기계)",
@@ -1546,6 +1547,11 @@ function sameTaskList(a, b) {
   return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => v === b[i]);
 }
 
+// '손닦고 얼굴 로션 바르기' / '손닦고 얼굴로션 바르기' 처럼 띄어쓰기가 달라도 같은 항목으로 본다
+function isEveningLotionTask(v) {
+  return typeof v === "string" && v.replace(/\s+/g, "") === "손닦고얼굴로션바르기";
+}
+
 function createDefaultTasksByDay() {
   const out = {};
   ALL_DAY_META.forEach(d => {
@@ -1560,7 +1566,8 @@ const DEFAULT_DATA = {
   soundOn: true,
   tasksByDay: createDefaultTasksByDay(),
   progress: {},
-  migratedEveningLotion20261203: true
+  migratedEveningLotion20261203: true,
+  migratedEveningLotionTop20261206: true
 };
 
 function safeGet(key, fallback) {
@@ -1674,6 +1681,30 @@ function loadState() {
       }
     });
   }
+  // 2026-12-06 1회성: 월~금 저녁 목록 맨 위(첫 항목)로 '손닦고 얼굴 로션 바르기' 이동.
+  // 항목 순서만 바꾸고, 날짜별 체크 기록(eveningDone)도 같은 순서로 함께 옮겨 체크·스티커를 잃지 않게 한다.
+  const alreadyMovedTop = saved[EVENING_LOTION_TOP_FLAG] === true;
+  if (!alreadyMovedTop) {
+    EVENING_LOTION_DAYS.forEach(dayId => {
+      const list = tasksByDay[dayId] && tasksByDay[dayId].evening;
+      if (!Array.isArray(list)) return;
+      const idx = list.findIndex(isEveningLotionTask);
+      if (idx <= 0) return;
+      const oldList = list.slice();
+      const moved = list.splice(idx, 1)[0];
+      list.unshift(moved);
+      Object.keys(progress).forEach(dateStr => {
+        if (getDayMetaForDate(dateStr).id !== dayId) return;
+        const p = progress[dateStr];
+        const done = p && p.eveningDone;
+        if (!Array.isArray(done) || done.length !== oldList.length) return;
+        p.eveningDone = list.map(label => {
+          const oldIndex = oldList.indexOf(label);
+          return oldIndex === -1 ? false : done[oldIndex] === true;
+        });
+      });
+    });
+  }
   const next = {
     childName: saved.childName || DEFAULT_DATA.childName,
     soundOn: typeof saved.soundOn === "boolean" ? saved.soundOn : true,
@@ -1681,7 +1712,8 @@ function loadState() {
     progress
   };
   next[EVENING_LOTION_FLAG] = true;
-  if (!alreadyMigrated) safeSet(STORAGE_KEY, next);
+  next[EVENING_LOTION_TOP_FLAG] = true;
+  if (!alreadyMigrated || !alreadyMovedTop) safeSet(STORAGE_KEY, next);
   return next;
 }
 
