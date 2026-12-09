@@ -95,6 +95,7 @@ h1,h2,p,ol,ul{margin:0}
 .prg{
   font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+  flex:none;white-space:nowrap;
 }
 .mast-main{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}
 h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
@@ -102,15 +103,36 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
 .wlabel{display:block;font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.2em;color:var(--ink-3);margin-bottom:3px}
 .wnum{font-family:"Barlow Condensed",sans-serif;font-size:32px;font-weight:600;color:var(--accent);letter-spacing:.01em}
 
+/* ---------- level segment ---------- */
+.lvlseg{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:12px 0 0;padding:4px;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:13px;
+}
+.lvlseg button{
+  height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-family:"Barlow Condensed",sans-serif;font-size:14px;font-weight:600;letter-spacing:.16em;
+  color:var(--ink-3);transition:background .15s ease,color .15s ease;
+}
+.lvlseg button .sq{
+  font-family:"Barlow Condensed",sans-serif;font-size:10px;letter-spacing:.06em;
+  opacity:.55;text-transform:uppercase;
+}
+.lvlseg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:var(--shadow)}
+.lvlseg button[aria-pressed="true"] .sq{opacity:.7}
+
 /* ---------- stage ---------- */
-.stage{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
+.stage{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px;box-shadow:var(--shadow)}
 .weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:12px}
 .wk{
   height:20px;border-radius:5px;background:var(--surface-2);
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;justify-content:center;padding:0;
   font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;color:var(--ink-3);
 }
 .wk.on{background:var(--accent);color:var(--accent-ink)}
+.weeks.l2{gap:3px}
+.weeks.l2 .wk{height:32px;font-size:12px;border:1px solid var(--line);background:var(--surface)}
+.weeks.l2 .wk.sr{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.weeks.l2 .wk.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .stg{
   min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left;
@@ -130,6 +152,7 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
 .pill.hot{background:var(--accent-soft);color:var(--accent)}
 .pill.hot b{color:var(--accent)}
 .desc{margin-top:8px;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.desc b{color:var(--ink);font-weight:700}
 
 /* ---------- workout tabs ---------- */
 .wtabs{
@@ -141,18 +164,21 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
   border-bottom:1px solid var(--line);
 }
 .wtab{
-  flex:1;text-align:center;padding:9px 4px;border-radius:9px;border:1px solid var(--line);
+  flex:1;min-width:0;text-align:center;padding:8px 3px 7px;border-radius:9px;border:1px solid var(--line);
   background:var(--surface);
-  font-family:"Barlow Condensed",sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
-  color:var(--ink-2);
+  font-family:"Barlow Condensed",sans-serif;font-weight:600;letter-spacing:.06em;
+  color:var(--ink-2);line-height:1.1;
 }
+.wtab .wt{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtab .wd{display:block;font-size:10px;letter-spacing:.12em;opacity:.5;margin-top:2px;text-transform:uppercase}
 .wtab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.wtab[aria-pressed="true"] .wd{opacity:.65}
 
 /* ---------- workout head ---------- */
 .whead{margin:16px 0 12px}
 .whead-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .wname{font-family:"Barlow Condensed",sans-serif;font-size:21px;font-weight:600;letter-spacing:.11em}
-.wcount{font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink-3)}
+.wcount{font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:.06em;color:var(--ink-3);flex:none}
 .wcount b{font-size:16px;color:var(--accent);font-weight:600}
 .pbar{height:3px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin-top:8px}
 .pbar i{display:block;height:100%;width:0;border-radius:2px;background:var(--accent);transition:width .3s ease}
@@ -161,6 +187,7 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
 .ghost{
   font-size:12px;font-weight:600;color:var(--ink-2);
   border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--surface);
+  flex:none;
 }
 .ghost:active{background:var(--surface-2)}
 .ghost.danger{color:var(--accent);border-color:var(--accent)}
@@ -197,6 +224,11 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
 .ipanel h2 .badge-basic{margin-left:auto}
 .ipanel p{font-size:13px;line-height:1.6;color:var(--ink-2);margin-top:8px}
 .ipanel p b{color:var(--ink);font-weight:700}
+.ipanel p.nowline{
+  background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:7px 10px;
+  font-size:12.5px;font-weight:600;
+}
+.ipanel p.nowline b{color:var(--accent)}
 
 /* ---------- cards ---------- */
 .list{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
@@ -259,6 +291,7 @@ h1{font-size:26px;font-weight:800;letter-spacing:-.025em;line-height:1.16}
 }
 .alt{margin-top:7px;font-size:12px;line-height:1.5;color:var(--ink-3)}
 .alt b{color:var(--ink-2);font-weight:600}
+.alt.tip{margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink-2)}
 
 .sets{padding:2px 14px 0}
 .srow{
@@ -314,6 +347,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   display:inline-flex;align-items:center;gap:6px;
   font-size:12px;font-weight:600;color:var(--ink-2);
   border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:var(--surface);
+  white-space:nowrap;
 }
 .restbtn::before{
   content:"";width:0;height:0;border-left:6px solid var(--accent);
@@ -353,13 +387,13 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   font-family:"Barlow Condensed",sans-serif;font-size:25px;font-weight:600;letter-spacing:.04em;
   line-height:1.12;margin-top:1px;font-variant-numeric:tabular-nums;
 }
-.bar-btns{display:flex;align-items:center;gap:5px;flex:none}
+.bar-btns{display:flex;align-items:center;gap:4px;flex:none}
 .bbtn{
-  font-size:12px;font-weight:700;padding:8px 10px;border-radius:9px;
+  font-size:12px;font-weight:700;padding:8px 8px;border-radius:9px;
   background:rgba(255,255,255,.13);color:var(--bar-ink);white-space:nowrap;
 }
 .bbtn.primary{background:var(--accent);color:#fff}
-.bbtn.chip{padding:7px 8px;font-family:"Barlow Condensed",sans-serif;font-size:13px;letter-spacing:.04em}
+.bbtn.chip{padding:7px 6px;font-family:"Barlow Condensed",sans-serif;font-size:12.5px;letter-spacing:.03em}
 .bbtn.chip[aria-pressed="true"]{background:var(--bar-ink);color:#151517}
 .bar[data-mode="done"]{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 12px 34px -8px rgba(222,74,42,.6)}
 .bar[data-mode="done"] .bar-label{color:rgba(255,255,255,.75)}
@@ -371,6 +405,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 @media (display-mode: standalone){
   .page{padding-top:calc(18px + env(safe-area-inset-top))}
+  .lvlseg{margin-top:calc(12px + env(safe-area-inset-top))}
   .wtabs{padding-top:calc(13px + env(safe-area-inset-top))}
 }
 @media (prefers-reduced-motion: reduce){
@@ -384,17 +419,22 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
   <header class="mast">
     <div class="mast-top">
-      <span class="brand">Raybang Fitness<em>·</em>Level 1</span>
-      <span class="prg">8주 프로그램</span>
+      <span class="brand" id="brand">Raybang Fitness<em>·</em>Level 1</span>
+      <span class="prg" id="prg">8주 프로그램</span>
     </div>
     <div class="mast-main">
       <h1>나만의 운동 루틴</h1>
       <div class="weekblock">
-        <span class="wlabel">Week</span>
+        <span class="wlabel" id="weekLabel">Week</span>
         <span class="wnum" id="weekNum">1–2</span>
       </div>
     </div>
   </header>
+
+  <div class="lvlseg" id="lvlseg" role="group" aria-label="프로그램 선택">
+    <button type="button" data-level="1" aria-pressed="true">LEVEL 1</button>
+    <button type="button" data-level="2" aria-pressed="false">LEVEL 2</button>
+  </div>
 
   <section class="stage" aria-label="프로그램 단계">
     <div class="weeks" id="weeks" aria-hidden="true"></div>
@@ -430,30 +470,16 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
       <span>Day 6 · 유산소</span><span class="d"></span>
     </button>
     <button class="itog" type="button" id="togRest" aria-expanded="false" aria-controls="panelRest">
-      <span>쉬는 날 팁</span><span class="d"></span>
+      <span id="togRestLabel">쉬는 날 팁</span><span class="d"></span>
     </button>
   </div>
 
-  <div class="ipanel" id="panelCardio" hidden>
-    <h2>Day 6 · 유산소 <span class="badge-basic">기본 가이드</span></h2>
-    <p><b>20~40분</b> 걷기 · 자전거 · 가볍게 뛰기 중 오늘 몸에 편한 것 하나. 숨이 조금 차지만 옆사람과 대화는 되는 정도로.</p>
-    <p>근력 운동한 날보다 <b>가볍게</b>. 시작 5분·마무리 5분은 천천히 속도를 올리고 내리며 몸을 데우고 풀어 줍니다.</p>
-    <p>컨디션이 떨어졌거나 잠이 부족한 날은 유산소를 10~15분으로 줄이고 회복에 씁니다.</p>
-  </div>
-
-  <div class="ipanel" id="panelRest" hidden>
-    <h2>쉬는 날 · 회복 <span class="badge-basic">기본 가이드</span></h2>
-    <p>근육은 <b>쉬는 날 자랍니다.</b> 자는 시간 7~8시간을 먼저 챙기고, 단백질은 하루 세 끼에 나눠 넣어 주세요.</p>
-    <p>가벼운 걷기와 스트레칭은 회복을 돕습니다. 통증이 남은 부위는 그 부위만 쉬게 하고 다음 운동에서 무게를 낮춥니다.</p>
-    <p>다음 운동 전에 <b>이 앱의 지난 기록</b>을 보고 세트별 무게를 미리 정해 두면, 세트 사이에 고민하는 시간이 줄어듭니다.</p>
-  </div>
+  <div class="ipanel" id="panelCardio" hidden></div>
+  <div class="ipanel" id="panelRest" hidden></div>
 
   <main class="list" id="list"></main>
 
-  <footer class="foot">
-    <p><b>RIR</b>은 세트를 마쳤을 때 더 할 수 있었던 여유 횟수입니다. RIR 2 = 2회 더 할 수 있을 정도. 여유를 남기면 자세가 무너지지 않고 다음 세트도 같은 무게로 할 수 있습니다.</p>
-    <p style="margin-top:6px">레이방피트니스 Level 1 · 8주 프로그램. 가이드북 사진이 없던 동작은 <b>기본 가이드</b>로 표시했습니다.</p>
-  </footer>
+  <footer class="foot" id="foot"></footer>
 
 </div>
 
@@ -478,8 +504,10 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     sset: function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
   };
 
-  /* ============ 데이터 ============ */
-  var STAGES = [
+  /* ============================================================
+     데이터 · Level 1 (기존 프로그램 — 저장 키와 내용 그대로 유지)
+     ============================================================ */
+  var L1_STAGES = [
     { n:1, title:'자세 배우기', weeks:[1,2], sets:'2→3', rir:'RIR 3-4', rec:2,
       desc:'가벼운 무게로 동작 익히기 · 내 무게 찾기' },
     { n:2, title:'볼륨 적응', weeks:[3,4], sets:'3', rir:'RIR 2-3', rec:3,
@@ -499,7 +527,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     caution:'세트 도중 상체가 점점 일어서면 무게가 무겁다는 신호입니다.'
   };
 
-  var EX = {
+  var L1_EX = {
     A:[
       { id:'a-squat', tag:'하체 1', name:'덤벨 스쿼트', rest:90,
         cues:['덤벨을 어깨 위에 올리고 가슴을 편다','엉덩이를 뒤로 보내며 앉듯이 내려간다','발바닥 전체로 땅을 움켜쥐고 밀며 일어선다'],
@@ -572,108 +600,403 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     ]
   };
 
-  var WORKOUTS = [
+  var L1_WORKOUTS = [
     { key:'A', name:'Workout A' },
     { key:'B', name:'Workout B' },
     { key:'C', name:'Workout C' }
   ];
 
-  var ALL = {};
-  Object.keys(EX).forEach(function(k){
-    EX[k].forEach(function(e){ ALL[e.id] = e; });
-  });
+  /* ============================================================
+     데이터 · Level 2 (레이방피트니스 Level 2 가이드북 원문)
+     sets = 1·2·3·4·5-8주 세트 수
+     ============================================================ */
+  var L2_STAGES = [
+    { n:1, title:'적응', weeks:[1,2], rir:'RIR 2-3',
+      card:'새 운동 자세 익히기 · 2주차부터 일부 세트 증가',
+      desc:'새로 배우는 운동이 9가지입니다. 첫 주는 무게보다 자세와 내 무게 찾기에 집중합니다.' },
+    { n:2, title:'강도 UP', weeks:[3,4], rir:'RIR 2',
+      card:'플랭크 60초 · 크런치 15회 · 4주차 풀 오버·레터럴 4세트',
+      desc:'RIR 2로 내려가고 플랭크는 60초, 리버스 크런치는 15회가 됩니다. 기록표를 보며 반복 범위 위쪽을 채운 운동은 무게를 올립니다.' },
+    { n:3, title:'무게 올리기', weeks:[5,6], rir:'RIR 1-2',
+      card:'숄더·인클라인 프레스 4세트 · 리버스 크런치 템포',
+      desc:'숄더 프레스와 인클라인 프레스가 4세트가 되고, 리버스 크런치는 내릴 때 2~3초 천천히 진행합니다.' },
+    { n:4, title:'최고 기록', weeks:[7,8], rir:'RIR 1',
+      card:'코어 운동 추가 · 인터벌 · 8주차 마지막 세트 실패까지',
+      desc:'하체 A에 러시안 트위스트, 하체 B에 라잉 레그 레이즈가 추가되고 유산소는 인터벌이 됩니다. 8주차에는 각 날 첫 두 운동(하체 B는 스쿼트와 런지)의 마지막 세트를 실패 지점까지 진행합니다. 그 기록이 여러분의 Level 2 최고 기록입니다.' }
+  ];
+
+  var L2_EX = {
+    A:[
+      { id:'l2-a-bench', no:1, tag:'가슴', name:'덤벨 벤치 프레스', rest:90,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['벤치에 누워 어깨를 뒤로 모으고 가슴을 편다','팔꿈치 약 45°','가슴 옆까지 내렸다 밀어 올린다'],
+        caution:'덤벨을 위에서 서로 부딪치지 않습니다. 엉덩이가 벤치에서 뜨지 않게 합니다.',
+        alt:'덤벨 플로어 프레스 (바닥에 누워서)' },
+      { id:'l2-a-pullover', no:2, tag:'가슴', name:'덤벨 풀 오버', rest:60, fresh:true,
+        sets:[2,2,3,4,4,4,4,4],
+        cues:['덤벨 하나를 양손으로 감싸 가슴 위로','팔꿈치를 살짝 굽힌 채 고정','머리 뒤로 천천히 내렸다 가슴 위로 들어온다'],
+        caution:'허리가 들리면 발을 올립니다. 팔을 굽혔다 펴는 동작이 되지 않게, 팔꿈치 각도는 끝까지 그대로 둡니다.' },
+      { id:'l2-a-onearmrow', no:3, tag:'등', name:'원암 덤벨 로우', rest:90,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['한 손과 무릎을 벤치에','팔꿈치를 엉덩이 방향으로 당긴다','끝에서 등을 조인다'],
+        caution:'몸통을 비틀며 끌어올리지 않습니다.' },
+      { id:'l2-a-shoulderpress', no:4, tag:'어깨', name:'덤벨 숄더 프레스', rest:90,
+        sets:[3,3,3,3,4,4,4,4],
+        cues:['어깨 높이에서 시작','복부와 엉덩이에 힘','머리 위로 밀어 올린다'],
+        caution:'허리를 뒤로 꺾지 않습니다.' },
+      { id:'l2-a-fly', no:5, tag:'가슴', name:'덤벨 플라이', rest:60, fresh:true,
+        sets:[2,3,3,3,3,3,3,3],
+        cues:['팔꿈치를 살짝 굽혀 고정','큰 원을 그리듯 양옆으로 벌린다','가슴이 늘어나는 지점에서 다시 모은다'],
+        caution:'어깨 앞쪽이 찌릿하면 너무 깊게 내린 것입니다. 프레스보다 훨씬 가벼운 무게로 합니다.',
+        alt:'덤벨 플로어 플라이 (팔꿈치가 바닥에 닿는 지점까지)' },
+      { id:'l2-a-lateral', no:6, tag:'어깨', name:'사이드 레터럴 레이즈', rest:60,
+        sets:[3,3,3,4,4,4,4,4],
+        cues:['팔꿈치를 살짝 굽혀 고정','어깨 높이까지만','천천히 내린다'],
+        caution:'반동과 승모근이 일하지 않게 가벼운 덤벨로 합니다. (상체 B에서도 같은 방법)' },
+      { id:'l2-a-inclinecurl', no:7, tag:'팔', name:'인클라인 덤벨 컬', rest:60, fresh:true,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['벤치를 45~60°로 세우고 등을 기댄다','팔을 아래로 늘어뜨린 상태에서 시작','팔꿈치를 고정하고 들어 올린다'],
+        caution:'팔꿈치가 앞으로 나오면 이두 대신 어깨가 일합니다. 내릴 때 끝까지 펴 줍니다.',
+        alt:'스탠딩 덤벨 컬' }
+    ],
+    B:[
+      { id:'l2-b-goblet', no:8, tag:'하체', name:'고블렛 스쿼트', rest:120, fresh:true,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['덤벨 한쪽 끝을 양손으로 가슴 앞에','상체를 세운 채 팔꿈치가 무릎 안쪽을 지나도록 깊게 앉는다','발바닥 전체로 밀어 일어선다'],
+        caution:'덤벨이 가슴에서 떨어지면 상체가 숙여집니다. 뒤꿈치가 뜨면 발 간격을 조금 넓힙니다.' },
+      { id:'l2-b-deadlift', no:9, tag:'엉덩이', name:'덤벨 데드리프트', rest:90,
+        sets:[3,4,4,4,4,4,4,4],
+        cues:['가슴을 펴고 무릎은 살짝','엉덩이를 뒤로 보내며 덤벨을 다리 가까이','엉덩이를 앞으로 밀어 일어선다'],
+        caution:'등이 말리면 바로 멈춥니다. (하체 B에서도 같은 방법)' },
+      { id:'l2-b-reverselunge', no:10, tag:'하체', name:'덤벨 리버스 런지', rest:90,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['한 발을 뒤로 크게','앞 무릎은 발목 위','앞발 뒤꿈치로 밀어 돌아온다'],
+        caution:'균형이 흔들리면 무게를 낮춥니다.' },
+      { id:'l2-b-hipthrust', no:11, tag:'엉덩이', name:'덤벨 힙 쓰러스트', rest:90,
+        sets:[3,4,4,4,4,4,4,4],
+        cues:['등 상부를 벤치에','덤벨은 골반 위','뒤꿈치로 밀어 엉덩이를 들고 조인다'],
+        caution:'허리를 꺾어서 높이 올리지 않습니다.',
+        alt:'글루트 브릿지 (바닥에 누워 덤벨 얹어서)' },
+      { id:'l2-b-calf', no:12, tag:'종아리', name:'덤벨 스탠딩 카프 레이즈', rest:60,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['발 앞쪽으로 밀어 뒤꿈치를 최대한','위에서 1초 멈춤','천천히 내린다'],
+        caution:'계단 끝에서 하면 가동 범위가 더 커집니다. (하체 B에서도 같은 방법)' },
+      { id:'l2-b-plank', no:13, tag:'코어', name:'플랭크', rest:60, kind:'time',
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['팔꿈치를 어깨 아래','머리부터 발끝까지 일직선'],
+        caution:'플랭크는 엉덩이가 처지지 않게 합니다.' },
+      { id:'l2-b-russian', no:13, tag:'코어', name:'러시안 트위스트', rest:60, from:7,
+        sets:[0,0,0,0,0,0,2,3],
+        cues:['상체를 살짝 뒤로 기울이고','가슴째 좌우로 돌린다'],
+        caution:'러시안 트위스트는 팔만 흔들지 않게 합니다.' }
+    ],
+    C:[
+      { id:'l2-c-row', no:14, tag:'등', name:'체스트 서포트 덤벨 로우', rest:90, fresh:true,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['벤치를 30~45°로 세우고 가슴을 기대 엎드린다','팔을 늘어뜨린 상태에서 팔꿈치를 뒤로 당긴다','끝에서 등을 1초 조인다'],
+        caution:'가슴이 벤치에서 떨어질 만큼 반동을 쓰지 않습니다. 허리 부담 없이 등만 쓰는 게 이 운동의 장점입니다.',
+        alt:'벤트 오버 덤벨 로우' },
+      { id:'l2-c-inclinepress', no:15, tag:'가슴', name:'인클라인 덤벨 프레스', rest:90,
+        sets:[3,3,3,3,4,4,4,4],
+        cues:['벤치 30~45°','어깨를 뒤로 고정','윗가슴 옆까지 천천히 내린다'],
+        caution:'각도를 너무 세우면 어깨 운동이 됩니다.',
+        alt:'푸시업' },
+      { id:'l2-c-arnold', no:16, tag:'어깨', name:'시티드 아놀드 프레스', rest:90, fresh:true,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['손바닥이 나를 향한 채 앉아서 시작','밀어 올리면서 손목을 돌려 위에서는 손바닥이 정면','내릴 때 반대로 돌린다'],
+        caution:'회전과 밀기를 동시에, 천천히 진행합니다. 등받이에 등을 붙이고 허리를 꺾지 않습니다.',
+        alt:'스탠딩 아놀드 프레스' },
+      { id:'l2-c-reardelt', no:17, tag:'어깨', name:'덤벨 리어 델트 플라이', rest:60,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['벤트 오버 자세','팔꿈치 살짝 굽혀 고정','양옆으로 들어 후면 어깨를 조인다'],
+        caution:'가벼운 무게로 합니다. 날개뼈를 너무 모으면 등 운동이 됩니다.' },
+      { id:'l2-c-lateral', no:18, tag:'어깨', name:'사이드 레터럴 레이즈', rest:60,
+        sets:[3,3,3,4,4,4,4,4],
+        cues:['팔꿈치를 살짝 굽혀 고정','어깨 높이까지만','천천히 내린다'],
+        caution:'반동과 승모근이 일하지 않게 가벼운 덤벨로 합니다. (상체 B에서도 같은 방법)' },
+      { id:'l2-c-hammer', no:19, tag:'팔', name:'덤벨 해머 컬', rest:60, fresh:true,
+        sets:[2,3,3,3,3,3,3,3],
+        cues:['손바닥이 서로 마주 보게 덤벨을 잡는다','팔꿈치를 몸 옆에 고정','망치를 들듯 들어 올린다'],
+        caution:'몸을 흔들지 않습니다. 일반 컬보다 조금 무겁게 해도 됩니다.' },
+      { id:'l2-c-closegrip', no:20, tag:'팔', name:'클로즈 그립 프레스', rest:60, fresh:true,
+        sets:[2,3,3,3,3,3,3,3],
+        cues:['바닥(또는 벤치)에 누워 덤벨 두 개를 붙여 잡는다','팔꿈치를 몸통에 붙인 채 내린다','삼두로 밀어 올린다'],
+        caution:'팔꿈치가 양옆으로 벌어지면 가슴 운동이 됩니다. 덤벨이 서로 떨어지지 않게 계속 눌러 줍니다.' }
+    ],
+    D:[
+      { id:'l2-d-squat', no:20, tag:'하체', name:'덤벨 스쿼트', rest:120,
+        sets:[3,4,4,4,4,4,4,4],
+        cues:['덤벨을 어깨 위에 올리고 가슴을 편다','엉덩이를 뒤로 보내며 앉는다','발바닥 전체로 밀어 일어선다'],
+        caution:'무릎이 안쪽으로 모이지 않게 합니다.' },
+      { id:'l2-d-lunge', no:21, tag:'하체', name:'덤벨 런지', rest:90,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['한 발을 앞으로 크게','앞 무릎은 발목 위','뒷 무릎이 바닥에 닿기 직전까지'],
+        caution:'보폭이 짧으면 앞 무릎이 너무 나갑니다.' },
+      { id:'l2-d-deadlift', no:22, tag:'엉덩이', name:'덤벨 데드리프트', rest:90,
+        sets:[3,4,4,4,4,4,4,4],
+        cues:['가슴을 펴고 무릎은 살짝','엉덩이를 뒤로 보내며 덤벨을 다리 가까이','엉덩이를 앞으로 밀어 일어선다'],
+        caution:'등이 말리면 바로 멈춥니다. (하체 B에서도 같은 방법)' },
+      { id:'l2-d-bulgarian', no:23, tag:'하체', name:'불가리안 스플릿 스쿼트', rest:90, fresh:true,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['뒷발 발등을 벤치(소파, 의자)에 올린다','앞발은 벤치에서 한 걸음 반 앞','앞다리로 수직으로 내려갔다 올라온다'],
+        caution:'균형이 어려우면 덤벨 없이, 또는 한 손으로 벽을 잡고 시작합니다. 앞 무릎이 안쪽으로 모이지 않게 합니다.',
+        alt:'뒷발을 올릴 곳이 없으면 덤벨 리버스 런지' },
+      { id:'l2-d-calf', no:24, tag:'종아리', name:'덤벨 스탠딩 카프 레이즈', rest:60,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['발 앞쪽으로 밀어 뒤꿈치를 최대한','위에서 1초 멈춤','천천히 내린다'],
+        caution:'계단 끝에서 하면 가동 범위가 더 커집니다. (하체 B에서도 같은 방법)' },
+      { id:'l2-d-reversecrunch', no:25, tag:'코어', name:'리버스 크런치', rest:60,
+        sets:[3,3,3,3,3,3,3,3],
+        cues:['등 전체를 바닥에 누른다','무릎을 가슴 쪽으로 당기며 골반을 말아 올린다','5주차부터 내릴 때 2~3초'],
+        caution:'다리를 흔들어 반동으로 올리지 않습니다.' },
+      { id:'l2-d-legraise', no:26, tag:'코어', name:'라잉 레그 레이즈', rest:60, from:7, fresh:true,
+        sets:[0,0,0,0,0,0,2,3],
+        cues:['바닥에 누워 손은 엉덩이 옆','다리를 모아 곧게 편 채 천장 방향으로 들어 올린다','허리가 뜨기 직전까지 천천히 내린다'],
+        caution:'허리가 바닥에서 뜨면 범위를 줄이거나 무릎을 살짝 굽혀서 합니다.' }
+    ]
+  };
+
+  var L2_WORKOUTS = [
+    { key:'A', name:'상체 A', day:'Day 1', focus:'프레스 중심' },
+    { key:'B', name:'하체 A', day:'Day 2', focus:'스쿼트 중심' },
+    { key:'C', name:'상체 B', day:'Day 4', focus:'로우 중심' },
+    { key:'D', name:'하체 B', day:'Day 5', focus:'한 다리 운동 중심' }
+  ];
+
+  /* 8주차 마지막 세트를 실패 지점까지 진행하는 운동 (각 날 첫 두 운동) */
+  var L2_LASTSET = ['l2-a-bench','l2-a-pullover','l2-b-goblet','l2-b-deadlift','l2-c-row','l2-c-inclinepress','l2-d-squat','l2-d-lunge'];
+
+  /* ============ 패널 원문 ============ */
+  var L1_CARDIO =
+    '<h2>Day 6 · 유산소 <span class="badge-basic">기본 가이드</span></h2>'
+    + '<p><b>20~40분</b> 걷기 · 자전거 · 가볍게 뛰기 중 오늘 몸에 편한 것 하나. 숨이 조금 차지만 옆사람과 대화는 되는 정도로.</p>'
+    + '<p>근력 운동한 날보다 <b>가볍게</b>. 시작 5분·마무리 5분은 천천히 속도를 올리고 내리며 몸을 데우고 풀어 줍니다.</p>'
+    + '<p>컨디션이 떨어졌거나 잠이 부족한 날은 유산소를 10~15분으로 줄이고 회복에 씁니다.</p>';
+
+  var L1_REST =
+    '<h2>쉬는 날 · 회복 <span class="badge-basic">기본 가이드</span></h2>'
+    + '<p>근육은 <b>쉬는 날 자랍니다.</b> 자는 시간 7~8시간을 먼저 챙기고, 단백질은 하루 세 끼에 나눠 넣어 주세요.</p>'
+    + '<p>가벼운 걷기와 스트레칭은 회복을 돕습니다. 통증이 남은 부위는 그 부위만 쉬게 하고 다음 운동에서 무게를 낮춥니다.</p>'
+    + '<p>다음 운동 전에 <b>이 앱의 지난 기록</b>을 보고 세트별 무게를 미리 정해 두면, 세트 사이에 고민하는 시간이 줄어듭니다.</p>';
+
+  var L2_REST =
+    '<h2>Day 3 · 7 회복 <span class="badge-basic">Level 2 가이드</span></h2>'
+    + '<p><b>Day 3, 7은 회복.</b> 가벼운 산책이나 스트레칭은 좋습니다. 지방 감량이 목표라면 Day 3에 유산소를 추가해도 됩니다.</p>'
+    + '<p><b>휴식 시간도 프로그램의 일부입니다.</b> 특히 하체 날은 설정된 휴식 시간을 최대한 지켜 줍니다.</p>'
+    + '<p>8주는 2주씩 4단계입니다. 단계마다 RIR이 낮아지고, 앱이 세트 수를 자동으로 늘려 줍니다.</p>';
 
   /* ============ 상태 ============ */
-  function readStage(){
+  var level = store.get('workout_level') === '2' ? 2 : 1;
+
+  function readStage1(){
     var v = parseInt(store.get('workout_stage'), 10);
     if (!(v >= 1 && v <= 4)) v = 1;
     return v;
   }
-  var stageN = readStage();
-  var tab = (function(){
+  var stageN = readStage1();          /* Level 1 단계 */
+  var week = (function(){             /* Level 2 주차 */
+    var v = parseInt(store.get('workout_l2_week'), 10);
+    return (v >= 1 && v <= 8) ? v : 1;
+  })();
+
+  var tab1 = (function(){
     var t = store.sget('workout_tab');
     return (t === 'A' || t === 'B' || t === 'C') ? t : 'A';
   })();
-  var openIds = (function(){
-    try {
-      var arr = JSON.parse(store.sget('workout_open') || '[]');
-      return Array.isArray(arr) ? arr.filter(function(x){ return typeof x === 'string'; }) : [];
-    } catch(e){ return []; }
+  var tab2 = (function(){
+    var t = store.sget('workout_l2_tab');
+    return (t === 'A' || t === 'B' || t === 'C' || t === 'D') ? t : 'A';
   })();
 
-  function stageObj(){ return STAGES[stageN - 1]; }
-  function curWorkout(){ return WORKOUTS.filter(function(w){ return w.key === tab; })[0]; }
+  var panelOpen = { cardio:false, rest:false };
+
+  var ALL = {};
+  Object.keys(L1_EX).forEach(function(k){
+    L1_EX[k].forEach(function(e){ ALL[e.id] = e; });
+  });
+  Object.keys(L2_EX).forEach(function(k){
+    L2_EX[k].forEach(function(e){ ALL[e.id] = e; });
+  });
+
+  function stage1(){ return L1_STAGES[stageN - 1]; }
+  function stageOfWeek(w){ return Math.max(1, Math.min(4, Math.ceil(w / 2))); }
+  function stage2(){ return L2_STAGES[stageOfWeek(week) - 1]; }
+  function curTab(){ return level === 1 ? tab1 : tab2; }
+  function workouts(){ return level === 1 ? L1_WORKOUTS : L2_WORKOUTS; }
+  function curWorkout(){
+    var list = workouts();
+    return list.filter(function(w){ return w.key === curTab(); })[0] || list[0];
+  }
+
   function visibleEx(){
-    var s = stageObj();
-    return EX[tab].filter(function(e){
-      if (e.from && s.n < e.from) return false;
-      if (e.until && s.n > e.until) return false;
+    if (level === 1){
+      var s = stage1();
+      return L1_EX[tab1].filter(function(e){
+        if (e.from && s.n < e.from) return false;
+        if (e.until && s.n > e.until) return false;
+        return true;
+      });
+    }
+    return L2_EX[tab2].filter(function(e){
+      if (e.from && week < e.from) return false;
       return true;
     });
   }
-  function keyOf(exId, no, f){ return 'workout_ex_' + exId + '_s' + no + '_' + f; }
 
-  /* ============ 렌더: 단계 ============ */
+  function setsOf(ex){
+    if (level === 1) return stage1().rec;
+    return ex.sets[week - 1] || 3;
+  }
+
+  function keyOf(exId, no, f){
+    return (level === 1 ? 'workout_ex_' : 'workout_l2_ex_') + exId + '_s' + no + '_' + f;
+  }
+
+  function openKey(){ return level === 1 ? 'workout_open' : 'workout_l2_open'; }
+  function readOpen(){
+    try {
+      var arr = JSON.parse(store.sget(openKey()) || '[]');
+      return Array.isArray(arr) ? arr.filter(function(x){ return typeof x === 'string'; }) : [];
+    } catch(e){ return []; }
+  }
+  var openIds = readOpen();
+
+  /* ============ 엘리먼트 ============ */
+  var elBrand = document.getElementById('brand');
+  var elPrg = document.getElementById('prg');
+  var elLvl = document.getElementById('lvlseg');
   var elWeeks = document.getElementById('weeks');
   var elStages = document.getElementById('stages');
   var elBrief = document.getElementById('brief');
   var elDesc = document.getElementById('stageDesc');
   var elWeekNum = document.getElementById('weekNum');
-
-  function renderStage(){
-    var s = stageObj();
-    var html = '';
-    for (var w = 1; w <= 8; w++){
-      var on = (w >= s.weeks[0] && w <= s.weeks[1]) ? ' on' : '';
-      html += '<span class="wk' + on + '">' + w + '</span>';
-    }
-    elWeeks.innerHTML = html;
-
-    var sh = '';
-    for (var i = 0; i < STAGES.length; i++){
-      var st = STAGES[i];
-      var pressed = st.n === s.n ? 'true' : 'false';
-      sh += '<button class="stg" type="button" data-stage="' + st.n + '" aria-pressed="' + pressed + '">'
-          + '<span class="n">0' + st.n + '단계</span>'
-          + '<span class="t">' + st.title + '</span>'
-          + '<span class="w">' + st.weeks[0] + '–' + st.weeks[1] + '주차</span>'
-          + '</button>';
-    }
-    elStages.innerHTML = sh;
-
-    elBrief.innerHTML =
-      '<span class="pill">권장 세트 <b>' + s.sets + '</b></span>'
-      + '<span class="pill hot">' + s.rir + '</span>'
-      + (s.n >= 3 ? '<span class="pill">추가 운동 <b>+2</b></span>' : '');
-
-    elDesc.textContent = s.desc;
-    elWeekNum.textContent = s.weeks[0] + '–' + s.weeks[1];
-  }
-
-  /* ============ 렌더: 운동 탭 ============ */
+  var elWeekLabel = document.getElementById('weekLabel');
   var elTabs = document.getElementById('wtabs');
-  function renderTabs(){
-    var h = '';
-    for (var i = 0; i < WORKOUTS.length; i++){
-      var w = WORKOUTS[i];
-      h += '<button class="wtab" type="button" data-tab="' + w.key + '" aria-pressed="'
-         + (w.key === tab ? 'true' : 'false') + '">' + w.name + '</button>';
-    }
-    elTabs.innerHTML = h;
-  }
-
-  /* ============ 렌더: 카드 ============ */
   var elList = document.getElementById('list');
   var elWName = document.getElementById('wName');
   var elWMeta = document.getElementById('wMeta');
   var elPCount = document.getElementById('pcount');
   var elPTotal = document.getElementById('ptotal');
   var elPFill = document.getElementById('pfill');
+  var elFoot = document.getElementById('foot');
 
   function esc(v){
     return String(v == null ? '' : v).replace(/[&<>"]/g, function(c){
       return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
     });
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function restText(sec){ return sec >= 120 ? (sec / 60) + '분' : sec + '초'; }
+
+  /* ============ 렌더: 머리 ============ */
+  function renderMast(){
+    elBrand.innerHTML = 'Raybang Fitness<em>·</em>' + (level === 1 ? 'Level 1' : 'Level 2');
+    elPrg.textContent = level === 1 ? '8주 프로그램' : '8주 · 4단계';
+  }
+
+  function renderLvlSeg(){
+    var btns = elLvl.querySelectorAll('[data-level]');
+    for (var i = 0; i < btns.length; i++){
+      var lv = parseInt(btns[i].getAttribute('data-level'), 10);
+      btns[i].setAttribute('aria-pressed', lv === level ? 'true' : 'false');
+    }
+  }
+
+  /* ============ 렌더: 단계 / 주차 ============ */
+  function renderStage(){
+    var s, html = '', sh = '';
+
+    if (level === 1){
+      s = stage1();
+      elWeeks.className = 'weeks';
+      elWeeks.setAttribute('aria-hidden', 'true');
+      for (var w = 1; w <= 8; w++){
+        var on = (w >= s.weeks[0] && w <= s.weeks[1]) ? ' on' : '';
+        html += '<span class="wk' + on + '">' + w + '</span>';
+      }
+      elWeeks.innerHTML = html;
+
+      for (var i = 0; i < L1_STAGES.length; i++){
+        var st = L1_STAGES[i];
+        sh += '<button class="stg" type="button" data-stage="' + st.n + '" aria-pressed="' + (st.n === s.n) + '">'
+            + '<span class="n">0' + st.n + '단계</span>'
+            + '<span class="t">' + st.title + '</span>'
+            + '<span class="w">' + st.weeks[0] + '–' + st.weeks[1] + '주차</span>'
+            + '</button>';
+      }
+      elStages.innerHTML = sh;
+
+      elBrief.innerHTML =
+        '<span class="pill">권장 세트 <b>' + s.sets + '</b></span>'
+        + '<span class="pill hot">' + s.rir + '</span>'
+        + (s.n >= 3 ? '<span class="pill">추가 운동 <b>+2</b></span>' : '');
+
+      elDesc.textContent = s.desc;
+      elWeekNum.textContent = s.weeks[0] + '–' + s.weeks[1];
+      elWeekLabel.textContent = 'Week';
+
+      elFoot.innerHTML =
+        '<p><b>RIR</b>은 세트를 마쳤을 때 더 할 수 있었던 여유 횟수입니다. RIR 2 = 2회 더 할 수 있을 정도. 여유를 남기면 자세가 무너지지 않고 다음 세트도 같은 무게로 할 수 있습니다.</p>'
+        + '<p style="margin-top:6px">레이방피트니스 Level 1 · 8주 프로그램. 가이드북 사진이 없던 동작은 <b>기본 가이드</b>로 표시했습니다.</p>';
+      return;
+    }
+
+    /* ---- Level 2 ---- */
+    s = stage2();
+    elWeeks.className = 'weeks l2';
+    elWeeks.removeAttribute('aria-hidden');
+    for (var w2 = 1; w2 <= 8; w2++){
+      var inStage = (w2 >= s.weeks[0] && w2 <= s.weeks[1]);
+      var cur = (w2 === week);
+      html += '<button class="wk' + (inStage ? ' sr' : '') + (cur ? ' on' : '') + '" type="button"'
+            + ' data-week="' + w2 + '" aria-pressed="' + cur + '" aria-label="' + w2 + '주차">' + w2 + '</button>';
+    }
+    elWeeks.innerHTML = html;
+
+    for (var i2 = 0; i2 < L2_STAGES.length; i2++){
+      var st2 = L2_STAGES[i2];
+      sh += '<button class="stg" type="button" data-stage2="' + st2.n + '" aria-pressed="' + (st2.n === s.n) + '">'
+          + '<span class="n">0' + st2.n + '단계</span>'
+          + '<span class="t">' + st2.title + '</span>'
+          + '<span class="w">' + st2.weeks[0] + '–' + st2.weeks[1] + '주차</span>'
+          + '</button>';
+    }
+    elStages.innerHTML = sh;
+
+    elBrief.innerHTML =
+      '<span class="pill hot">' + s.rir + '</span>'
+      + '<span class="pill">휴식 <b>2 / 1:30 / 1분</b></span>'
+      + (week >= 7 ? '<span class="pill">코어 <b>+1</b></span>' : '');
+
+    elDesc.innerHTML = '<b>' + esc(s.card) + '</b> — ' + esc(s.desc);
+    elWeekNum.textContent = String(week);
+    elWeekLabel.textContent = 'Week';
+
+    elFoot.innerHTML =
+      '<p><b>RIR</b>은 세트를 마쳤을 때 더 할 수 있었던 여유 횟수입니다. RIR 2 = 2회 더 할 수 있을 정도. 여유를 남기면 자세가 무너지지 않고 다음 세트도 같은 무게로 할 수 있습니다.</p>'
+      + '<p style="margin-top:6px">레이방피트니스 Level 2 · 8주 프로그램. 표에 없는 운동은 8주 내내 세트 수가 같고, 7주차에 추가되는 코어 운동은 2세트로 시작해 8주차 3세트가 됩니다.</p>';
+  }
+
+  /* ============ 렌더: 운동 탭 ============ */
+  function renderTabs(){
+    var list = workouts(), h = '', t = curTab();
+    for (var i = 0; i < list.length; i++){
+      var w = list[i];
+      var pressed = w.key === t ? 'true' : 'false';
+      if (level === 1){
+        h += '<button class="wtab" type="button" data-tab="' + w.key + '" aria-pressed="' + pressed + '">' + w.name + '</button>';
+      } else {
+        h += '<button class="wtab" type="button" data-tab="' + w.key + '" aria-pressed="' + pressed + '">'
+           + '<span class="wt">' + w.name + '</span><span class="wd">' + w.day + '</span></button>';
+      }
+    }
+    elTabs.innerHTML = h;
+  }
+
+  /* ============ 렌더: 카드 ============ */
+  function repPlaceholder(ex){
+    if (ex.kind === 'time') return String(level === 2 && week >= 3 ? 60 : 30);
+    return '10';
   }
 
   function setRowHTML(ex, no, rec){
@@ -685,32 +1008,60 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     var done = store.get(kc) === '1';
     var extra = no > rec;
     var unit = ex.kind === 'time' ? '초' : '회';
-    var ph = ex.kind === 'time' ? '30' : '10';
     return '<div class="srow' + (extra ? ' extra' : '') + (done ? ' done' : '') + '" data-set="' + no + '" data-done="' + (done ? 1 : 0) + '">'
       + '<span class="setno">0' + no + '</span>'
       + '<label class="field"><input type="number" inputmode="decimal" step="0.5" min="0" '
       + 'value="' + esc(w) + '" placeholder="–" data-key="' + kw + '" aria-label="' + no + '세트 무게 kg"><span class="u">kg</span></label>'
       + '<span class="x">×</span>'
       + '<label class="field"><input type="number" inputmode="numeric" step="1" min="0" '
-      + 'value="' + esc(r) + '" placeholder="' + ph + '" data-key="' + kr + '" aria-label="' + no + '세트 ' + unit + '"><span class="u">' + unit + '</span></label>'
+      + 'value="' + esc(r) + '" placeholder="' + repPlaceholder(ex) + '" data-key="' + kr + '" aria-label="' + no + '세트 ' + unit + '"><span class="u">' + unit + '</span></label>'
       + '<button class="check" type="button" data-act="check" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + no + '세트 완료"></button>'
       + '</div>';
   }
 
+  function tipFor(ex){
+    if (level === 1) return null;
+    var t = [];
+    if (ex.id === 'l2-b-plank' && week >= 3) t.push('3-4주(2단계)부터 60초를 채웁니다.');
+    if (ex.id === 'l2-d-reversecrunch'){
+      if (week >= 5) t.push('5주차부터 내릴 때 2~3초 천천히 내립니다.');
+      else if (week >= 3) t.push('3-4주는 15회가 목표입니다.');
+    }
+    if (week === 8 && L2_LASTSET.indexOf(ex.id) >= 0){
+      t.push('8주차: 이 운동의 마지막 세트는 실패 지점까지 진행합니다.');
+    }
+    return t.length ? t.join(' ') : null;
+  }
+
   function cardHTML(ex){
-    var rec = stageObj().rec;
+    var rec = setsOf(ex);
     var open = openIds.indexOf(ex.id) >= 0;
     var cues = '';
     for (var i = 0; i < ex.cues.length; i++){
       cues += '<li>' + esc(ex.cues[i]) + '</li>';
     }
     var rows = '';
-    for (var n = 1; n <= 4; n++) rows += setRowHTML(ex, n, rec);
+    var maxRow = Math.max(4, rec);
+    for (var n = 1; n <= maxRow; n++) rows += setRowHTML(ex, n, rec);
 
     var chips = '';
-    if (ex.from) chips += '<span class="chip-new">5주차+</span>';
-    if (ex.basic) chips += '<span class="chip-basic">기본</span>';
+    if (level === 1){
+      if (ex.from) chips += '<span class="chip-new">5주차+</span>';
+      if (ex.basic) chips += '<span class="chip-basic">기본</span>';
+    } else {
+      if (ex.fresh) chips += '<span class="chip-new">NEW</span>';
+      if (ex.from === 7) chips += '<span class="chip-new">7주차+</span>';
+    }
     if (ex.kind === 'time') chips += '<span class="chip-time">시간</span>';
+
+    var badge = '';
+    if (level === 1){
+      if (ex.basic) badge = '<span class="badge-basic">기본 가이드</span>';
+    } else {
+      badge = '<span class="badge-basic">가이드 ' + ex.no + '번</span>';
+    }
+
+    var tip = tipFor(ex);
 
     return '<article class="card" data-ex="' + ex.id + '">'
       + '<button class="card-head" type="button" data-act="head" aria-expanded="' + (open ? 'true' : 'false') + '">'
@@ -721,19 +1072,26 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
       + '</button>'
       + '<div class="guide-wrap' + (open ? ' open' : '') + '"><div class="guide-inner">'
         + '<div class="guide-body">'
-          + '<div class="gh">자세 가이드' + (ex.basic ? '<span class="badge-basic">기본 가이드</span>' : '') + '</div>'
+          + '<div class="gh">자세 가이드' + badge + '</div>'
           + '<ol class="cues">' + cues + '</ol>'
           + '<div class="caution"><b>주의</b>' + esc(ex.caution) + '</div>'
           + (ex.alt ? '<div class="alt"><b>대체 ·</b> ' + esc(ex.alt) + '</div>' : '')
+          + (tip ? '<div class="alt tip"><b>주차 팁 ·</b> ' + esc(tip) + '</div>' : '')
         + '</div>'
       + '</div></div>'
       + '<div class="sets">' + rows + '</div>'
       + '<div class="card-foot">'
         + '<span class="recsets">권장 ' + rec + '세트</span>'
         + (ex.kind === 'time' ? '<button class="holdbtn" type="button" data-act="hold">수행 타이머</button>' : '')
-        + '<button class="restbtn" type="button" data-act="rest">휴식 ' + ex.rest + '초</button>'
+        + '<button class="restbtn" type="button" data-act="rest">휴식 ' + restText(ex.rest) + '</button>'
       + '</div>'
     + '</article>';
+  }
+
+  function totalSets(exs){
+    var t = 0;
+    for (var i = 0; i < exs.length; i++) t += setsOf(exs[i]);
+    return t;
   }
 
   function renderWorkout(){
@@ -744,17 +1102,21 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     elList.innerHTML = h;
 
     elWName.textContent = w.name;
-    elWMeta.textContent = exs.length + '개 운동 · 권장 ' + (exs.length * stageObj().rec) + '세트';
+    if (level === 1){
+      elWMeta.textContent = exs.length + '개 운동 · 권장 ' + (exs.length * stage1().rec) + '세트';
+    } else {
+      elWMeta.textContent = w.day + ' · ' + w.focus + ' · ' + exs.length + '개 운동 · 총 ' + totalSets(exs) + '세트';
+    }
     updateProgress();
   }
 
   function updateProgress(){
-    var s = stageObj();
     var exs = visibleEx();
-    var total = exs.length * s.rec;
-    var done = 0;
+    var total = 0, done = 0;
     for (var i = 0; i < exs.length; i++){
-      for (var n = 1; n <= s.rec; n++){
+      var rec = setsOf(exs[i]);
+      total += rec;
+      for (var n = 1; n <= rec; n++){
         if (store.get(keyOf(exs[i].id, n, 'c')) === '1') done++;
       }
     }
@@ -763,13 +1125,41 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     elPFill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
   }
 
+  /* ============ 렌더: 안내 패널 ============ */
+  function l2CardioHTML(){
+    var line;
+    if (week >= 7){
+      line = '이번 주 <b>' + week + '주차</b> → 인터벌 24분 (걷기 2분 + 조깅 1분 × 8)';
+    } else {
+      var min = week <= 2 ? 30 : (week <= 4 ? 35 : 40);
+      line = '이번 주 <b>' + week + '주차</b> → Zone 2 · ' + min + '분';
+    }
+    return '<h2>Day 6 · 유산소 <span class="badge-basic">Level 2 가이드</span></h2>'
+      + '<p><b>Zone 2</b>, 즉 대화는 되고 노래는 안 되는 강도로 진행합니다.</p>'
+      + '<p>1-2주 <b>30분</b> → 3-4주 <b>35분</b> → 5-6주 <b>40분</b>.</p>'
+      + '<p><b>7-8주는 인터벌:</b> 걷기 2분 + 조깅 1분을 8번 반복합니다(총 24분). 조깅이 어렵다면 빠르게 걷기 또는 경사 걷기로 바꿔도 괜찮습니다.</p>'
+      + '<p class="nowline">' + line + '</p>';
+  }
+
+  function renderPanels(){
+    var c = document.getElementById('panelCardio');
+    var r = document.getElementById('panelRest');
+    c.innerHTML = level === 1 ? L1_CARDIO : l2CardioHTML();
+    r.innerHTML = level === 1 ? L1_REST : L2_REST;
+    c.hidden = !panelOpen.cardio;
+    r.hidden = !panelOpen.rest;
+    document.getElementById('togCardio').setAttribute('aria-expanded', panelOpen.cardio ? 'true' : 'false');
+    document.getElementById('togRest').setAttribute('aria-expanded', panelOpen.rest ? 'true' : 'false');
+    document.getElementById('togRestLabel').textContent = level === 1 ? '쉬는 날 팁' : 'Day 3·7 회복';
+  }
+
   /* ============ 타이머 ============ */
   var bar = document.getElementById('bar');
   var barLabel = document.getElementById('barLabel');
   var barTime = document.getElementById('barTime');
   var barBtns = document.getElementById('barBtns');
 
-  var T = { mode:'idle', endAt:0, startAt:0, preset:90, exId:null, setNo:null };
+  var T = { mode:'idle', endAt:0, startAt:0, preset:90, exId:null, setNo:null, label:'', target:0, hit:false };
   var tickId = null;
   var audioCtx = null;
 
@@ -825,7 +1215,9 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
       }
       barTime.textContent = fmt(Math.ceil(left));
     } else if (T.mode === 'hold'){
-      barTime.textContent = fmt(Math.floor((Date.now() - T.startAt) / 1000));
+      var el = Math.floor((Date.now() - T.startAt) / 1000);
+      barTime.textContent = fmt(el);
+      if (T.target && !T.hit && el >= T.target){ T.hit = true; beep(); }
     }
   }
 
@@ -857,7 +1249,9 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     T.startAt = Date.now();
     T.exId = ex.id;
     T.setNo = target;
-    barLabel.innerHTML = '<b>수행 중 · ' + esc(ex.name) + ' · ' + target + '세트</b>';
+    T.target = (level === 2 && ex.kind === 'time') ? (week >= 3 ? 60 : 30) : 0;
+    T.hit = false;
+    barLabel.innerHTML = '<b>수행 중 · ' + esc(ex.name) + ' · ' + target + '세트' + (T.target ? ' · 목표 ' + T.target + '초' : '') + '</b>';
     barTime.textContent = '00:00';
     ensureTick();
     paintBar();
@@ -865,6 +1259,9 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
   function stopTimer(){
     T.mode = 'idle';
+    T.exId = null;
+    T.setNo = null;
+    T.target = 0;
     stopTick();
     paintBar();
   }
@@ -890,6 +1287,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
       barBtns.innerHTML =
         '<button class="bbtn chip" type="button" data-bar="60" aria-pressed="' + (T.preset === 60) + '">60초</button>'
         + '<button class="bbtn chip" type="button" data-bar="90" aria-pressed="' + (T.preset === 90) + '">90초</button>'
+        + '<button class="bbtn chip" type="button" data-bar="120" aria-pressed="' + (T.preset === 120) + '">2분</button>'
         + '<button class="bbtn primary" type="button" data-bar="start">시작</button>';
     } else if (T.mode === 'rest'){
       barBtns.innerHTML =
@@ -913,7 +1311,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     if (!b) return;
     var act = b.getAttribute('data-bar');
 
-    if (act === '60' || act === '90'){
+    if (act === '60' || act === '90' || act === '120'){
       T.preset = parseInt(act, 10);
       paintBar();
       return;
@@ -978,7 +1376,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
       head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
       var tip = head.querySelector('.htip');
       if (tip) tip.textContent = isOpen ? '접기' : '자세 가이드';
-      store.sset('workout_open', JSON.stringify(openIds));
+      store.sset(openKey(), JSON.stringify(openIds));
       return;
     }
 
@@ -1016,27 +1414,65 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     if (v === '') store.del(k); else store.set(k, v);
   });
 
-  /* ============ 탭 / 단계 ============ */
+  /* ============ 탭 / 단계 / 주차 ============ */
   elTabs.addEventListener('click', function(e){
     var b = e.target.closest('[data-tab]');
     if (!b) return;
     var t = b.getAttribute('data-tab');
-    if (t === tab) return;
-    tab = t;
-    store.sset('workout_tab', tab);
+    if (t === curTab()) return;
+    if (level === 1){ tab1 = t; store.sset('workout_tab', t); }
+    else { tab2 = t; store.sset('workout_l2_tab', t); }
     renderTabs();
     renderWorkout();
   });
 
   elStages.addEventListener('click', function(e){
-    var b = e.target.closest('[data-stage]');
+    var b = e.target.closest('[data-stage],[data-stage2]');
     if (!b) return;
-    var n = parseInt(b.getAttribute('data-stage'), 10);
-    if (!(n >= 1 && n <= 4) || n === stageN) return;
-    stageN = n;
-    store.set('workout_stage', String(n));
+    if (b.hasAttribute('data-stage')){
+      var n = parseInt(b.getAttribute('data-stage'), 10);
+      if (!(n >= 1 && n <= 4) || n === stageN) return;
+      stageN = n;
+      store.set('workout_stage', String(n));
+    } else {
+      var n2 = parseInt(b.getAttribute('data-stage2'), 10);
+      if (!(n2 >= 1 && n2 <= 4)) return;
+      var targetWeek = L2_STAGES[n2 - 1].weeks[0];
+      if (targetWeek === week) return;
+      week = targetWeek;
+      store.set('workout_l2_week', String(week));
+    }
     renderStage();
     renderWorkout();
+    renderPanels();
+  });
+
+  elWeeks.addEventListener('click', function(e){
+    if (level === 1) return;
+    var b = e.target.closest('[data-week]');
+    if (!b) return;
+    var w = parseInt(b.getAttribute('data-week'), 10);
+    if (!(w >= 1 && w <= 8) || w === week) return;
+    week = w;
+    store.set('workout_l2_week', String(week));
+    renderStage();
+    renderWorkout();
+    renderPanels();
+  });
+
+  /* ============ 레벨 전환 ============ */
+  elLvl.addEventListener('click', function(e){
+    var b = e.target.closest('[data-level]');
+    if (!b) return;
+    var lv = b.getAttribute('data-level') === '2' ? 2 : 1;
+    if (lv === level) return;
+    level = lv;
+    store.set('workout_level', String(lv));
+    openIds = readOpen();
+    stopTimer();
+    T.preset = 90;
+    paintBar();
+    renderAll();
   });
 
   /* ============ 초기화(체크만) ============ */
@@ -1054,7 +1490,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     if (act === 'ok'){
       var exs = visibleEx();
       for (var i = 0; i < exs.length; i++){
-        for (var n = 1; n <= 4; n++) store.del(keyOf(exs[i].id, n, 'c'));
+        for (var n = 1; n <= Math.max(4, setsOf(exs[i])); n++) store.del(keyOf(exs[i].id, n, 'c'));
       }
       resetBox.hidden = true;
       renderWorkout();
@@ -1063,24 +1499,30 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
     }
   });
 
-  /* ============ 유산소 / 쉬는 날 ============ */
-  function bindToggle(btnId, panelId){
+  /* ============ 유산소 / 회복 ============ */
+  function bindToggle(btnId, key){
     var b = document.getElementById(btnId);
-    var p = document.getElementById(panelId);
-    if (!b || !p) return;
+    if (!b) return;
     b.addEventListener('click', function(){
-      var open = p.hidden;
-      p.hidden = !open;
-      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panelOpen[key] = !panelOpen[key];
+      renderPanels();
     });
   }
-  bindToggle('togCardio', 'panelCardio');
-  bindToggle('togRest', 'panelRest');
+  bindToggle('togCardio', 'cardio');
+  bindToggle('togRest', 'rest');
 
   /* ============ 시작 ============ */
-  renderStage();
-  renderTabs();
-  renderWorkout();
+  function renderAll(){
+    renderMast();
+    renderLvlSeg();
+    renderStage();
+    renderTabs();
+    renderWorkout();
+    renderPanels();
+    resetBox.hidden = true;
+  }
+
+  renderAll();
   paintBar();
 
   // 화면이 다시 보일 때 남은 시간을 바로 맞춘다
