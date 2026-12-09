@@ -137,7 +137,7 @@ input{font-family:inherit;color:inherit}
 .plate-txt span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
 .hero-side{flex:1;min-width:0}
 .target-lbl{display:flex;align-items:baseline;gap:8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600}
-.editlink{margin-left:auto;font-family:"Pretendard",sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--tomato);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.locktag{margin-left:auto;font-family:"Pretendard",sans-serif;font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--olive);background:var(--olive-soft);border:1px solid var(--line);border-radius:99px;padding:1px 7px}
 .target-k{font-family:"Hahmlet",serif;font-size:25px;font-weight:700;letter-spacing:-.02em;margin:2px 0 1px}
 .target-k em{font-family:"JetBrains Mono",monospace;font-size:15px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:0}
 .target-meta{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -162,6 +162,7 @@ input{font-family:inherit;color:inherit}
 .preset:active{transform:scale(.985)}
 .preset b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
 .preset span{display:block;margin-top:2px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+.preset .mm{margin-top:3px;font-size:10px;letter-spacing:-.03em}
 .preset.on{background:var(--tomato-soft);border-color:var(--tomato)}
 .preset.on span{color:var(--tomato)}
 
@@ -338,28 +339,13 @@ input{font-family:inherit;color:inherit}
 .tipcard li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--olive)}
 
 /* ---------- guide ---------- */
-.ctl{margin-bottom:14px}
-.ctl:last-child{margin-bottom:0}
-.ctl-lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600;margin-bottom:7px}
-.seg{display:flex;background:var(--paper-2);border-radius:12px;padding:3px;gap:3px}
-.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-2);transition:background .15s}
-.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(40,30,18,.12)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{
-  padding:7px 13px;border-radius:99px;border:1px solid var(--line);
-  font-size:13px;font-weight:600;color:var(--ink-2);background:var(--card);
-}
-.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.result{
-  margin-top:15px;padding:15px;border-radius:15px;background:var(--paper-2);
-  display:flex;align-items:center;gap:14px;
-}
-.result .rk{font-family:"Hahmlet",serif;font-size:29px;font-weight:700;letter-spacing:-.02em;line-height:1}
-.result .rk em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:12px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0}
-.result .rmeta{font-size:12px;line-height:1.5;color:var(--ink-2)}
-.result .rmeta b{color:var(--ink)}
-.result .rnote{margin-left:auto;text-align:right;font-size:11px;color:var(--ink-3);line-height:1.45}
-.result .rnote b{display:block;font-family:"JetBrains Mono",monospace;font-size:19px;color:var(--tomato);font-weight:600}
+.fixrow{display:flex;align-items:center;gap:14px;padding:15px;border-radius:15px;background:var(--paper-2)}
+.fixrow .fk{font-family:"Hahmlet",serif;font-size:33px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.fixrow .fk em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:12px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.fixrow .fm{font-size:12px;line-height:1.55;color:var(--ink-2)}
+.fixrow .fm b{color:var(--ink)}
+.tcap{font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 7px}
+.tcap.on{color:var(--tomato)}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{
   text-align:right;padding:0 4px 7px;font-weight:600;font-size:10.5px;letter-spacing:.06em;
@@ -476,11 +462,11 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
           <div class="plate-txt"><b id="plateKcal">0</b><span>담은 kcal</span></div>
         </div>
         <div class="hero-side">
-          <div class="target-lbl">오늘의 목표<button class="editlink" data-act="tab" data-k="guide">바꾸기</button></div>
-          <div class="target-k"><span id="targetK">2,050</span><em>kcal</em></div>
-          <div class="target-meta" id="targetMeta">남성 70kg · 감량 · 하루 3끼</div>
+          <div class="target-lbl">오늘의 목표<span class="locktag">고정</span></div>
+          <div class="target-k"><span id="targetK">1,450</span><em>kcal</em></div>
+          <div class="target-meta" id="targetMeta">여성 50kg · 감량 · 하루 2~3끼</div>
           <div class="gauge"><i id="gaugeFill" style="width:0%"></i></div>
-          <div class="gauge-lbl"><span><b id="sumK">0</b> / <span id="targetK2">2,050</span></span><span id="pctTxt">0%</span></div>
+          <div class="gauge-lbl"><span><b id="sumK">0</b> / <span id="targetK2">1,450</span></span><span id="pctTxt">0%</span></div>
           <div class="diffline" id="diffTxt">아직 비어 있음</div>
         </div>
       </div>
@@ -502,7 +488,8 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
 
     <div class="sechead"><span class="num">04</span><h2>구성 예시 한 번에 담기</h2><span>가이드 4쪽</span></div>
     <div class="presets" id="presets"></div>
-    <p class="hint">가이드북의 대표 예시 네 가지입니다. 누르면 끼니가 그대로 채워지고 목표 칼로리도 함께 맞춰집니다.</p>
+    <p class="hint">여성 50kg · 감량(1,450kcal) 기준 맞춤 예시입니다. 누르면 끼니가 그대로 채워지고, 담은 합계가 목표와 비교되어 표시됩니다.</p>
+    <p class="hint">2끼 조합은 1,400~1,455kcal로 1,450kcal에 맞췄고, 3끼 조합(23 · 3 · 22번, 1,655kcal)은 하루를 3끼로 나눠 먹는 날을 위한 예시라 조금 넉넉합니다.</p>
 
     <div class="sechead"><span class="num">01</span><h2>오늘의 식단</h2><span>끼니별로 담기</span></div>
     <div class="card slots" id="slots"></div>
@@ -566,44 +553,20 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
   <!-- ============ 4. 가이드 ============ -->
   <section class="panel" data-panel="guide">
     <div class="card">
-      <div class="sechead" style="margin:0 0 12px"><span class="num">02</span><h2 style="font-size:16px">하루 섭취 칼로리</h2></div>
+      <div class="sechead" style="margin:0 0 12px"><span class="num">02</span><h2 style="font-size:16px">하루 섭취 칼로리</h2><span>고정 목표</span></div>
 
-      <div class="ctl">
-        <div class="ctl-lbl">성별</div>
-        <div class="seg" id="segGender">
-          <button data-act="gender" data-v="m" aria-pressed="true">남성</button>
-          <button data-act="gender" data-v="f" aria-pressed="false">여성</button>
-        </div>
+      <div class="fixrow">
+        <div class="fk"><span class="mono">1,450</span><em>kcal</em></div>
+        <div class="fm"><b>여성 50kg · 감량</b><br>하루 2~3끼 · 주 3~5회 운동 기준</div>
       </div>
 
-      <div class="ctl">
-        <div class="ctl-lbl">체중</div>
-        <div class="chips" id="chipsWeight"></div>
-      </div>
-
-      <div class="ctl">
-        <div class="ctl-lbl">목표</div>
-        <div class="seg" id="segGoal">
-          <button data-act="goal" data-v="loss" aria-pressed="true">감량</button>
-          <button data-act="goal" data-v="keep" aria-pressed="false">유지</button>
-        </div>
-      </div>
-
-      <div class="ctl">
-        <div class="ctl-lbl">활동량</div>
-        <div class="seg" id="segAct">
-          <button data-act="act" data-v="norm" aria-pressed="true">주 3~5회 운동</button>
-          <button data-act="act" data-v="low" aria-pressed="false">거의 안 함 −300</button>
-        </div>
-      </div>
-
-      <div class="result" id="guideResult"></div>
+      <p class="note">이 앱의 목표는 <b>여성 50kg · 감량 1,450kcal</b> 하나로 고정해 두었습니다. 성별·체중을 골라 바꾸는 대신, 아래 표의 다른 값은 참고로만 보여 줍니다.</p>
     </div>
 
-    <div class="sechead"><span class="num">03</span><h2>표로 보기</h2><span>주 3~5회 운동 기준</span></div>
-    <div class="card">
-      <table id="guideTable"></table>
-      <p class="note">
+    <div class="sechead"><span class="num">03</span><h2>표로 보기</h2><span>참고용</span></div>
+    <div class="card" id="guideTable"></div>
+    <div class="card" style="margin-top:10px">
+      <p class="note" style="margin-top:0">
         <b>감량은 유지 칼로리의 80%입니다.</b> 남성은 90kg, 여성은 80kg에서 상한을 두었으며, 체중이 그보다 많아도 마지막 줄을 기준으로 잡으세요.
         운동을 거의 하지 않는다면 표에서 300kcal를 빼고 잡습니다.
       </p>
@@ -888,16 +851,19 @@ var SGROUPS = [
 
 /* 칼로리 가이드 — 가이드 4쪽 */
 var ROWS = {m:[60,70,80,90], f:[50,60,70,80]};
+/* 목표 고정 — 여성 50kg · 감량 (가이드 4쪽) */
+var FIXED = {g:'f', w:50, goal:'loss', kcal:1450, meals:'2~3'};
+/* 가이드 4쪽 표 — 참고용 */
 var KCAL = {
   m:{60:{loss:1900,keep:2350}, 70:{loss:2050,keep:2550}, 80:{loss:2200,keep:2750}, 90:{loss:2350,keep:2900}},
   f:{50:{loss:1450,keep:1800}, 60:{loss:1600,keep:2050}, 70:{loss:1750,keep:2200}, 80:{loss:1900,keep:2400}}
 };
-/* 가이드 4쪽 식단 구성 예시 */
+/* 구성 예시 — 여성 50kg · 감량 1,450kcal에 맞춘 24가지 레시피 조합 */
 var PRESETS = [
-  {id:'p1', t:'남성 70kg · 감량', k:2050, meals:3, g:'m', w:70, goal:'loss', slots:{b:[1], l:[9], d:[13], s:[]}},
-  {id:'p2', t:'여성 60kg · 유지', k:2050, meals:3, g:'f', w:60, goal:'keep', slots:{b:[3], l:[14], d:[18], s:[]}},
-  {id:'p3', t:'남성 80kg · 유지', k:2750, meals:4, g:'m', w:80, goal:'keep', slots:{b:[5], l:[13], d:[17], s:[24]}},
-  {id:'p4', t:'여성 60kg · 감량', k:1600, meals:3, g:'f', w:60, goal:'loss', slots:{b:[23], l:[4], d:[], s:[22]}}
+  {id:'p1', t:'닭가슴살 · 계란 2끼', ks:[4, 18], slots:{b:[], l:[4], d:[18], s:[]}},
+  {id:'p2', t:'계란 · 닭허벅지 2끼', ks:[19, 18], slots:{b:[], l:[19], d:[18], s:[]}},
+  {id:'p3', t:'닭허벅지 · 우둔살 2끼', ks:[5, 17], slots:{b:[], l:[5], d:[17], s:[]}},
+  {id:'p4', t:'요거트 · 오트 3끼', ks:[23, 3, 22], slots:{b:[23], l:[3], d:[22], s:[]}}
 ];
 
 var SLOTS = [{k:'b', n:'아침'}, {k:'l', n:'점심'}, {k:'d', n:'저녁'}, {k:'s', n:'간식'}];
@@ -931,12 +897,6 @@ var state = {
   plan: {
     b: get('pl.b', []), l: get('pl.l', []), d: get('pl.d', []), s: get('pl.s', [])
   },
-  guide: {
-    g: get('guide.g', 'm'),
-    w: get('guide.w', 70),
-    goal: get('guide.goal', 'loss'),
-    act: get('guide.act', 'norm')
-  },
   filter: sget('filter', 'all'),
   q: sget('q', ''),
   open: sget('open', []),
@@ -964,20 +924,13 @@ function catOf(k){
   return CATS[0];
 }
 function guideKcal(){
-  var g = state.guide;
-  var row = KCAL[g.g][g.w] || KCAL[g.g][ROWS[g.g][0]];
-  var v = row[g.goal];
-  if(g.act === 'low') v -= 300;
-  return v;
+  return FIXED.kcal;
 }
 function guideMeals(){
-  return Math.max(3, Math.round(guideKcal() / 650));
+  return FIXED.meals;
 }
 function guideLabel(){
-  var g = state.guide;
-  var wl = (g.g === 'm' && g.w === 90) || (g.g === 'f' && g.w === 80) ? g.w + 'kg 이상' : g.w + 'kg';
-  return (g.g === 'm' ? '남성' : '여성') + ' ' + wl + ' · ' + (g.goal === 'loss' ? '감량' : '유지')
-        + (g.act === 'low' ? ' · 활동 적음' : '');
+  return '여성 ' + FIXED.w + 'kg · 감량';
 }
 
 function toast(msg){
@@ -1048,8 +1001,7 @@ function renderPlan(){
     var id = el.getAttribute('data-p');
     var p = null;
     PRESETS.forEach(function(x){ if(x.id === id) p = x; });
-    var on = p && state.guide.g === p.g && state.guide.w === p.w && state.guide.goal === p.goal
-             && JSON.stringify(state.plan) === JSON.stringify(p.slots);
+    var on = p && JSON.stringify(state.plan) === JSON.stringify(p.slots);
     el.classList.toggle('on', !!on);
   });
 
@@ -1090,9 +1042,16 @@ function savePlan(){
 function renderPresets(){
   var host = document.getElementById('presets');
   host.innerHTML = PRESETS.map(function(p){
+    var t = {k:0, c:0, p:0, f:0, n:0};
+    p.ks.forEach(function(id){
+      var d = BY_ID[id];
+      if(!d) return;
+      t.k += d.k; t.c += d.c; t.p += d.p; t.f += d.f; t.n++;
+    });
     return '<button class="preset" data-act="preset" data-p="' + p.id + '">'
          + '<b>' + esc(p.t) + '</b>'
-         + '<span>' + fmt(p.k) + ' kcal · ' + p.meals + '끼</span></button>';
+         + '<span>' + p.ks.join(' + ') + '번 · ' + fmt(t.k) + ' kcal</span>'
+         + '<span class="mm">탄 ' + t.c + ' · 단 ' + t.p + ' · 지 ' + t.f + '</span></button>';
   }).join('');
 }
 
@@ -1388,46 +1347,23 @@ function renderShopList(){
    탭 4 — 가이드
    ============================================================ */
 function renderGuide(){
-  var g = state.guide;
+  function tbl(gender){
+    var rows = ROWS[gender];
+    var h = '<table><thead><tr><th>' + (gender === 'm' ? '남성' : '여성') + ' 체중</th><th>감량</th><th>유지</th></tr></thead><tbody>';
+    rows.forEach(function(w){
+      var lab = (gender === 'm' && w === 90) || (gender === 'f' && w === 80) ? w + 'kg 이상' : w + 'kg';
+      var on = (gender === FIXED.g && w === FIXED.w);
+      h += '<tr' + (on ? ' class="on"' : '') + '><td>' + lab
+         + (on ? ' <span style="font-size:10px;font-weight:600;color:var(--tomato)">고정</span>' : '') + '</td>'
+         + '<td class="mono' + (on ? ' hl' : '') + '">' + fmt(KCAL[gender][w].loss) + '</td>'
+         + '<td class="mono">' + fmt(KCAL[gender][w].keep) + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
 
-  document.querySelectorAll('#segGender button').forEach(function(b){
-    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.g);
-  });
-  document.querySelectorAll('#segGoal button').forEach(function(b){
-    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.goal);
-  });
-  document.querySelectorAll('#segAct button').forEach(function(b){
-    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.act);
-  });
-
-  var chipHost = document.getElementById('chipsWeight');
-  chipHost.innerHTML = ROWS[g.g].map(function(w){
-    var lbl = (g.g === 'm' && w === 90) || (g.g === 'f' && w === 80) ? w + 'kg↑' : w + 'kg';
-    return '<button class="chip" data-act="weight" data-v="' + w + '" aria-pressed="' + (g.w === w) + '">' + lbl + '</button>';
-  }).join('');
-
-  var kcal = guideKcal();
-  var meals = guideMeals();
-  var base = KCAL[g.g][g.w][g.goal];
-  document.getElementById('guideResult').innerHTML =
-      '<div><div class="rk"><span class="mono">' + fmt(kcal) + '</span><em>kcal</em></div>'
-    + '<div class="rmeta">' + esc(guideLabel()) + '<br>' + (g.act === 'low'
-        ? '주 3~5회 기준 ' + fmt(base) + ' − 300kcal'
-        : '주 3~5회 운동 기준') + '</div></div>'
-    + '<div class="rnote">하루 식단<b>' + meals + '끼</b></div>';
-
-  /* 칼로리 표 */
-  var rows = ROWS[g.g];
-  var h = '<thead><tr><th>' + (g.g === 'm' ? '남성' : '여성') + ' 체중</th><th>감량</th><th>유지</th></tr></thead><tbody>';
-  rows.forEach(function(w){
-    var lab = (g.g === 'm' && w === 90) || (g.g === 'f' && w === 80) ? w + 'kg 이상' : w + 'kg';
-    var on = (w === g.w);
-    h += '<tr' + (on ? ' class="on"' : '') + '><td>' + lab + '</td>'
-      + '<td class="mono' + (on && g.goal === 'loss' ? ' hl' : '') + '">' + fmt(KCAL[g.g][w].loss) + '</td>'
-      + '<td class="mono' + (on && g.goal === 'keep' ? ' hl' : '') + '">' + fmt(KCAL[g.g][w].keep) + '</td></tr>';
-  });
-  h += '</tbody>';
-  document.getElementById('guideTable').innerHTML = h;
+  document.getElementById('guideTable').innerHTML =
+      '<p class="tcap on">여성 · 이 앱의 고정 목표</p>' + tbl('f')
+    + '<p class="tcap" style="margin-top:18px">남성 · 참고</p>' + tbl('m');
 }
 
 /* ============================================================
@@ -1551,10 +1487,8 @@ document.addEventListener('click', function(e){
     PRESETS.forEach(function(x){ if(x.id === pid) p = x; });
     if(!p) return;
     state.plan = {b:p.slots.b.slice(), l:p.slots.l.slice(), d:p.slots.d.slice(), s:p.slots.s.slice()};
-    state.guide.g = p.g; state.guide.w = p.w; state.guide.goal = p.goal; state.guide.act = 'norm';
     savePlan();
-    set('guide.g', p.g); set('guide.w', p.w); set('guide.goal', p.goal); set('guide.act', 'norm');
-    renderPlan(); renderGuide(); renderShopList();
+    renderPlan(); renderShopList();
     toast(p.t + ' 식단을 담았어요');
     return;
   }
@@ -1618,34 +1552,6 @@ document.addEventListener('click', function(e){
     buildShop().forEach(function(o){ set('chk.' + o.name, false); });
     renderShopList();
     toast('체크를 지웠어요');
-    return;
-  }
-
-  if(act === 'gender'){
-    var gv = el.getAttribute('data-v');
-    if(state.guide.g === gv) return;
-    state.guide.g = gv;
-    state.guide.w = ROWS[gv][1];
-    set('guide.g', gv); set('guide.w', state.guide.w);
-    renderGuide(); renderPlan();
-    return;
-  }
-  if(act === 'weight'){
-    state.guide.w = parseInt(el.getAttribute('data-v'), 10);
-    set('guide.w', state.guide.w);
-    renderGuide(); renderPlan();
-    return;
-  }
-  if(act === 'goal'){
-    state.guide.goal = el.getAttribute('data-v');
-    set('guide.goal', state.guide.goal);
-    renderGuide(); renderPlan();
-    return;
-  }
-  if(act === 'act'){
-    state.guide.act = el.getAttribute('data-v');
-    set('guide.act', state.guide.act);
-    renderGuide(); renderPlan();
     return;
   }
 });
