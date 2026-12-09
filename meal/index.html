@@ -153,19 +153,6 @@ input{font-family:inherit;color:inherit}
 .macro b{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:600;letter-spacing:-.02em}
 .macro b i{font-style:normal;font-size:10.5px;color:var(--ink-3);margin-left:1px}
 
-/* ---------- presets ---------- */
-.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.preset{
-  text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);
-  padding:10px 11px;transition:transform .12s ease,background .15s ease;
-}
-.preset:active{transform:scale(.985)}
-.preset b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
-.preset span{display:block;margin-top:2px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
-.preset .mm{margin-top:3px;font-size:10px;letter-spacing:-.03em}
-.preset.on{background:var(--tomato-soft);border-color:var(--tomato)}
-.preset.on span{color:var(--tomato)}
-
 /* ---------- plan: slots ---------- */
 .slots{padding:2px 16px 6px}
 .slot + .slot{border-top:1px solid var(--line)}
@@ -485,11 +472,6 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
         </div>
       </div>
     </div>
-
-    <div class="sechead"><span class="num">04</span><h2>구성 예시 한 번에 담기</h2><span>가이드 4쪽</span></div>
-    <div class="presets" id="presets"></div>
-    <p class="hint">여성 50kg · 감량(1,450kcal) 기준 맞춤 예시입니다. 누르면 끼니가 그대로 채워지고, 담은 합계가 목표와 비교되어 표시됩니다.</p>
-    <p class="hint">2끼 조합은 1,400~1,455kcal로 1,450kcal에 맞췄고, 3끼 조합(23 · 3 · 22번, 1,655kcal)은 하루를 3끼로 나눠 먹는 날을 위한 예시라 조금 넉넉합니다.</p>
 
     <div class="sechead"><span class="num">01</span><h2>오늘의 식단</h2><span>끼니별로 담기</span></div>
     <div class="card slots" id="slots"></div>
@@ -858,13 +840,6 @@ var KCAL = {
   m:{60:{loss:1900,keep:2350}, 70:{loss:2050,keep:2550}, 80:{loss:2200,keep:2750}, 90:{loss:2350,keep:2900}},
   f:{50:{loss:1450,keep:1800}, 60:{loss:1600,keep:2050}, 70:{loss:1750,keep:2200}, 80:{loss:1900,keep:2400}}
 };
-/* 구성 예시 — 여성 50kg · 감량 1,450kcal에 맞춘 24가지 레시피 조합 */
-var PRESETS = [
-  {id:'p1', t:'닭가슴살 · 계란 2끼', ks:[4, 18], slots:{b:[], l:[4], d:[18], s:[]}},
-  {id:'p2', t:'계란 · 닭허벅지 2끼', ks:[19, 18], slots:{b:[], l:[19], d:[18], s:[]}},
-  {id:'p3', t:'닭허벅지 · 우둔살 2끼', ks:[5, 17], slots:{b:[], l:[5], d:[17], s:[]}},
-  {id:'p4', t:'요거트 · 오트 3끼', ks:[23, 3, 22], slots:{b:[23], l:[3], d:[22], s:[]}}
-];
 
 var SLOTS = [{k:'b', n:'아침'}, {k:'l', n:'점심'}, {k:'d', n:'저녁'}, {k:'s', n:'간식'}];
 var SLOT_NAME = {b:'아침', l:'점심', d:'저녁', s:'간식'};
@@ -996,15 +971,6 @@ function renderPlan(){
     plate.style.background = 'conic-gradient(var(--carb) 0 ' + a.toFixed(2) + '%, var(--prot) ' + a.toFixed(2) + '% ' + b.toFixed(2) + '%, var(--fat) ' + b.toFixed(2) + '% 100%)';
   }
 
-  /* 프리셋 활성 표시 */
-  document.querySelectorAll('#presets .preset').forEach(function(el){
-    var id = el.getAttribute('data-p');
-    var p = null;
-    PRESETS.forEach(function(x){ if(x.id === id) p = x; });
-    var on = p && JSON.stringify(state.plan) === JSON.stringify(p.slots);
-    el.classList.toggle('on', !!on);
-  });
-
   /* 끼니 */
   var host = document.getElementById('slots');
   var html = '';
@@ -1037,22 +1003,6 @@ function renderPlan(){
 
 function savePlan(){
   SLOTS.forEach(function(s){ set('pl.' + s.k, state.plan[s.k]); });
-}
-
-function renderPresets(){
-  var host = document.getElementById('presets');
-  host.innerHTML = PRESETS.map(function(p){
-    var t = {k:0, c:0, p:0, f:0, n:0};
-    p.ks.forEach(function(id){
-      var d = BY_ID[id];
-      if(!d) return;
-      t.k += d.k; t.c += d.c; t.p += d.p; t.f += d.f; t.n++;
-    });
-    return '<button class="preset" data-act="preset" data-p="' + p.id + '">'
-         + '<b>' + esc(p.t) + '</b>'
-         + '<span>' + p.ks.join(' + ') + '번 · ' + fmt(t.k) + ' kcal</span>'
-         + '<span class="mm">탄 ' + t.c + ' · 단 ' + t.p + ' · 지 ' + t.f + '</span></button>';
-  }).join('');
 }
 
 /* ============================================================
@@ -1481,17 +1431,6 @@ document.addEventListener('click', function(e){
     renderPlan();
     return;
   }
-  if(act === 'preset'){
-    var pid = el.getAttribute('data-p');
-    var p = null;
-    PRESETS.forEach(function(x){ if(x.id === pid) p = x; });
-    if(!p) return;
-    state.plan = {b:p.slots.b.slice(), l:p.slots.l.slice(), d:p.slots.d.slice(), s:p.slots.s.slice()};
-    savePlan();
-    renderPlan(); renderShopList();
-    toast(p.t + ' 식단을 담았어요');
-    return;
-  }
   if(act === 'reset'){
     var btn = document.getElementById('resetBtn');
     if(!state.resetArmed){
@@ -1568,7 +1507,6 @@ document.getElementById('qClear').hidden = !state.q;
    시작
    ============================================================ */
 document.getElementById('q').value = state.q || '';
-renderPresets();
 renderPlan();
 renderFilters();
 renderRecipes();
