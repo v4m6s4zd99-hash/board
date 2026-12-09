@@ -1,0 +1,1650 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>레이방 식단 가이드</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="레이방 식단">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#F4EEE2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --paper:#F4EEE2;
+  --paper-2:#EBE3D4;
+  --card:#FFFCF6;
+  --ink:#221D17;
+  --ink-2:#6B6154;
+  --ink-3:#9C9284;
+  --line:#E1D6C4;
+  --tomato:#B4492E;
+  --tomato-soft:#F7E4D9;
+  --olive:#5C6B45;
+  --olive-soft:#E9EDDA;
+  --gold:#B08636;
+  --carb:#C08A34;
+  --prot:#B4492E;
+  --fat:#6C7B4F;
+  --tabbar:rgba(255,252,246,.94);
+  --shadow:0 1px 2px rgba(40,30,18,.04), 0 14px 30px -22px rgba(40,30,18,.55);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141210;
+    --paper-2:#1E1A15;
+    --card:#1C1915;
+    --ink:#F3EADB;
+    --ink-2:#B4A896;
+    --ink-3:#867A6A;
+    --line:#332C24;
+    --tomato:#E17A56;
+    --tomato-soft:#33201A;
+    --olive:#9BAA78;
+    --olive-soft:#232A1D;
+    --gold:#D3A758;
+    --carb:#D3A758;
+    --prot:#E17A56;
+    --fat:#9BAA78;
+    --tabbar:rgba(24,20,17,.92);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 14px 30px -20px rgba(0,0,0,.9);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  background-image:
+    radial-gradient(circle at 8% -4%, rgba(180,73,46,.075), transparent 42%),
+    radial-gradient(circle at 96% 2%, rgba(92,107,69,.085), transparent 38%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo",sans-serif;
+  font-size:15px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input{font-family:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.page{max-width:760px;margin:0 auto;padding:22px 16px calc(104px + env(safe-area-inset-bottom))}
+
+/* ---------- masthead ---------- */
+.mast{padding:4px 2px 16px;position:relative}
+.kick{
+  display:flex;align-items:center;gap:7px;
+  font-family:"Barlow Condensed",sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+}
+.kick b{color:var(--tomato);font-weight:700}
+.kick i{display:block;width:16px;height:1px;background:var(--line)}
+.mast h1{
+  font-family:"Hahmlet",Georgia,serif;font-weight:700;font-size:30px;line-height:1.16;
+  letter-spacing:-.02em;margin:11px 0 7px;
+}
+.mast p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2);max-width:34em}
+.mast-rule{
+  display:flex;align-items:center;gap:9px;margin-top:15px;
+  font-size:11px;letter-spacing:.03em;color:var(--ink-3);
+}
+.mast-rule::after{content:"";flex:1;height:1px;background:var(--line)}
+.mast-rule b{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--ink-2)}
+
+/* ---------- layout helpers ---------- */
+.panel{display:none}
+.panel.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:16px;
+}
+.card + .card{margin-top:12px}
+.sechead{display:flex;align-items:baseline;gap:8px;margin:22px 2px 10px}
+.sechead h2{
+  font-family:"Hahmlet",Georgia,serif;font-size:17px;font-weight:700;letter-spacing:-.01em;margin:0;
+}
+.sechead span{font-size:11.5px;color:var(--ink-3)}
+.sechead .num{
+  font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--tomato);
+  border:1px solid var(--line);border-radius:99px;padding:1px 7px;
+}
+.hint{font-size:12px;line-height:1.6;color:var(--ink-3);margin:8px 2px 0}
+.foot{
+  margin-top:26px;padding:14px 2px 0;border-top:1px solid var(--line);
+  font-size:11.5px;line-height:1.7;color:var(--ink-3);
+}
+.foot b{color:var(--ink-2);font-weight:600}
+
+/* ---------- plan: hero ---------- */
+.hero{display:flex;gap:16px;align-items:center}
+.plate{
+  position:relative;width:134px;height:134px;flex:none;border-radius:50%;
+  background:conic-gradient(var(--line) 0 100%);
+  transition:background .35s ease;
+}
+.plate::after{
+  content:"";position:absolute;inset:13px;border-radius:50%;
+  background:var(--card);box-shadow:inset 0 0 0 1px var(--line);
+}
+.plate-txt{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;line-height:1}
+.plate-txt b{font-family:"JetBrains Mono",monospace;font-size:21px;font-weight:600;letter-spacing:-.03em}
+.plate-txt span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
+.hero-side{flex:1;min-width:0}
+.target-lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600}
+.target-k{font-family:"Hahmlet",serif;font-size:25px;font-weight:700;letter-spacing:-.02em;margin:2px 0 1px}
+.target-k em{font-family:"JetBrains Mono",monospace;font-size:15px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:0}
+.target-meta{font-size:11.5px;color:var(--ink-3)}
+.target-meta button{color:var(--tomato);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:11.5px}
+.gauge{height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:12px}
+.gauge i{display:block;height:100%;border-radius:99px;background:var(--tomato);transition:width .4s ease}
+.gauge-lbl{display:flex;justify-content:space-between;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+.gauge-lbl b{color:var(--ink);font-weight:500}
+.macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+.macro .lbl{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)}
+.macro .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.macro b{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.macro b i{font-style:normal;font-size:10.5px;color:var(--ink-3);margin-left:1px}
+
+/* ---------- presets ---------- */
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset{
+  text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);
+  padding:10px 11px;transition:transform .12s ease,background .15s ease;
+}
+.preset:active{transform:scale(.985)}
+.preset b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.preset span{display:block;margin-top:2px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+.preset.on{background:var(--tomato-soft);border-color:var(--tomato)}
+.preset.on span{color:var(--tomato)}
+
+/* ---------- plan: slots ---------- */
+.slots{padding:2px 16px 6px}
+.slot + .slot{border-top:1px solid var(--line)}
+.slot-h{display:flex;align-items:center;gap:8px;padding:13px 0 9px}
+.slot-n{font-family:"Hahmlet",serif;font-size:15.5px;font-weight:700}
+.slot-k{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+.slot-add{
+  margin-left:auto;display:inline-flex;align-items:center;gap:4px;
+  font-size:12px;font-weight:600;color:var(--tomato);
+  border:1px solid var(--tomato);border-radius:99px;padding:4px 10px 4px 8px;
+}
+.slot-add::before{content:"+";font-size:14px;line-height:1;font-weight:500}
+.slot-add:active{background:var(--tomato-soft)}
+.slot-empty{font-size:12.5px;color:var(--ink-3);padding:2px 0 13px}
+.pitem{display:flex;align-items:center;gap:9px;padding:8px 0}
+.pno{
+  flex:none;width:25px;height:25px;border-radius:50%;
+  display:grid;place-content:center;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:600;
+  background:var(--tomato-soft);color:var(--tomato);
+}
+.pitem .nm{flex:1;min-width:0;font-size:13.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .kc{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3);flex:none}
+.pitem .rm{flex:none;width:26px;height:26px;border-radius:50%;color:var(--ink-3);font-size:15px;line-height:1}
+.pitem .rm:active{background:var(--paper-2)}
+.slot-foot{padding:0 0 10px}
+.slot-total{padding:11px 0 2px;font-size:12px;color:var(--ink-3);display:flex;justify-content:space-between}
+.slot-total b{font-family:"JetBrains Mono",monospace;color:var(--ink);font-weight:600}
+.reset{
+  display:block;width:100%;margin-top:16px;padding:11px;border-radius:13px;
+  border:1px dashed var(--line);font-size:12.5px;color:var(--ink-2);text-align:center;
+}
+.reset.arm{border-color:var(--tomato);color:var(--tomato);background:var(--tomato-soft);font-weight:600}
+.reset:active{background:var(--paper-2)}
+
+/* ---------- recipes ---------- */
+.tools{position:sticky;top:0;z-index:20;background:var(--paper);padding:8px 0 10px;margin:0 -2px}
+.searchwrap{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:0 11px;height:42px}
+.searchwrap svg{flex:none;opacity:.45}
+.searchwrap input{flex:1;min-width:0;border:0;background:none;font-size:14px;outline:none}
+.searchwrap input::placeholder{color:var(--ink-3)}
+.searchwrap .clr{font-size:16px;color:var(--ink-3);padding:0 2px}
+.fchips{
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  margin-top:9px;padding:1px 0 2px;min-width:0;
+}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{
+  flex:none;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;
+  white-space:nowrap;
+}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.rcard{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.rcard + .rcard{margin-top:9px}
+.rcard.open{border-color:var(--tomato)}
+.rhead{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:13px 14px}
+.rno{
+  flex:none;width:30px;height:30px;border-radius:9px;background:var(--paper-2);
+  display:grid;place-content:center;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;color:var(--ink-2);
+}
+.rcard.open .rno{background:var(--tomato);color:#fff}
+.rmain{flex:1;min-width:0}
+.rtitle{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.rmacro{display:block;margin-top:2px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rkcal{flex:none;text-align:right;font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:600;letter-spacing:-.03em}
+.rkcal em{display:block;font-style:normal;font-size:9px;letter-spacing:.08em;color:var(--ink-3);font-weight:400;margin-top:-1px}
+.rchev{flex:none;width:16px;height:16px;color:var(--ink-3);transition:transform .2s ease}
+.rcard.open .rchev{transform:rotate(180deg);color:var(--tomato)}
+.rbody{padding:0 14px 15px;border-top:1px dashed var(--line);margin-top:0}
+.rsum{font-size:12.5px;line-height:1.6;color:var(--ink-2);padding:12px 0 2px}
+.rsum b{color:var(--ink);font-weight:600}
+.racts{display:flex;gap:7px;margin:10px 0 2px;flex-wrap:wrap}
+.act{
+  flex:1;min-width:120px;text-align:center;padding:9px 10px;border-radius:11px;
+  font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+}
+.act:active{transform:scale(.985)}
+.act.pri{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.rsec{margin-top:15px}
+.rsec h4{
+  font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 6px;display:flex;align-items:center;gap:6px;
+}
+.rsec h4::after{content:"";flex:1;height:1px;background:var(--line);opacity:.7}
+.rsec ul,.rsec ol{margin:0;padding:0;list-style:none}
+.rsec li{font-size:13px;line-height:1.62;color:var(--ink-2);position:relative;padding-left:15px;margin:3px 0}
+.rsec ul li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--line)}
+.rsec ol{counter-reset:n}
+.rsec ol li{counter-increment:n;padding-left:21px}
+.rsec ol li::before{
+  content:counter(n);position:absolute;left:0;top:0;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--tomato);font-weight:600;
+}
+.ring{list-style:none;margin:0;padding:0}
+.ring li{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-2);padding:5px 0;border-bottom:1px dotted var(--line)}
+.ring li:last-child{border-bottom:0}
+.ring li b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);font-size:12px;white-space:nowrap}
+.allerg{
+  margin-top:15px;font-size:11.5px;line-height:1.55;color:var(--ink-2);
+  background:var(--paper-2);border-radius:11px;padding:9px 11px;
+}
+.allerg b{color:var(--tomato);font-weight:600}
+.pgref{margin-top:9px;font-size:10.5px;color:var(--ink-3);font-family:"JetBrains Mono",monospace}
+.empty{padding:34px 10px;text-align:center;color:var(--ink-3);font-size:13px}
+
+/* ---------- shopping ---------- */
+.pickgroup{margin-top:4px}
+.pickhead{
+  display:flex;align-items:center;gap:7px;margin:14px 0 4px;
+  font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.pickhead::after{content:"";flex:1;height:1px;background:var(--line)}
+.pickrow{display:flex;align-items:center;gap:9px;padding:5px 0}
+.pickrow .pno{width:23px;height:23px;font-size:11px;background:var(--paper-2);color:var(--ink-3)}
+.pickrow.on .pno{background:var(--olive);color:#fff}
+.pickrow .nm{flex:1;min-width:0;font-size:12.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-2)}
+.pickrow.on .nm{color:var(--ink);font-weight:600}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;overflow:hidden;flex:none}
+.step button{width:27px;height:27px;display:grid;place-content:center;font-size:15px;color:var(--ink-2);line-height:1}
+.step button:active{background:var(--paper-2)}
+.step button:disabled{opacity:.3}
+.step .q{min-width:32px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+.step .q.on{color:var(--olive);font-weight:600}
+.shopbar{
+  display:flex;align-items:center;gap:8px;margin-bottom:6px;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3);
+}
+.shopbar b{color:var(--ink);font-weight:600}
+.shopbar .clr{margin-left:auto;font-family:"Pretendard",sans-serif;font-size:11.5px;color:var(--tomato);font-weight:600}
+.sgroup{margin-top:13px}
+.sgroup h5{
+  margin:0 0 2px;font-family:"Barlow Condensed",sans-serif;font-size:10.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);
+}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.chk{
+  position:relative;flex:none;width:23px;height:23px;border-radius:50%;
+  border:1.5px solid var(--ink-3);transition:background .15s,border-color .15s,transform .12s;
+}
+.chk::after{
+  content:"";position:absolute;left:50%;top:46%;width:6px;height:11px;
+  border:2px solid transparent;border-left:0;border-top:0;opacity:0;
+  transform:translate(-50%,-50%) rotate(42deg);transition:opacity .12s;
+}
+.chk[aria-pressed="true"]{background:var(--olive);border-color:var(--olive)}
+.chk[aria-pressed="true"]::after{border-color:#fff;opacity:1}
+.srow .sname{flex:1;min-width:0;font-size:13.5px}
+.srow .sq{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.srow.done .sname{text-decoration:line-through;color:var(--ink-3)}
+.srow.done .sq{color:var(--ink-3)}
+.tipcard{background:var(--olive-soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px}
+.tipcard h3{font-family:"Hahmlet",serif;font-size:14px;margin:0 0 7px;font-weight:700}
+.tipcard ul{margin:0;padding:0;list-style:none}
+.tipcard li{font-size:12.5px;line-height:1.6;color:var(--ink-2);padding-left:12px;position:relative;margin:3px 0}
+.tipcard li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--olive)}
+
+/* ---------- guide ---------- */
+.ctl{margin-bottom:14px}
+.ctl:last-child{margin-bottom:0}
+.ctl-lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600;margin-bottom:7px}
+.seg{display:flex;background:var(--paper-2);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px 4px;border-radius:9px;font-size:13px;font-weight:600;color:var(--ink-2);transition:background .15s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(40,30,18,.12)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:7px 13px;border-radius:99px;border:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--ink-2);background:var(--card);
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.result{
+  margin-top:15px;padding:15px;border-radius:15px;background:var(--paper-2);
+  display:flex;align-items:center;gap:14px;
+}
+.result .rk{font-family:"Hahmlet",serif;font-size:29px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.result .rk em{font-family:"JetBrains Mono",monospace;font-style:normal;font-size:12px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.result .rmeta{font-size:12px;line-height:1.5;color:var(--ink-2)}
+.result .rmeta b{color:var(--ink)}
+.result .rnote{margin-left:auto;text-align:right;font-size:11px;color:var(--ink-3);line-height:1.45}
+.result .rnote b{display:block;font-family:"JetBrains Mono",monospace;font-size:19px;color:var(--tomato);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{
+  text-align:right;padding:0 4px 7px;font-weight:600;font-size:10.5px;letter-spacing:.06em;
+  color:var(--ink-3);border-bottom:1px solid var(--line);
+}
+th:first-child{text-align:left}
+td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+td:first-child{text-align:left;color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:"JetBrains Mono",monospace;letter-spacing:-.02em}
+tr.on td{background:var(--tomato-soft);color:var(--ink)}
+tr.on td:first-child{font-weight:600}
+tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:600}
+.defs{display:grid;gap:0;margin:0}
+.def{display:grid;grid-template-columns:82px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.def:last-child{border-bottom:0}
+.def dt{font-size:12px;font-weight:600;color:var(--ink)}
+.def dd{margin:0;font-size:12px;line-height:1.55;color:var(--ink-2)}
+.note{font-size:11.5px;line-height:1.65;color:var(--ink-3);margin-top:11px}
+.note b{color:var(--ink-2);font-weight:600}
+.list{list-style:none;margin:0;padding:0}
+.list li{font-size:12.5px;line-height:1.62;color:var(--ink-2);padding-left:13px;position:relative;margin:4px 0}
+.list li::before{content:"";position:absolute;left:1px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--tomato);opacity:.55}
+
+/* ---------- tab bar ---------- */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;
+  padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none;
+}
+.tabs{
+  pointer-events:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+  width:100%;max-width:540px;background:var(--tabbar);
+  border:1px solid var(--line);border-radius:20px;padding:5px;
+  box-shadow:0 -1px 0 rgba(255,255,255,.5) inset, 0 10px 34px -12px rgba(40,30,18,.4);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.tabbtn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 2px 6px;border-radius:15px;color:var(--ink-3);transition:color .15s,background .15s;
+}
+.tabbtn svg{width:20px;height:20px;display:block}
+.tabbtn span{font-size:10px;font-weight:600;letter-spacing:-.01em}
+.tabbtn[aria-selected="true"]{color:var(--tomato);background:var(--tomato-soft)}
+.tabbtn:active{transform:scale(.97)}
+.badge{
+  position:absolute;transform:translate(13px,-8px);
+  background:var(--olive);color:#fff;border-radius:99px;font-size:8.5px;font-weight:700;
+  padding:1px 4px;font-family:"JetBrains Mono",monospace;line-height:1.4;
+}
+
+/* ---------- sheet ---------- */
+.sheetwrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheetwrap[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(30,24,16,.42);animation:fade .18s ease}
+.sheet{
+  position:relative;width:100%;max-width:560px;max-height:78vh;overflow:auto;
+  background:var(--card);border-radius:22px 22px 0 0;border-top:1px solid var(--line);
+  padding:8px 16px calc(16px + env(safe-area-inset-bottom));
+  animation:up .24s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes up{from{transform:translateY(16px);opacity:.6}to{transform:none;opacity:1}}
+.grab{width:36px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 12px}
+.sheet h3{font-family:"Hahmlet",serif;font-size:16px;margin:0 0 4px;font-weight:700}
+.sheet .shint{font-size:12px;color:var(--ink-3);margin:0 0 10px}
+.sheet .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line)}
+.sheet .opt:last-child{border-bottom:0}
+.sheet .opt b{font-size:14px;font-weight:600}
+.sheet .opt .kc{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink-3)}
+.sheet .opt .no{
+  width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-content:center;
+  background:var(--paper-2);font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-2);
+}
+.sheet .cancel{width:100%;margin-top:11px;padding:12px;border-radius:12px;background:var(--paper-2);font-size:13px;font-weight:600;color:var(--ink-2)}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+  z-index:90;background:var(--ink);color:var(--paper);border-radius:99px;
+  padding:9px 16px;font-size:12.5px;font-weight:600;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100vw - 32px);
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:720px){
+  .page{padding-left:24px;padding-right:24px}
+  .mast h1{font-size:34px}
+}
+@media (display-mode: standalone){
+  .page{padding-top:calc(22px + env(safe-area-inset-top))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="mast">
+    <div class="kick"><i></i><span>Raybang Fitness <b>·</b> 24 Recipes</span></div>
+    <h1>레이방 식단 가이드</h1>
+    <p>24가지 식단 조합에서 한 끼를 고르고, 담은 만큼의 장보기 목록까지 한 번에 정리합니다.</p>
+    <div class="mast-rule"><span>식단 <b>24</b> · 레시피 <b>24</b> · 하루 <b>650</b>kcal 기준</span></div>
+  </header>
+
+  <!-- ============ 1. 식단 짜기 ============ -->
+  <section class="panel on" data-panel="plan">
+    <div class="card">
+      <div class="hero">
+        <div class="plate" id="plate">
+          <div class="plate-txt"><b id="plateKcal">0</b><span>담은 kcal</span></div>
+        </div>
+        <div class="hero-side">
+          <div class="target-lbl">오늘의 목표</div>
+          <div class="target-k"><span id="targetK">2,050</span><em>kcal</em></div>
+          <div class="target-meta" id="targetMeta">남성 70kg · 감량 · 하루 3끼</div>
+          <div class="gauge"><i id="gaugeFill" style="width:0%"></i></div>
+          <div class="gauge-lbl"><span><b id="sumK">0</b> / <span id="targetK2">2,050</span></span><span id="diffTxt">0%</span></div>
+        </div>
+      </div>
+      <div class="macros">
+        <div class="macro">
+          <div class="lbl"><span class="dot" style="background:var(--carb)"></span>탄수화물</div>
+          <b><span id="sumC">0</span><i>g</i></b>
+        </div>
+        <div class="macro">
+          <div class="lbl"><span class="dot" style="background:var(--prot)"></span>단백질</div>
+          <b><span id="sumP">0</span><i>g</i></b>
+        </div>
+        <div class="macro">
+          <div class="lbl"><span class="dot" style="background:var(--fat)"></span>지방</div>
+          <b><span id="sumF">0</span><i>g</i></b>
+        </div>
+      </div>
+    </div>
+
+    <div class="sechead"><span class="num">04</span><h2>구성 예시 한 번에 담기</h2><span>가이드 4쪽</span></div>
+    <div class="presets" id="presets"></div>
+    <p class="hint">가이드북의 대표 예시 네 가지입니다. 누르면 끼니가 그대로 채워지고 목표 칼로리도 함께 맞춰집니다.</p>
+
+    <div class="sechead"><span class="num">01</span><h2>오늘의 식단</h2><span>끼니별로 담기</span></div>
+    <div class="card slots" id="slots"></div>
+
+    <button class="reset" id="resetBtn" data-act="reset">담은 식단 전부 비우기</button>
+    <p class="hint">담은 내용은 이 기기에 저장돼 앱을 닫아도 남습니다.</p>
+  </section>
+
+  <!-- ============ 2. 레시피 ============ -->
+  <section class="panel" data-panel="recipes">
+    <div class="tools">
+      <div class="searchwrap">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+        <input id="q" type="search" inputmode="search" placeholder="재료로 찾기 — 닭가슴살, 감자, 요거트…" autocomplete="off">
+        <button class="clr" id="qClear" data-act="qclear" aria-label="검색어 지우기" hidden>×</button>
+      </div>
+      <div class="fchips" id="filters"></div>
+    </div>
+    <div id="recipeList"></div>
+  </section>
+
+  <!-- ============ 3. 장보기 ============ -->
+  <section class="panel" data-panel="shop">
+    <div class="card">
+      <div class="sechead" style="margin:0 0 8px"><span class="num">05</span><h2 style="font-size:16px">5끼 기준 장보기</h2></div>
+      <p style="margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)">한 칸이 5끼 분량입니다. 2로 올리면 10끼, 3이면 15끼 재료가 됩니다. 같은 재료는 자동으로 합산됩니다.</p>
+      <div id="picker"></div>
+    </div>
+
+    <div class="sechead"><span class="num">06</span><h2>장보기 목록</h2><span id="shopCount"></span></div>
+    <div class="card" id="shopList"></div>
+
+    <div class="sechead"><span class="num">07</span><h2>고를 때 · 쌀 양 계산</h2><span>가이드 9쪽</span></div>
+    <div class="tipcard">
+      <h3>고를 때</h3>
+      <ul>
+        <li>닭허벅지살 — 껍질 제거한 넓적다리 정육</li>
+        <li>우둔살 — 0.5cm로 얇게 썰린 구이 · 불고기용</li>
+        <li>그릭요거트 — 무지방 · 무당</li>
+        <li>그래놀라 — 무당 또는 저당</li>
+        <li>오트밀 — 압착 오트(롤드 오트)</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h3 style="font-family:'Hahmlet',serif;font-size:14px;margin:0 0 7px">쌀 양 계산</h3>
+      <p style="margin:0;font-size:12.5px;line-height:1.65;color:var(--ink-2)">
+        쌀 약 <b class="mono">90g</b>으로 밥을 지으면 약 <b class="mono">200g</b>이 됩니다(지으면 약 2.2배).
+        그래서 밥 200g × 5끼 = 밥 1,000g → 쌀 약 <b class="mono">450g</b>으로 적용했습니다.
+      </p>
+      <p class="note">밥솥·쌀 종류에 따라 조금 다를 수 있습니다. 소금·후추·간장은 따로 준비합니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. 가이드 ============ -->
+  <section class="panel" data-panel="guide">
+    <div class="card">
+      <div class="sechead" style="margin:0 0 12px"><span class="num">02</span><h2 style="font-size:16px">하루 섭취 칼로리</h2></div>
+
+      <div class="ctl">
+        <div class="ctl-lbl">성별</div>
+        <div class="seg" id="segGender">
+          <button data-act="gender" data-v="m" aria-pressed="true">남성</button>
+          <button data-act="gender" data-v="f" aria-pressed="false">여성</button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-lbl">체중</div>
+        <div class="chips" id="chipsWeight"></div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-lbl">목표</div>
+        <div class="seg" id="segGoal">
+          <button data-act="goal" data-v="loss" aria-pressed="true">감량</button>
+          <button data-act="goal" data-v="keep" aria-pressed="false">유지</button>
+        </div>
+      </div>
+
+      <div class="ctl">
+        <div class="ctl-lbl">활동량</div>
+        <div class="seg" id="segAct">
+          <button data-act="act" data-v="norm" aria-pressed="true">주 3~5회 운동</button>
+          <button data-act="act" data-v="low" aria-pressed="false">거의 안 함 −300</button>
+        </div>
+      </div>
+
+      <div class="result" id="guideResult"></div>
+    </div>
+
+    <div class="sechead"><span class="num">03</span><h2>표로 보기</h2><span>주 3~5회 운동 기준</span></div>
+    <div class="card">
+      <table id="guideTable"></table>
+      <p class="note">
+        <b>감량은 유지 칼로리의 80%입니다.</b> 남성은 90kg, 여성은 80kg에서 상한을 두었으며, 체중이 그보다 많아도 마지막 줄을 기준으로 잡으세요.
+        운동을 거의 하지 않는다면 표에서 300kcal를 빼고 잡습니다.
+      </p>
+    </div>
+
+    <div class="sechead"><span class="num">08</span><h2>재료 기준</h2><span>가이드 3쪽</span></div>
+    <div class="card">
+      <dl class="defs">
+        <div class="def"><dt>고기·생선<br>고구마·채소</dt><dd>조리 전 생 중량</dd></div>
+        <div class="def"><dt>밥</dt><dd>지은 밥 중량 (200g ≈ 한 공기)</dd></div>
+        <div class="def"><dt>닭가슴살<br>닭허벅지살</dt><dd>껍질 제거한 정육. 닭허벅지살은 넓적다리(허벅다리) 정육입니다.</dd></div>
+        <div class="def"><dt>계란</dt><dd>특란 기준 (껍질 뺀 50g 내외)</dd></div>
+        <div class="def"><dt>그릭요거트</dt><dd>무지방 · 무당 (일반 그릭요거트는 지방이 약 15g 늘어납니다)</dd></div>
+        <div class="def"><dt>우유<br>그래놀라</dt><dd>우유는 일반 우유, 그래놀라는 무당 또는 저당 제품 기준</dd></div>
+        <div class="def"><dt>버터</dt><dd>부치는 용도 10g. 오일로 바꾸면 2작은술(약 9g)</dd></div>
+        <div class="def"><dt>냉동야채</dt><dd>옥수수·완두·당근 믹스. 탄수화물이 많아 밥을 150g으로 줄입니다.</dd></div>
+      </dl>
+    </div>
+
+    <div class="sechead"><span class="num">09</span><h2>읽는 법 · 대체 팁</h2></div>
+    <div class="card">
+      <ul class="list">
+        <li>탄·단·지는 탄수화물·단백질·지방의 g 수입니다. 탄수화물은 식이섬유를 포함한 값입니다.</li>
+        <li>수치는 한 끼 기준이며, 브랜드와 부위에 따라 ±10% 정도 차이가 날 수 있습니다.</li>
+        <li>밥 200g과 감자 350g은 탄수화물 양이 거의 비슷하니, 기호에 따라 바꿔 드셔도 됩니다.</li>
+        <li>브로콜리·양배추·피망은 서로 바꿔 드셔도 칼로리 차이가 20~30kcal 안쪽입니다.</li>
+      </ul>
+      <p class="note" style="margin-top:13px">
+        고기와 채소의 밑간은 소금·후추로 하고, 간이 부족하면 간장을 약간 더해도 됩니다. 밑반찬을 조금 곁들이거나,
+        저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다. 일반 양념과 소스는 칼로리를 많이 높이는 경우가 많으니 적게 곁들여 주세요.
+      </p>
+      <p class="note">
+        이 식단표는 건강한 성인 기준으로 만든 식단 예시입니다. 기저 질환이 있거나 임신·수유 중이라면 전문가와 상담 후 조정하세요.
+      </p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>레이방 피트니스 · 식단 24가지 레시피북</b>의 내용을 그대로 옮겨 담았습니다. 조리 전 생 중량 기준, 수치는 한 끼 기준입니다.
+  </footer>
+</div>
+
+<nav class="tabbar" role="tablist" aria-label="화면 선택">
+  <div class="tabs" id="tabs">
+    <button class="tabbtn" role="tab" data-act="tab" data-k="plan" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v2.4M12 17.8v2.4M3.8 12h2.4M17.8 12h2.4"/><circle cx="12" cy="12" r="2.6"/></svg>
+      <span>식단 짜기</span>
+    </button>
+    <button class="tabbtn" role="tab" data-act="tab" data-k="recipes" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.6h9.4L19 7.2v13.2H6z"/><path d="M14.6 3.8v3.6H18"/><path d="M9 12h6M9 15.4h6"/></svg>
+      <span>레시피</span>
+    </button>
+    <button class="tabbtn" role="tab" data-act="tab" data-k="shop" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 8.2h15.2l-1.3 11.2H5.7z"/><path d="M8.6 8.2V6.6a3.4 3.4 0 0 1 6.8 0v1.6"/></svg>
+      <span>장보기</span>
+    </button>
+    <button class="tabbtn" role="tab" data-act="tab" data-k="guide" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 19.4a8 8 0 1 1 14 0"/><path d="M12 12.6 15.6 9"/><circle cx="12" cy="13.4" r="1.2" fill="currentColor" stroke="none"/></svg>
+      <span>가이드</span>
+    </button>
+  </div>
+</nav>
+
+<div class="sheetwrap" id="sheet" hidden>
+  <div class="scrim" data-act="closeSheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <h3 id="sheetTitle"></h3>
+    <p class="shint" id="sheetHint"></p>
+    <div id="sheetBody"></div>
+    <button class="cancel" data-act="closeSheet">닫기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   데이터 — 레이방 피트니스 「식단 24가지 레시피북」 원문
+   ============================================================ */
+
+var CATS = [
+  {k:'all', name:'전체'},
+  {k:'cb',  name:'닭가슴살'},
+  {k:'ct',  name:'닭허벅지살'},
+  {k:'pk',  name:'돼지목살'},
+  {k:'bf',  name:'우둔살'},
+  {k:'eg',  name:'계란'},
+  {k:'sn',  name:'요거트 · 오트'}
+];
+
+var DISHES = [
+  {id:1, cat:'cb', nm:'닭가슴살·밥·브로콜리', prot:'닭가슴살 200g', carb:'밥 200g', veg:'브로콜리 200g', c:77, p:56, f:15, k:665, pg:'10쪽'},
+  {id:2, cat:'cb', nm:'닭가슴살·감자·양배추', prot:'닭가슴살 200g', carb:'감자 350g', veg:'양배추 200g', c:73, p:55, f:14, k:635, pg:'10쪽'},
+  {id:3, cat:'cb', nm:'닭가슴살·밥·피망', prot:'닭가슴살 200g', carb:'밥 200g', veg:'피망 200g', c:73, p:52, f:14, k:630, pg:'10쪽'},
+  {id:4, cat:'cb', nm:'닭가슴살·고구마·브로콜리', prot:'닭가슴살 200g', carb:'고구마 300g', veg:'브로콜리 200g', c:73, p:55, f:14, k:645, pg:'10쪽'},
+  {id:5, cat:'ct', nm:'닭허벅지살·밥·브로콜리', prot:'닭허벅지살 200g', carb:'밥 200g', veg:'브로콜리 200g', c:77, p:49, f:24, k:715, pg:'12쪽'},
+  {id:6, cat:'ct', nm:'닭허벅지살·감자·브로콜리', prot:'닭허벅지살 200g', carb:'감자 350g', veg:'브로콜리 200g', c:74, p:51, f:23, k:705, pg:'12쪽'},
+  {id:7, cat:'ct', nm:'닭허벅지살·밥·양배추', prot:'닭허벅지살 200g', carb:'밥 200g', veg:'양배추 200g', c:76, p:46, f:23, k:690, pg:'12쪽'},
+  {id:8, cat:'ct', nm:'닭허벅지살·밥·피망', prot:'닭허벅지살 200g', carb:'밥 200g', veg:'피망 200g', c:73, p:45, f:23, k:680, pg:'12쪽'},
+  {id:9, cat:'pk', nm:'돼지목살·밥·브로콜리', prot:'돼지목살 180g', carb:'밥 200g', veg:'브로콜리 200g', c:77, p:43, f:28, k:735, pg:'14쪽'},
+  {id:10, cat:'pk', nm:'돼지목살·감자·양배추', prot:'돼지목살 180g', carb:'감자 350g', veg:'양배추 200g', c:73, p:42, f:28, k:705, pg:'14쪽'},
+  {id:11, cat:'pk', nm:'돼지목살·밥·냉동야채', prot:'돼지목살 180g', carb:'밥 150g', veg:'냉동야채 200g', c:75, p:43, f:28, k:725, pg:'14쪽'},
+  {id:12, cat:'pk', nm:'돼지목살·감자·피망', prot:'돼지목살 180g', carb:'감자 350g', veg:'피망 200g', c:70, p:41, f:28, k:695, pg:'14쪽'},
+  {id:13, cat:'bf', nm:'우둔살·밥·브로콜리', prot:'우둔살 200g', carb:'밥 200g', veg:'브로콜리 200g', c:77, p:53, f:18, k:675, pg:'16쪽'},
+  {id:14, cat:'bf', nm:'우둔살·감자·브로콜리', prot:'우둔살 200g', carb:'감자 350g', veg:'브로콜리 200g', c:74, p:55, f:17, k:670, pg:'16쪽'},
+  {id:15, cat:'bf', nm:'우둔살·밥·양배추', prot:'우둔살 200g', carb:'밥 200g', veg:'양배추 200g', c:76, p:50, f:17, k:655, pg:'16쪽'},
+  {id:16, cat:'bf', nm:'우둔살·밥·냉동야채', prot:'우둔살 200g', carb:'밥 150g', veg:'냉동야채 200g', c:75, p:52, f:18, k:665, pg:'16쪽'},
+  {id:17, cat:'bf', nm:'우둔살·계란·밥·브로콜리', prot:'우둔살 200g + 삶은 계란 2개', carb:'밥 200g', veg:'브로콜리 200g', c:78, p:65, f:19, k:740, pg:'16–18쪽', egg:true},
+  {id:18, cat:'ct', nm:'닭허벅지살·계란·밥·양배추', prot:'닭허벅지살 200g + 삶은 계란 2개', carb:'밥 200g', veg:'양배추 200g', c:76, p:58, f:24, k:755, pg:'12–18쪽', egg:true},
+  {id:19, cat:'eg', nm:'계란·밥·브로콜리', prot:'계란 4개 + 흰자 3개', carb:'밥 200g', veg:'브로콜리 200g', c:79, p:47, f:21, k:690, pg:'18쪽'},
+  {id:20, cat:'eg', nm:'계란·감자·양배추', prot:'계란 4개 + 흰자 3개', carb:'감자 350g', veg:'양배추 200g', c:75, p:46, f:20, k:660, pg:'18쪽'},
+  {id:21, cat:'eg', nm:'계란 오믈렛·밥·피망', prot:'계란 4개 + 흰자 3개 오믈렛', carb:'밥 200g', veg:'피망 200g', c:76, p:43, f:28, k:725, pg:'18쪽', ome:true},
+  {id:22, cat:'sn', nm:'그릭요거트 볼 (아몬드·꿀)', prot:'그릭요거트 250g', carb:'', veg:'', c:72, p:31, f:11, k:510, pg:'20쪽'},
+  {id:23, cat:'sn', nm:'오버나이트 오트', prot:'오트밀 50g · 우유 200ml · 그릭요거트 150g', carb:'', veg:'', c:75, p:29, f:11, k:515, pg:'22쪽'},
+  {id:24, cat:'sn', nm:'그릭요거트 볼 (그래놀라)', prot:'그릭요거트 250g', carb:'', veg:'', c:86, p:33, f:11, k:575, pg:'20쪽'}
+];
+
+var BY_ID = {};
+DISHES.forEach(function(d){ BY_ID[d.id] = d; });
+
+/* 조리법 — 섹션(단백질)별 공통 원문 */
+var CB = {
+  title:'닭가슴살을 이용한 식단 구성', page:'10–11쪽',
+  allergy:'닭고기, 우유(버터) · 그 밖에 간장 사용 시 대두 · 밀',
+  trim:['닭가슴살은 두꺼운 쪽을 저며 두께 1.5cm로 고르게 맞춰줍니다. 키친타월로 물기를 닦아줍니다.'],
+  cookTitle:'단백질 · 닭가슴살 굽기',
+  cook:[
+    '닭가슴살 앞뒤에 소금·후추를 가볍게 뿌려 밑간합니다.',
+    '팬을 중불로 달구고 버터 10g을 녹입니다. 버터 대신 올리브오일이나 식용유 2작은술(약 9g)을 사용하시면 됩니다.',
+    '버터가 거의 가라앉으면 닭가슴살을 올려 4분 굽습니다.',
+    '뒤집어 3~4분 더 굽고, 약불로 내려 뚜껑을 덮고 2분 둡니다. 가장 두꺼운 곳의 중심온도 75°C 1분 이상을 확인합니다.',
+    '도마에 올려 2~3분 레스팅 한 뒤 1cm 두께로 썰어냅니다. 바로 썰면 육즙이 빠져 퍽퍽해집니다.'
+  ],
+  prep:['닭가슴살 1kg을 두 번에 나눠 같은 방법으로 구워줍니다. 식힌 뒤 200g씩 나눠 담습니다.'],
+  eat:'간이 부족하면 간장을 약간 더하고, 밑반찬을 조금 곁들이거나 저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다.',
+  tips:['센 불에 오래 구우면 겉만 타고 속은 퍽퍽해집니다. 두께를 먼저 맞추면 굽는 시간이 짧아집니다. 시간만 보고 판단하지 말고 단면에 분홍빛이 없는지, 중심온도로 확인합니다.']
+};
+
+var CT = {
+  title:'닭허벅지살을 이용한 식단 구성', page:'12–13쪽',
+  allergy:'닭고기, 우유(버터) · 그 밖에 간장 사용 시 대두 · 밀',
+  trim:['정육에 남은 노란 기름 덩어리와 하얀 힘줄을 가위로 잘라냅니다. 두꺼운 부분에 칼집을 2~3번 넣어 두께를 맞춰줍니다.'],
+  cookTitle:'단백질 · 닭허벅지살 굽기',
+  cook:[
+    '닭허벅지살 앞뒤에 소금·후추를 뿌려 밑간해줍니다.',
+    '팬을 중불로 달구고 버터 10g을 녹여줍니다. 버터 대신 올리브오일이나 식용유 2작은술(약 9g)을 사용하셔도 됩니다.',
+    '매끈한 겉면이 아래로 가게 올려 5분 구워줍니다.',
+    '뒤집어 4~5분 더 구워줍니다. 중심온도 75°C 1분 이상, 자른 단면에 붉은 기가 없어야 합니다.',
+    '2~3분 레스팅한 뒤 한입 크기로 썰어줍니다.'
+  ],
+  prep:['닭허벅지살 1kg을 팬 크기에 맞춰 2~3번에 나눠 구워줍니다. 식힌 뒤 200g씩 나눠 담습니다.'],
+  eat:'간이 부족하면 간장을 약간 더하고, 밑반찬을 조금 곁들이거나 저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다.',
+  tips:['자주 뒤집으면 겉이 노릇해지지 않습니다. 한 면을 충분히 구운 뒤 한두 번만 뒤집어줍니다. 팬에 고인 기름은 키친타월로 걸어냅니다.']
+};
+
+var PK = {
+  title:'돼지목살을 이용한 식단 구성', page:'14–15쪽',
+  allergy:'돼지고기 · 그 밖에 간장 사용 시 대두 · 밀',
+  trim:['돼지목살은 1.5cm 두께로 준비해 키친타월로 핏물을 닦아줍니다.'],
+  cookTitle:'단백질 · 돼지목살 굽기',
+  cook:[
+    '목살 앞뒤에 소금·후추를 뿌려 밑간해줍니다.',
+    '버터·오일 없이 팬을 중강불로 2분 달궈줍니다. 목살 자체 지방이 나오므로 기름을 두르지 않습니다.',
+    '앞뒤 3~4분씩 굽고, 가위로 한입 크기로 자른 뒤 자른 단면을 30초씩 더 익혀줍니다. 중심온도 75°C 1분 이상을 확인합니다.',
+    '팬에 고인 기름은 키친타월로 걸어냅니다.'
+  ],
+  prep:['돼지목살 900g을 2~3번에 나눠 구워줍니다. 식힌 뒤 180g씩 나눠 담습니다.'],
+  eat:'간이 부족하면 간장을 약간 더하고, 밑반찬을 조금 곁들이거나 저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다.',
+  tips:['목살은 자체 지방이 나오므로 따로 기름을 두르지 않아도 됩니다. 고기를 요리한 후 팬에 남아 있는 기름을 그대로 사용해 채소를 볶으면 칼로리가 함께 올라가니, 키친타월로 한 번 닦아낸 뒤 볶아 주세요.']
+};
+
+var BF = {
+  title:'우둔살을 이용한 식단 구성', page:'16–17쪽',
+  allergy:'소고기, 우유(버터) · 그 밖에 간장 사용 시 대두 · 밀',
+  trim:['우둔살은 0.5cm 두께로 얇게 썰린 구이·불고기용 제품을 씁니다. 키친타월로 핏물을 가볍게 닦아줍니다.'],
+  cookTitle:'단백질 · 우둔살 굽기',
+  cook:[
+    '우둔살에 소금·후추를 뿌려 고루 버무려 밑간해줍니다.',
+    '팬을 센 불로 충분히 달군 뒤 버터 10g을 녹여줍니다. 버터 대신 올리브오일이나 식용유 2작은술(약 9g)을 사용하셔도 됩니다.',
+    '고기를 겹치지 않게 펼쳐 1분, 뒤집어 1분 구워줍니다. 붉은 기가 사라지면 바로 불을 꺼줍니다.',
+    '팬이 작으면 두 번에 나눠 구워줍니다. 한꺼번에 넣으면 물이 생겨 삶아집니다.'
+  ],
+  prep:['얇게 썰린 우둔살 1kg을 200g씩 생으로 소분해 냉동합니다. 우둔살은 다시 데우면 질겨지므로 드실 때마다 바로 구워 드시는 것이 맛있습니다.'],
+  eat:'간이 부족하면 간장을 약간 더하고, 밑반찬을 조금 곁들이거나 저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다.',
+  tips:['우둔살은 지방이 적어 오래 익히면 질겨집니다. 얇은 고기를 센 불에 짧게 굽는 것이 핵심입니다.']
+};
+
+var EG = {
+  title:'계란을 이용한 식단 구성', page:'18–19쪽',
+  allergy:'알류, 우유(버터) · 그 밖에 간장 사용 시 대두 · 밀',
+  trim:['계란 4개와 흰자 3개(약 100g)를 볼에 넣고 풀어줍니다. 시판 액상 난백을 쓰면 흰자 100g을 계량해 넣어줍니다.'],
+  cookTitle:'단백질 · 계란 스크램블',
+  cook:[
+    '풀어 둔 달걀물에 소금·후추를 한 꼬집씩 넣어 밑간해줍니다.',
+    '기름을 두르지 않으므로 코팅이 살아 있는 팬을 씁니다. 중약불에 올려 달걀물을 부어줍니다.',
+    '가장자리가 익기 시작하면 주걱으로 바깥에서 안쪽으로 크게 밀어 모아줍니다.',
+    '흐르는 달걀물이 없어질 때까지 익히고 불을 꺼줍니다. 남은 열로 마무리하면 부드럽습니다.'
+  ],
+  omeTitle:'단백질 · 계란 오믈렛',
+  ome:[
+    '풀어 둔 달걀물에 소금·후추를 한 꼬집씩 넣어 밑간해줍니다.',
+    '코팅 팬을 중약불에 올려 버터 10g을 녹여줍니다. 버터 대신 올리브오일이나 식용유 2작은술(약 9g)을 사용하셔도 됩니다.',
+    '달걀물을 붓고 젓가락으로 크게 저어 몽글몽글하게 끌어올립니다.',
+    '바닥이 익고 윗면이 반쯤 익으면 불을 약하게 줄이고 팬을 기울여 반으로 접어줍니다.',
+    '흐르는 달걀물이 없을 때까지 30초~1분 더 익혀 접시로 옮겨줍니다.'
+  ],
+  prep:['스크램블은 바로 만들어야 맛있습니다. 미리 만들고 싶다면 삶은 계란(완숙 10~11분)으로 바꿔 껍질째 냉장해 두고, 흰자는 액상 난백 팩을 준비합니다.'],
+  eat:'계란 요리는 간이 약하니 소금·후추를 조금 더 뿌려도 됩니다. 간이 부족하면 간장을 약간 더하고, 밑반찬을 조금 곁들이거나 저당·저칼로리 소스를 살짝 곁들여 드셔도 됩니다.',
+  tips:['센 불이면 바닥이 눌어붙고 질겨집니다. 기름을 두르면 지방이 늘어나므로 팬 상태가 좋지 않으면 키친타월로 오일을 얇게 닦아 내는 정도만 합니다.']
+};
+
+var SN = {
+  title:'그릭요거트 볼 · 오버나이트 오트', page:'20–23쪽',
+  tips22:['꿀은 계량 없이 두르면 쉽게 2~3배가 됩니다. 숟가락 대신 저울 위에서 짜줍니다.'],
+  tips24:['그래놀라는 제품마다 당과 지방이 크게 다릅니다. 무가당 또는 저당 제품을 고르고 40g을 저울로 잽니다.'],
+  tips23:['섞지 않고 두면 바닥의 오트밀이 마른 채로 남습니다. 넣자마자 바닥까지 한 번 섞어줍니다. 인스턴트 오트보다 압착 오트(롤드 오트)가 식감이 좋습니다.',
+          '오트밀을 마른 상태로 믹서기에 한 번 갈아서 만들면 식감이 더 부드럽습니다.']
+};
+
+/* 조리법 — 탄수화물 / 채소 원문 */
+var CARB = {
+  '밥 200g':'밥 200g — 지은 밥을 저울에 계량합니다. 냉동밥은 전자레인지 2분~2분 30초.',
+  '밥 150g':'밥 150g — 냉동야채 식단은 밥을 150g으로 줄여줍니다. 냉동밥은 전자레인지 2분.',
+  '감자 350g':'감자 350g — 싹·초록 부분을 도려내고 껍질째 2~3cm 큐브로 썰어줍니다. 찜기 15~18분, 또는 볼에서 올리브유 1큰술로 코팅해 에어프라이어 200°C 18~22분(10분쯤 한 번 흔들기). 다 익으면 소금·후추를 살짝 뿌려줍니다.',
+  '고구마 300g':'고구마 300g — 생 중량으로 재서 찜기 25~30분, 또는 에어프라이어 200°C 30~40분(중간에 한 번 뒤집기).'
+};
+var VEG = {
+  '브로콜리 200g':'브로콜리 200g — 한입 크기로 잘라 끓는 물에 1분 30초 데친 뒤 체에 펼쳐 김을 날리고, 소금·후추를 한 꼬집씩 뿌려줍니다.',
+  '양배추 200g':'양배추 200g — 심을 빼고 4~5cm로 썰어 찜기 5~6분(전자레인지는 랩 씌워 3분), 소금·후추를 한 꼬집씩 뿌려줍니다.',
+  '피망 200g':'피망 200g — 꼭지와 씨를 빼고 2cm 폭으로 썰어, 단백질을 굽고 난 팬에 1~2분 볶으며 소금·후추 한 꼬집으로 밑간해줍니다.',
+  '냉동야채 200g':'냉동야채 200g — 해동 없이, 단백질을 굽고 낸 팬에 그대로 넣어 2~3분 볶으며 소금·후추 한 꼬집으로 밑간해줍니다.'
+};
+
+var PREP_CARB = '탄수화물·채소도 함께 준비: 밥은 지어서 1끼분씩 용기에 담아 바로 냉동 · 감자는 한 번에 썰어 350g씩 냉장(먹을 때 에어프라이어 200°C 5분) · 고구마는 한 번에 썰어 300g씩 냉장 · 브로콜리는 데쳐서 물기를 빼고 200g씩 · 양배추는 썰어서 생으로 200g씩(먹을 때 데치기) · 피망은 썰어서 생으로 200g씩(먹을 때 볶기).';
+var PREP_FROZEN = '냉동야채는 봉지째 두고 200g씩 덜어 쓰기.';
+
+/* 공통 팁 */
+var TIP_SHARED = [
+  '밥 200g과 감자 350g은 탄수화물 양이 거의 같아서, 기호에 따라 바꿔 드셔도 됩니다.',
+  '에어프라이어용 올리브유 1큰술(약 13g)은 식단의 탄·단·지에 들어 있지 않습니다. 지방 약 13g, 약 120kcal가 늘어납니다.',
+  '브로콜리·양배추·피망은 서로 바꿔도 칼로리 차이가 20~30kcal 안쪽입니다.'
+];
+var TIP_FROZEN = '냉동야채에는 옥수수·완두가 들어 있어 탄수화물이 많습니다. 그래서 냉동야채 식단은 밥을 150g으로 줄였습니다.';
+
+/* 장보기 — 5끼 기준 (가이드 9쪽) */
+var SHOP = {
+  1:[['닭가슴살',1000,'g'],['쌀',450,'g','약'],['브로콜리',1000,'g'],['버터',50,'g']],
+  2:[['닭가슴살',1000,'g'],['감자',1750,'g'],['양배추',1000,'g'],['버터',50,'g']],
+  3:[['닭가슴살',1000,'g'],['쌀',450,'g','약'],['피망',1000,'g'],['버터',50,'g']],
+  4:[['닭가슴살',1000,'g'],['고구마',1500,'g'],['브로콜리',1000,'g'],['버터',50,'g']],
+  5:[['닭허벅지살',1000,'g'],['쌀',450,'g','약'],['브로콜리',1000,'g'],['버터',50,'g']],
+  6:[['닭허벅지살',1000,'g'],['감자',1750,'g'],['브로콜리',1000,'g'],['버터',50,'g']],
+  7:[['닭허벅지살',1000,'g'],['쌀',450,'g','약'],['양배추',1000,'g'],['버터',50,'g']],
+  8:[['닭허벅지살',1000,'g'],['쌀',450,'g','약'],['피망',1000,'g'],['버터',50,'g']],
+  9:[['돼지목살',900,'g'],['쌀',450,'g','약'],['브로콜리',1000,'g']],
+  10:[['돼지목살',900,'g'],['감자',1750,'g'],['양배추',1000,'g']],
+  11:[['돼지목살',900,'g'],['쌀',340,'g','약'],['냉동야채',1000,'g']],
+  12:[['돼지목살',900,'g'],['감자',1750,'g'],['피망',1000,'g']],
+  13:[['우둔살',1000,'g'],['쌀',450,'g','약'],['브로콜리',1000,'g'],['버터',50,'g']],
+  14:[['우둔살',1000,'g'],['감자',1750,'g'],['브로콜리',1000,'g'],['버터',50,'g']],
+  15:[['우둔살',1000,'g'],['쌀',450,'g','약'],['양배추',1000,'g'],['버터',50,'g']],
+  16:[['우둔살',1000,'g'],['쌀',340,'g','약'],['냉동야채',1000,'g'],['버터',50,'g']],
+  17:[['우둔살',1000,'g'],['쌀',450,'g','약'],['계란',10,'ea'],['브로콜리',1000,'g']],
+  18:[['닭허벅지살',1000,'g'],['쌀',450,'g','약'],['계란',10,'ea'],['양배추',1000,'g']],
+  19:[['계란',20,'ea'],['흰자',15,'wh'],['쌀',450,'g','약'],['브로콜리',1000,'g']],
+  20:[['계란',20,'ea'],['흰자',15,'wh'],['감자',1750,'g'],['양배추',1000,'g']],
+  21:[['계란',20,'ea'],['흰자',15,'wh'],['쌀',450,'g','약'],['피망',1000,'g'],['버터',50,'g']],
+  22:[['그릭요거트',1250,'g'],['바나나',5,'ea'],['블루베리',500,'g'],['꿀',100,'g'],['아몬드',100,'g']],
+  23:[['오트밀',250,'g'],['우유',1000,'ml'],['그릭요거트',750,'g'],['바나나',5,'ea']],
+  24:[['그릭요거트',1250,'g'],['그래놀라',200,'g'],['바나나',5,'ea'],['블루베리',500,'g'],['꿀',35,'g'],['치아시드',50,'g']]
+};
+var SGROUPS = [
+  {name:'정육 · 계란', keys:['닭가슴살','닭허벅지살','돼지목살','우둔살','계란','흰자']},
+  {name:'곡물 · 탄수화물', keys:['쌀','감자','고구마','오트밀','그래놀라']},
+  {name:'채소 · 과일', keys:['브로콜리','양배추','피망','냉동야채','바나나','블루베리']},
+  {name:'유제품 · 기타', keys:['그릭요거트','우유','버터','꿀','아몬드','치아시드']}
+];
+
+/* 칼로리 가이드 — 가이드 4쪽 */
+var ROWS = {m:[60,70,80,90], f:[50,60,70,80]};
+var KCAL = {
+  m:{60:{loss:1900,keep:2350}, 70:{loss:2050,keep:2550}, 80:{loss:2200,keep:2750}, 90:{loss:2350,keep:2900}},
+  f:{50:{loss:1450,keep:1800}, 60:{loss:1600,keep:2050}, 70:{loss:1750,keep:2200}, 80:{loss:1900,keep:2400}}
+};
+/* 가이드 4쪽 식단 구성 예시 */
+var PRESETS = [
+  {id:'p1', t:'남성 70kg · 감량', k:2050, meals:3, g:'m', w:70, goal:'loss', slots:{b:[1], l:[9], d:[13], s:[]}},
+  {id:'p2', t:'여성 60kg · 유지', k:2050, meals:3, g:'f', w:60, goal:'keep', slots:{b:[3], l:[14], d:[18], s:[]}},
+  {id:'p3', t:'남성 80kg · 유지', k:2750, meals:4, g:'m', w:80, goal:'keep', slots:{b:[5], l:[13], d:[17], s:[24]}},
+  {id:'p4', t:'여성 60kg · 감량', k:1600, meals:3, g:'f', w:60, goal:'loss', slots:{b:[23], l:[4], d:[], s:[22]}}
+];
+
+var SLOTS = [{k:'b', n:'아침'}, {k:'l', n:'점심'}, {k:'d', n:'저녁'}, {k:'s', n:'간식'}];
+var SLOT_NAME = {b:'아침', l:'점심', d:'저녁', s:'간식'};
+
+/* ============================================================
+   저장
+   ============================================================ */
+var PRE = 'rbm.v1.';
+function get(k, def){
+  try{
+    var v = localStorage.getItem(PRE + k);
+    return v === null ? def : JSON.parse(v);
+  }catch(e){ return def; }
+}
+function set(k, v){
+  try{ localStorage.setItem(PRE + k, JSON.stringify(v)); }catch(e){}
+}
+function sget(k, def){
+  try{
+    var v = sessionStorage.getItem(PRE + k);
+    return v === null ? def : JSON.parse(v);
+  }catch(e){ return def; }
+}
+function sset(k, v){
+  try{ sessionStorage.setItem(PRE + k, JSON.stringify(v)); }catch(e){}
+}
+
+var state = {
+  tab: sget('tab', 'plan'),
+  plan: {
+    b: get('pl.b', []), l: get('pl.l', []), d: get('pl.d', []), s: get('pl.s', [])
+  },
+  guide: {
+    g: get('guide.g', 'm'),
+    w: get('guide.w', 70),
+    goal: get('guide.goal', 'loss'),
+    act: get('guide.act', 'norm')
+  },
+  filter: sget('filter', 'all'),
+  q: sget('q', ''),
+  open: sget('open', []),
+  resetArmed: 0
+};
+
+/* qty / checks */
+var QTY = {}, CHK = {};
+DISHES.forEach(function(d){
+  var q = get('q.' + d.id, 0);
+  if(q > 0) QTY[d.id] = q;
+});
+
+/* ============================================================
+   유틸
+   ============================================================ */
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function fmt(n){
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function catOf(k){
+  for(var i=0;i<CATS.length;i++) if(CATS[i].k === k) return CATS[i];
+  return CATS[0];
+}
+function guideKcal(){
+  var g = state.guide;
+  var row = KCAL[g.g][g.w] || KCAL[g.g][ROWS[g.g][0]];
+  var v = row[g.goal];
+  if(g.act === 'low') v -= 300;
+  return v;
+}
+function guideMeals(){
+  return Math.max(3, Math.round(guideKcal() / 650));
+}
+function guideLabel(){
+  var g = state.guide;
+  var wl = (g.g === 'm' && g.w === 90) || (g.g === 'f' && g.w === 80) ? g.w + 'kg 이상' : g.w + 'kg';
+  return (g.g === 'm' ? '남성' : '여성') + ' ' + wl + ' · ' + (g.goal === 'loss' ? '감량' : '유지')
+        + (g.act === 'low' ? ' · 활동 적음' : '');
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1900);
+}
+
+/* ============================================================
+   식단 계산
+   ============================================================ */
+function planTotals(){
+  var t = {c:0, p:0, f:0, k:0, n:0};
+  SLOTS.forEach(function(s){
+    state.plan[s.k].forEach(function(id){
+      var d = BY_ID[id];
+      if(!d) return;
+      t.c += d.c; t.p += d.p; t.f += d.f; t.k += d.k; t.n++;
+    });
+  });
+  return t;
+}
+
+/* ============================================================
+   탭 1 — 식단 짜기
+   ============================================================ */
+function renderPlan(){
+  var t = planTotals();
+  var target = guideKcal();
+
+  document.getElementById('plateKcal').textContent = fmt(t.k);
+  document.getElementById('sumC').textContent = t.c;
+  document.getElementById('sumP').textContent = t.p;
+  document.getElementById('sumF').textContent = t.f;
+  document.getElementById('sumK').textContent = fmt(t.k);
+  document.getElementById('targetK').textContent = fmt(target);
+  document.getElementById('targetK2').textContent = fmt(target);
+  document.getElementById('targetMeta').innerHTML = esc(guideLabel()) + ' · 하루 ' + guideMeals() + '끼 '
+    + '<button data-act="tab" data-k="guide">바꾸기</button>';
+
+  var pct = target > 0 ? Math.min(100, Math.round(t.k / target * 100)) : 0;
+  document.getElementById('gaugeFill').style.width = pct + '%';
+  var diff = t.k - target;
+  var diffTxt;
+  if(t.n === 0) diffTxt = '아직 비어 있음';
+  else if(diff > 0) diffTxt = '목표보다 ' + fmt(diff) + 'kcal 많음';
+  else if(diff < 0) diffTxt = fmt(-diff) + 'kcal 남음';
+  else diffTxt = '목표와 같음';
+  document.getElementById('diffTxt').textContent = diffTxt;
+
+  /* 도넛: 탄·단·지 열량 비율 */
+  var ck = t.c * 4, pk = t.p * 4, fk = t.f * 9;
+  var tot = ck + pk + fk;
+  var plate = document.getElementById('plate');
+  if(tot <= 0){
+    plate.style.background = 'conic-gradient(var(--paper-2) 0 100%)';
+  }else{
+    var a = ck / tot * 100, b = a + pk / tot * 100;
+    plate.style.background = 'conic-gradient(var(--carb) 0 ' + a.toFixed(2) + '%, var(--prot) ' + a.toFixed(2) + '% ' + b.toFixed(2) + '%, var(--fat) ' + b.toFixed(2) + '% 100%)';
+  }
+
+  /* 프리셋 활성 표시 */
+  document.querySelectorAll('#presets .preset').forEach(function(el){
+    var id = el.getAttribute('data-p');
+    var p = null;
+    PRESETS.forEach(function(x){ if(x.id === id) p = x; });
+    var on = p && state.guide.g === p.g && state.guide.w === p.w && state.guide.goal === p.goal
+             && JSON.stringify(state.plan) === JSON.stringify(p.slots);
+    el.classList.toggle('on', !!on);
+  });
+
+  /* 끼니 */
+  var host = document.getElementById('slots');
+  var html = '';
+  SLOTS.forEach(function(s){
+    var ids = state.plan[s.k];
+    var sub = 0;
+    ids.forEach(function(id){ if(BY_ID[id]) sub += BY_ID[id].k; });
+    html += '<div class="slot">';
+    html += '<div class="slot-h"><span class="slot-n">' + s.n + '</span>';
+    html += '<span class="slot-k">' + (ids.length ? fmt(sub) + ' kcal' : '비어 있음') + '</span>';
+    html += '<button class="slot-add" data-act="pick" data-slot="' + s.k + '">추가</button></div>';
+    if(!ids.length){
+      html += '<div class="slot-empty">아직 담은 식단이 없어요.</div>';
+    }else{
+      ids.forEach(function(id, i){
+        var d = BY_ID[id];
+        if(!d) return;
+        html += '<div class="pitem">'
+              + '<span class="pno">' + d.id + '</span>'
+              + '<span class="nm">' + esc(d.nm) + '</span>'
+              + '<span class="kc">' + d.k + '</span>'
+              + '<button class="rm" data-act="rm" data-slot="' + s.k + '" data-i="' + i + '" aria-label="빼기">×</button>'
+              + '</div>';
+      });
+    }
+    html += '</div>';
+  });
+  host.innerHTML = html;
+}
+
+function savePlan(){
+  SLOTS.forEach(function(s){ set('pl.' + s.k, state.plan[s.k]); });
+}
+
+function renderPresets(){
+  var host = document.getElementById('presets');
+  host.innerHTML = PRESETS.map(function(p){
+    return '<button class="preset" data-act="preset" data-p="' + p.id + '">'
+         + '<b>' + esc(p.t) + '</b>'
+         + '<span>' + fmt(p.k) + ' kcal · ' + p.meals + '끼</span></button>';
+  }).join('');
+}
+
+/* ============================================================
+   탭 2 — 레시피
+   ============================================================ */
+function renderFilters(){
+  var host = document.getElementById('filters');
+  host.innerHTML = CATS.map(function(c){
+    return '<button class="fchip" data-act="filter" data-v="' + c.k + '" aria-pressed="' + (state.filter === c.k) + '">' + c.name + '</button>';
+  }).join('');
+}
+
+function matches(d){
+  if(state.filter !== 'all' && d.cat !== state.filter) return false;
+  var q = state.q.trim().toLowerCase();
+  if(!q) return true;
+  var hay = (d.nm + ' ' + d.prot + ' ' + d.carb + ' ' + d.veg + ' ' + d.id + '번').toLowerCase();
+  return hay.indexOf(q) >= 0;
+}
+
+function recipeBlocks(d){
+  var out = [];
+  if(d.cat === 'sn') return snackBlocks(d);
+
+  var cat = {cb:CB, ct:CT, pk:PK, bf:BF, eg:EG}[d.cat];
+
+  out.push({t:'손질', kind:'ul', items:cat.trim});
+
+  if(d.cat === 'eg' && d.ome){
+    out.push({t:cat.omeTitle, kind:'ol', items:cat.ome});
+  }else{
+    out.push({t:cat.cookTitle, kind:'ol', items:cat.cook});
+  }
+
+  if(d.egg){
+    out.push({t:'함께 — 삶은 계란 2개', kind:'ol', items:[
+      '끓는 물에 냉장 계란 2개를 국자로 살살 넣고 반숙 7분, 완숙 10분 삶아줍니다.',
+      '찬물에 담가 식힌 뒤 껍질을 벗겨 반으로 잘라줍니다.'
+    ]});
+  }
+
+  var carbVeg = [];
+  if(d.carb && CARB[d.carb]) carbVeg.push(CARB[d.carb]);
+  if(d.veg && VEG[d.veg]) carbVeg.push(VEG[d.veg]);
+  if(carbVeg.length) out.push({t:'탄수화물 · 채소', kind:'ul', items:carbVeg});
+
+  var prep = cat.prep.slice();
+  var lineup = PREP_CARB + (d.carb === '밥 150g' ? ' ' + PREP_FROZEN : '');
+  prep.push(lineup);
+  out.push({t:'밀프렙 · 5끼를 미리', kind:'ol', items:prep});
+
+  if(cat.eat) out.push({t:'드실 때', kind:'p', items:[cat.eat]});
+
+  var tips = cat.tips.slice();
+  TIP_SHARED.forEach(function(x){ tips.push(x); });
+  if(d.carb === '밥 150g') tips.splice(1, 0, TIP_FROZEN);
+  out.push({t:'Small Tip · 알고 있으면 좋은 점', kind:'ul', items:tips});
+
+  out.push({t:'알레르기', kind:'allerg', items:[cat.allergy]});
+  return out;
+}
+
+function snackBlocks(d){
+  var out = [];
+  if(d.id === 22){
+    out.push({t:'재료', kind:'ring', items:[
+      ['그릭요거트','250g'],['바나나','1개(120g)'],['블루베리','100g'],['꿀','1큰술(20g)'],['아몬드','20g(약 15알)']
+    ]});
+    out.push({t:'손질', kind:'ul', items:[
+      '바나나는 껍질을 벗겨 1cm 두께로 썰고, 블루베리는 흐르는 물에 헹궈 물기를 빼줍니다.',
+      '22번은 아몬드 20g(약 15알)을 굵게 다지고, 24번은 그래놀라 40g과 치아시드 10g을 계량합니다.'
+    ]});
+    out.push({t:'만드는 법', kind:'ol', items:[
+      '그릇에 그릭요거트 250g을 평평하게 담아줍니다.',
+      '바나나와 블루베리를 올려줍니다.',
+      '꿀 1큰술(20g)을 가늘게 두르고 다진 아몬드를 뿌려줍니다.'
+    ]});
+    out.push({t:'Small Tip · 알고 있으면 좋은 점', kind:'ul', items:SN.tips22});
+    out.push({t:'알레르기', kind:'allerg', items:['우유 · 그 밖에 견과(아몬드)']});
+  }
+  if(d.id === 24){
+    out.push({t:'재료', kind:'ring', items:[
+      ['그릭요거트','250g'],['그래놀라','40g'],['바나나','1개(120g)'],['블루베리','100g'],['꿀','1작은술(7g)'],['치아시드','10g(1큰술)']
+    ]});
+    out.push({t:'손질', kind:'ul', items:[
+      '바나나는 껍질을 벗겨 1cm 두께로 썰고, 블루베리는 흐르는 물에 헹궈 물기를 빼줍니다.',
+      '22번은 아몬드 20g(약 15알)을 굵게 다지고, 24번은 그래놀라 40g과 치아시드 10g을 계량합니다.'
+    ]});
+    out.push({t:'만드는 법', kind:'ol', items:[
+      '그릇에 그릭요거트 250g을 담고 치아시드 10g을 섞어줍니다.',
+      '바나나와 블루베리를 올리고 꿀 1작은술(7g)을 둘러줍니다.',
+      '드시기 직전에 그래놀라 40g을 올려줍니다.'
+    ]});
+    out.push({t:'Small Tip · 알고 있으면 좋은 점', kind:'ul', items:SN.tips24});
+    out.push({t:'알레르기', kind:'allerg', items:['우유 · 그 밖에 그래놀라 원료(밀·견과·대두 등) 라벨 확인, 치아시드']});
+  }
+  if(d.id === 23){
+    out.push({t:'재료', kind:'ring', items:[
+      ['오트밀','50g'],['우유','200ml'],['그릭요거트','150g'],['바나나','1개(120g)']
+    ]});
+    out.push({t:'손질', kind:'ul', items:['밀폐 용기(약 500ml)와 바나나 1개를 준비합니다.']});
+    out.push({t:'만들기', kind:'ol', items:[
+      '자기 전: 용기에 오트밀 50g, 우유 200ml, 그릭요거트 150g을 넣고 바닥까지 고루 섞어줍니다.',
+      '뚜껑을 닫아 냉장에서 최소 6시간 불려줍니다.',
+      '아침: 한 번 저어 농도를 확인하고, 바나나 1개를 썰어 올려줍니다.'
+    ]});
+    out.push({t:'밀프렙 · 5끼를 미리', kind:'ol', items:[
+      '용기 5개에 오트밀 50g · 우유 200ml · 그릭요거트 150g을 각각 넣고 고루 섞어줍니다.',
+      '뚜껑을 닫아 냉장에 둡니다. 만든 지 2~3일 안에 드시면 됩니다.',
+      '바나나는 갈변하므로 드시는 날 아침에 썰어줍니다.'
+    ]});
+    out.push({t:'드실 때', kind:'p', items:['너무 되직하면 물을 조금씩 더해 원하는 질감으로 맞춰 드시면 됩니다.']});
+    out.push({t:'Small Tip · 알고 있으면 좋은 점', kind:'ul', items:SN.tips23});
+    out.push({t:'알레르기', kind:'allerg', items:['우유 · 그 밖에 귀리(밀 교차접촉 가능, 라벨 확인)']});
+  }
+  return out;
+}
+
+function blockHtml(b){
+  if(b.kind === 'allerg'){
+    return '<div class="allerg"><b>알레르기</b> ' + esc(b.items[0]) + '</div>';
+  }
+  if(b.kind === 'p'){
+    return '<div class="rsec"><h4>' + esc(b.t) + '</h4><ul>'
+      + b.items.map(function(x){ return '<li style="padding-left:0">' + esc(x) + '</li>'; }).join('')
+      + '</ul></div>';
+  }
+  if(b.kind === 'ring'){
+    return '<div class="rsec"><h4>' + esc(b.t) + '</h4><ul class="ring">'
+      + b.items.map(function(x){ return '<li><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('')
+      + '</ul></div>';
+  }
+  var tag = b.kind === 'ol' ? 'ol' : 'ul';
+  return '<div class="rsec"><h4>' + esc(b.t) + '</h4><' + tag + '>'
+    + b.items.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('')
+    + '</' + tag + '></div>';
+}
+
+function renderRecipes(){
+  var host = document.getElementById('recipeList');
+  var list = DISHES.filter(matches);
+  if(!list.length){
+    host.innerHTML = '<div class="empty">조건에 맞는 식단이 없어요.<br>다른 재료로 찾아보세요.</div>';
+    return;
+  }
+  var html = '';
+  list.forEach(function(d){
+    var open = state.open.indexOf(d.id) >= 0;
+    html += '<article class="rcard' + (open ? ' open' : '') + '" data-id="' + d.id + '">';
+    html += '<button class="rhead" data-act="toggle" data-id="' + d.id + '" aria-expanded="' + open + '">';
+    html += '<span class="rno">' + String(d.id).padStart(2, '0') + '</span>';
+    html += '<span class="rmain"><span class="rtitle">' + esc(d.nm) + '</span>';
+    html += '<span class="rmacro">탄 ' + d.c + ' · 단 ' + d.p + ' · 지 ' + d.f + '</span></span>';
+    html += '<span class="rkcal">' + d.k + '<em>kcal</em></span>';
+    html += '<svg class="rchev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 8 4 4 4-4"/></svg>';
+    html += '</button>';
+
+    if(open){
+      html += '<div class="rbody">';
+      var sum = d.cat === 'sn'
+        ? d.prot
+        : d.prot + ' + ' + d.carb + ' + ' + d.veg;
+      html += '<div class="rsum"><b>' + esc(sum) + '</b><br>탄 ' + d.c + 'g · 단 ' + d.p + 'g · 지 ' + d.f + 'g · ' + d.k + 'kcal</div>';
+      html += '<div class="racts">'
+           + '<button class="act pri" data-act="addPlan" data-id="' + d.id + '">오늘 식단에 추가</button>'
+           + '<button class="act" data-act="addShop" data-id="' + d.id + '">5끼 장보기에 추가</button>'
+           + '</div>';
+      recipeBlocks(d).forEach(function(b){ html += blockHtml(b); });
+      html += '<div class="pgref">가이드 ' + esc(d.pg) + '</div>';
+      html += '</div>';
+    }
+    html += '</article>';
+  });
+  host.innerHTML = html;
+}
+
+/* ============================================================
+   탭 3 — 장보기
+   ============================================================ */
+function qtyOf(id){ return QTY[id] || 0; }
+
+function renderPicker(){
+  var host = document.getElementById('picker');
+  var html = '';
+  CATS.forEach(function(c){
+    if(c.k === 'all') return;
+    var list = DISHES.filter(function(d){ return d.cat === c.k; });
+    if(!list.length) return;
+    html += '<div class="pickgroup"><div class="pickhead">' + esc(c.name) + '</div>';
+    list.forEach(function(d){
+      var q = qtyOf(d.id);
+      html += '<div class="pickrow' + (q ? ' on' : '') + '">'
+            + '<span class="pno">' + d.id + '</span>'
+            + '<span class="nm">' + esc(d.nm) + '</span>'
+            + '<span class="step">'
+            + '<button data-act="qdec" data-id="' + d.id + '" aria-label="줄이기"' + (q ? '' : ' disabled') + '>−</button>'
+            + '<span class="q' + (q ? ' on' : '') + '">' + (q ? (q * 5) + '끼' : '0') + '</span>'
+            + '<button data-act="qinc" data-id="' + d.id + '" aria-label="늘리기"' + (q >= 12 ? ' disabled' : '') + '>+</button>'
+            + '</span></div>';
+    });
+    html += '</div>';
+  });
+  host.innerHTML = html;
+}
+
+function buildShop(){
+  var map = {};
+  var order = [];
+  DISHES.forEach(function(d){
+    var q = qtyOf(d.id);
+    if(!q) return;
+    (SHOP[d.id] || []).forEach(function(it){
+      var name = it[0], amt = it[1] * q, unit = it[2], approx = it[3] === '약';
+      if(!map[name]){
+        map[name] = {name:name, amt:amt, unit:unit, approx:approx};
+        order.push(name);
+      }else{
+        map[name].amt += amt;
+        if(approx) map[name].approx = true;
+      }
+    });
+  });
+  return order.map(function(n){ return map[n]; });
+}
+
+function fmtAmt(o){
+  var a = o.amt, u = o.unit;
+  if(u === 'g'){
+    if(a >= 1000){
+      var kg = a / 1000;
+      var s = (Math.round(kg * 100) / 100).toString();
+      return s + 'kg';
+    }
+    return Math.round(a) + 'g';
+  }
+  if(u === 'ml'){
+    if(a >= 1000) return (Math.round(a / 100) / 1) + 'L';
+    return Math.round(a) + 'ml';
+  }
+  if(u === 'wh') return a + '개분';
+  return a + '개';
+}
+
+function renderShopList(){
+  var items = buildShop();
+  var host = document.getElementById('shopList');
+  var countEl = document.getElementById('shopCount');
+
+  if(!items.length){
+    host.innerHTML = '<div class="empty">아직 담은 식단이 없어요.<br>위에서 수량을 올리거나 레시피에서 <b>5끼 장보기에 추가</b>를 눌러 보세요.</div>';
+    if(countEl) countEl.textContent = '';
+    return;
+  }
+
+  var done = 0;
+  items.forEach(function(o){ if(get('chk.' + o.name, false)) done++; });
+  if(countEl) countEl.textContent = items.length + '개 중 ' + done + '개 담음';
+
+  var byName = {};
+  items.forEach(function(o){ byName[o.name] = o; });
+
+  var html = '<div class="shopbar"><span>' + (done ? '<b>' + done + '</b> / ' : '') + items.length
+           + '개 재료</span>'
+           + (done ? '<button class="clr" data-act="clearChk">체크 지우기</button>' : '')
+           + '</div>';
+
+  SGROUPS.forEach(function(g){
+    var rows = g.keys.filter(function(k){ return byName[k]; });
+    if(!rows.length) return;
+    html += '<div class="sgroup"><h5>' + esc(g.name) + '</h5>';
+    rows.forEach(function(k){
+      var o = byName[k];
+      var on = get('chk.' + k, false);
+      html += '<div class="srow' + (on ? ' done' : '') + '">'
+            + '<button class="chk" data-act="chk" data-k="' + esc(k) + '" aria-pressed="' + (!!on) + '" aria-label="' + esc(k) + ' 체크"></button>'
+            + '<span class="sname">' + esc(k) + '</span>'
+            + '<span class="sq">' + (o.approx ? '약 ' : '') + fmtAmt(o) + '</span>'
+            + '</div>';
+    });
+    html += '</div>';
+  });
+
+  host.innerHTML = html;
+}
+
+/* ============================================================
+   탭 4 — 가이드
+   ============================================================ */
+function renderGuide(){
+  var g = state.guide;
+
+  document.querySelectorAll('#segGender button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.g);
+  });
+  document.querySelectorAll('#segGoal button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.goal);
+  });
+  document.querySelectorAll('#segAct button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-v') === g.act);
+  });
+
+  var chipHost = document.getElementById('chipsWeight');
+  chipHost.innerHTML = ROWS[g.g].map(function(w){
+    var lbl = (g.g === 'm' && w === 90) || (g.g === 'f' && w === 80) ? w + 'kg↑' : w + 'kg';
+    return '<button class="chip" data-act="weight" data-v="' + w + '" aria-pressed="' + (g.w === w) + '">' + lbl + '</button>';
+  }).join('');
+
+  var kcal = guideKcal();
+  var meals = guideMeals();
+  var base = KCAL[g.g][g.w][g.goal];
+  document.getElementById('guideResult').innerHTML =
+      '<div><div class="rk"><span class="mono">' + fmt(kcal) + '</span><em>kcal</em></div>'
+    + '<div class="rmeta">' + esc(guideLabel()) + '<br>' + (g.act === 'low'
+        ? '주 3~5회 기준 ' + fmt(base) + ' − 300kcal'
+        : '주 3~5회 운동 기준') + '</div></div>'
+    + '<div class="rnote">하루 식단<b>' + meals + '끼</b></div>';
+
+  /* 칼로리 표 */
+  var rows = ROWS[g.g];
+  var h = '<thead><tr><th>' + (g.g === 'm' ? '남성' : '여성') + ' 체중</th><th>감량</th><th>유지</th></tr></thead><tbody>';
+  rows.forEach(function(w){
+    var lab = (g.g === 'm' && w === 90) || (g.g === 'f' && w === 80) ? w + 'kg 이상' : w + 'kg';
+    var on = (w === g.w);
+    h += '<tr' + (on ? ' class="on"' : '') + '><td>' + lab + '</td>'
+      + '<td class="mono' + (on && g.goal === 'loss' ? ' hl' : '') + '">' + fmt(KCAL[g.g][w].loss) + '</td>'
+      + '<td class="mono' + (on && g.goal === 'keep' ? ' hl' : '') + '">' + fmt(KCAL[g.g][w].keep) + '</td></tr>';
+  });
+  h += '</tbody>';
+  document.getElementById('guideTable').innerHTML = h;
+}
+
+/* ============================================================
+   시트 (끼니 선택 / 식단 고르기)
+   ============================================================ */
+var sheetEl = document.getElementById('sheet');
+
+function openSheet(title, hint, bodyHtml){
+  document.getElementById('sheetTitle').textContent = title;
+  document.getElementById('sheetHint').textContent = hint || '';
+  document.getElementById('sheetBody').innerHTML = bodyHtml;
+  sheetEl.hidden = false;
+}
+function closeSheet(){ sheetEl.hidden = true; }
+
+function openDishPicker(slotKey){
+  var body = '';
+  CATS.forEach(function(c){
+    if(c.k === 'all') return;
+    var list = DISHES.filter(function(d){ return d.cat === c.k; });
+    if(!list.length) return;
+    body += '<div class="pickhead" style="margin-top:10px">' + esc(c.name) + '</div>';
+    list.forEach(function(d){
+      body += '<button class="opt" data-act="addTo" data-slot="' + slotKey + '" data-id="' + d.id + '">'
+            + '<span class="no">' + d.id + '</span><b>' + esc(d.nm) + '</b>'
+            + '<span class="kc">' + d.k + ' kcal</span></button>';
+    });
+  });
+  openSheet(SLOT_NAME[slotKey] + '에 담을 식단', '한 번에 하나씩 담깁니다.', body);
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+function switchTab(k){
+  state.tab = k;
+  sset('tab', k);
+  document.querySelectorAll('[data-panel]').forEach(function(p){
+    p.classList.toggle('on', p.getAttribute('data-panel') === k);
+  });
+  document.querySelectorAll('.tabbtn').forEach(function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-k') === k ? 'true' : 'false');
+  });
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if(!el) return;
+  var act = el.getAttribute('data-act');
+
+  if(act === 'tab'){ switchTab(el.getAttribute('data-k')); return; }
+  if(act === 'closeSheet'){ closeSheet(); return; }
+
+  if(act === 'filter'){
+    state.filter = el.getAttribute('data-v');
+    sset('filter', state.filter);
+    renderFilters();
+    renderRecipes();
+    return;
+  }
+  if(act === 'qclear'){
+    var qi = document.getElementById('q');
+    qi.value = ''; state.q = ''; sset('q', '');
+    document.getElementById('qClear').hidden = true;
+    renderRecipes();
+    return;
+  }
+  if(act === 'toggle'){
+    var id = parseInt(el.getAttribute('data-id'), 10);
+    var i = state.open.indexOf(id);
+    if(i < 0) state.open.push(id); else state.open.splice(i, 1);
+    sset('open', state.open);
+    renderRecipes();
+    return;
+  }
+  if(act === 'addPlan'){
+    var apId = parseInt(el.getAttribute('data-id'), 10);
+    var body = SLOTS.map(function(s){
+      return '<button class="opt" data-act="slot" data-id="' + apId + '" data-slot="' + s.k + '">'
+           + '<b>' + s.n + '</b><span class="kc">' + (state.plan[s.k].length ? state.plan[s.k].length + '개 담김' : '') + '</span></button>';
+    }).join('');
+    openSheet('어느 끼니에 담을까요?', BY_ID[apId].nm, body);
+    return;
+  }
+  if(act === 'slot'){
+    var did = parseInt(el.getAttribute('data-id'), 10);
+    var sk = el.getAttribute('data-slot');
+    state.plan[sk].push(did);
+    savePlan();
+    closeSheet();
+    renderPlan();
+    toast(did + '번 · ' + SLOT_NAME[sk] + '에 담았어요');
+    return;
+  }
+  if(act === 'pick'){
+    openDishPicker(el.getAttribute('data-slot'));
+    return;
+  }
+  if(act === 'addTo'){
+    var did2 = parseInt(el.getAttribute('data-id'), 10);
+    var sk2 = el.getAttribute('data-slot');
+    state.plan[sk2].push(did2);
+    savePlan();
+    renderPlan();
+    toast(did2 + '번을 ' + SLOT_NAME[sk2] + '에 담았어요');
+    /* 시트는 열어 둔 채로 계속 담을 수 있게 한다 */
+    return;
+  }
+  if(act === 'rm'){
+    var sk3 = el.getAttribute('data-slot');
+    var idx = parseInt(el.getAttribute('data-i'), 10);
+    state.plan[sk3].splice(idx, 1);
+    savePlan();
+    renderPlan();
+    return;
+  }
+  if(act === 'preset'){
+    var pid = el.getAttribute('data-p');
+    var p = null;
+    PRESETS.forEach(function(x){ if(x.id === pid) p = x; });
+    if(!p) return;
+    state.plan = {b:p.slots.b.slice(), l:p.slots.l.slice(), d:p.slots.d.slice(), s:p.slots.s.slice()};
+    state.guide.g = p.g; state.guide.w = p.w; state.guide.goal = p.goal; state.guide.act = 'norm';
+    savePlan();
+    set('guide.g', p.g); set('guide.w', p.w); set('guide.goal', p.goal); set('guide.act', 'norm');
+    renderPlan(); renderGuide(); renderShopList();
+    toast(p.t + ' 식단을 담았어요');
+    return;
+  }
+  if(act === 'reset'){
+    var btn = document.getElementById('resetBtn');
+    if(!state.resetArmed){
+      state.resetArmed = 1;
+      btn.classList.add('arm');
+      btn.textContent = '한 번 더 누르면 전부 비웁니다';
+      setTimeout(function(){
+        state.resetArmed = 0;
+        btn.classList.remove('arm');
+        btn.textContent = '담은 식단 전부 비우기';
+      }, 4000);
+      return;
+    }
+    state.resetArmed = 0;
+    btn.classList.remove('arm');
+    btn.textContent = '담은 식단 전부 비우기';
+    state.plan = {b:[], l:[], d:[], s:[]};
+    savePlan();
+    renderPlan();
+    toast('담은 식단을 비웠어요');
+    return;
+  }
+
+  if(act === 'qinc' || act === 'qdec'){
+    var qid = parseInt(el.getAttribute('data-id'), 10);
+    var cur = qtyOf(qid);
+    var next = act === 'qinc' ? Math.min(12, cur + 1) : Math.max(0, cur - 1);
+    if(next === 0){
+      delete QTY[qid];
+      set('q.' + qid, 0);
+    }else{
+      QTY[qid] = next;
+      set('q.' + qid, next);
+    }
+    renderPicker();
+    renderShopList();
+    return;
+  }
+  if(act === 'addShop'){
+    var sid = parseInt(el.getAttribute('data-id'), 10);
+    var cq = qtyOf(sid);
+    var nq = Math.min(12, cq + 1);
+    QTY[sid] = nq;
+    set('q.' + sid, nq);
+    renderPicker();
+    renderShopList();
+    toast(nq * 5 + '끼 분량으로 담았어요 · 장보기 탭');
+    return;
+  }
+  if(act === 'chk'){
+    var ck = el.getAttribute('data-k');
+    var cur2 = get('chk.' + ck, false);
+    set('chk.' + ck, !cur2);
+    renderShopList();
+    return;
+  }
+  if(act === 'clearChk'){
+    buildShop().forEach(function(o){ set('chk.' + o.name, false); });
+    renderShopList();
+    toast('체크를 지웠어요');
+    return;
+  }
+
+  if(act === 'gender'){
+    var gv = el.getAttribute('data-v');
+    if(state.guide.g === gv) return;
+    state.guide.g = gv;
+    state.guide.w = ROWS[gv][1];
+    set('guide.g', gv); set('guide.w', state.guide.w);
+    renderGuide(); renderPlan();
+    return;
+  }
+  if(act === 'weight'){
+    state.guide.w = parseInt(el.getAttribute('data-v'), 10);
+    set('guide.w', state.guide.w);
+    renderGuide(); renderPlan();
+    return;
+  }
+  if(act === 'goal'){
+    state.guide.goal = el.getAttribute('data-v');
+    set('guide.goal', state.guide.goal);
+    renderGuide(); renderPlan();
+    return;
+  }
+  if(act === 'act'){
+    state.guide.act = el.getAttribute('data-v');
+    set('guide.act', state.guide.act);
+    renderGuide(); renderPlan();
+    return;
+  }
+});
+
+document.getElementById('q').addEventListener('input', function(e){
+  state.q = e.target.value;
+  sset('q', state.q);
+  document.getElementById('qClear').hidden = !state.q;
+  renderRecipes();
+});
+document.getElementById('qClear').hidden = !state.q;
+
+/* ============================================================
+   시작
+   ============================================================ */
+document.getElementById('q').value = state.q || '';
+renderPresets();
+renderPlan();
+renderFilters();
+renderRecipes();
+renderPicker();
+renderShopList();
+renderGuide();
+
+/* 저장된 탭 복원 */
+if(state.tab && state.tab !== 'plan') switchTab(state.tab);
+
+})();
+</script>
+</body>
+</html>
