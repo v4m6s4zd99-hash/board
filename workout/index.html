@@ -91,7 +91,6 @@ h1,h2,p,ol,ul{margin:0}
   font-family:"Barlow Condensed",sans-serif;
   font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);
 }
-.brand em{font-style:normal;color:var(--accent);padding:0 4px}
 .prg{
   font-family:"Barlow Condensed",sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;
   text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:2px 8px;
@@ -419,7 +418,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
   <header class="mast">
     <div class="mast-top">
-      <span class="brand" id="brand">Raybang Fitness<em>·</em>Level 1</span>
+      <span class="brand" id="brand">Level 1</span>
       <span class="prg" id="prg">8주 프로그램</span>
     </div>
     <div class="mast-main">
@@ -890,7 +889,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
   /* ============ 렌더: 머리 ============ */
   function renderMast(){
-    elBrand.innerHTML = 'Raybang Fitness<em>·</em>' + (level === 1 ? 'Level 1' : 'Level 2');
+    elBrand.textContent = level === 1 ? 'Level 1' : 'Level 2';
     elPrg.textContent = level === 1 ? '8주 프로그램' : '8주 · 4단계';
   }
 
