@@ -262,6 +262,7 @@ input{font-family:inherit;color:inherit}
 .ring li{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-2);padding:5px 0;border-bottom:1px dotted var(--line)}
 .ring li:last-child{border-bottom:0}
 .ring li b{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);font-size:12px;white-space:nowrap}
+.rtext{margin:0;font-size:13px;line-height:1.62;color:var(--ink-2)}
 .allerg{
   margin-top:15px;font-size:11.5px;line-height:1.55;color:var(--ink-2);
   background:var(--paper-2);border-radius:11px;padding:9px 11px;
@@ -1193,9 +1194,7 @@ function blockHtml(b){
     return '<div class="allerg"><b>알레르기</b> ' + esc(b.items[0]) + '</div>';
   }
   if(b.kind === 'p'){
-    return '<div class="rsec"><h4>' + esc(b.t) + '</h4><ul>'
-      + b.items.map(function(x){ return '<li style="padding-left:0">' + esc(x) + '</li>'; }).join('')
-      + '</ul></div>';
+    return '<div class="rsec"><h4>' + esc(b.t) + '</h4><p class="rtext">' + esc(b.items[0]) + '</p></div>';
   }
   if(b.kind === 'ring'){
     return '<div class="rsec"><h4>' + esc(b.t) + '</h4><ul class="ring">'
@@ -1306,7 +1305,10 @@ function fmtAmt(o){
     return Math.round(a) + 'g';
   }
   if(u === 'ml'){
-    if(a >= 1000) return (Math.round(a / 100) / 1) + 'L';
+    if(a >= 1000){
+      var l = a / 1000;
+      return (Math.round(l * 100) / 100) + 'L';
+    }
     return Math.round(a) + 'ml';
   }
   if(u === 'wh') return a + '개분';
