@@ -67,6 +67,8 @@ body{
   font-size:15px;line-height:1.55;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
 }
 button{font-family:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 input{font-family:inherit;color:inherit}
@@ -134,15 +136,17 @@ input{font-family:inherit;color:inherit}
 .plate-txt b{font-family:"JetBrains Mono",monospace;font-size:21px;font-weight:600;letter-spacing:-.03em}
 .plate-txt span{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase}
 .hero-side{flex:1;min-width:0}
-.target-lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600}
+.target-lbl{display:flex;align-items:baseline;gap:8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);font-family:"Barlow Condensed",sans-serif;font-weight:600}
+.editlink{margin-left:auto;font-family:"Pretendard",sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--tomato);font-weight:600;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 .target-k{font-family:"Hahmlet",serif;font-size:25px;font-weight:700;letter-spacing:-.02em;margin:2px 0 1px}
 .target-k em{font-family:"JetBrains Mono",monospace;font-size:15px;font-style:normal;font-weight:500;color:var(--ink-2);letter-spacing:0}
-.target-meta{font-size:11.5px;color:var(--ink-3)}
-.target-meta button{color:var(--tomato);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:11.5px}
+.target-meta{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gauge{height:7px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:12px}
 .gauge i{display:block;height:100%;border-radius:99px;background:var(--tomato);transition:width .4s ease}
-.gauge-lbl{display:flex;justify-content:space-between;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+.gauge-lbl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
 .gauge-lbl b{color:var(--ink);font-weight:500}
+.diffline{margin-top:3px;text-align:right;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diffline.over{color:var(--tomato);font-weight:600}
 .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
 .macro .lbl{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-3)}
 .macro .dot{width:7px;height:7px;border-radius:50%;flex:none}
@@ -272,6 +276,16 @@ input{font-family:inherit;color:inherit}
 .empty{padding:34px 10px;text-align:center;color:var(--ink-3);font-size:13px}
 
 /* ---------- shopping ---------- */
+.pickers{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pickers summary{
+  display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;
+  font-size:13px;font-weight:600;color:var(--ink);
+}
+.pickers summary::-webkit-details-marker{display:none}
+.pickers summary .pc{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:500;color:var(--olive)}
+.pickers summary .arw{width:14px;height:14px;color:var(--ink-3);transition:transform .2s}
+.pickers[open] summary .arw{transform:rotate(180deg)}
+.pickjump{font-size:11.5px;font-weight:600;color:var(--tomato);margin-left:8px;white-space:nowrap}
 .pickgroup{margin-top:4px}
 .pickhead{
   display:flex;align-items:center;gap:7px;margin:14px 0 4px;
@@ -463,11 +477,12 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
           <div class="plate-txt"><b id="plateKcal">0</b><span>담은 kcal</span></div>
         </div>
         <div class="hero-side">
-          <div class="target-lbl">오늘의 목표</div>
+          <div class="target-lbl">오늘의 목표<button class="editlink" data-act="tab" data-k="guide">바꾸기</button></div>
           <div class="target-k"><span id="targetK">2,050</span><em>kcal</em></div>
           <div class="target-meta" id="targetMeta">남성 70kg · 감량 · 하루 3끼</div>
           <div class="gauge"><i id="gaugeFill" style="width:0%"></i></div>
-          <div class="gauge-lbl"><span><b id="sumK">0</b> / <span id="targetK2">2,050</span></span><span id="diffTxt">0%</span></div>
+          <div class="gauge-lbl"><span><b id="sumK">0</b> / <span id="targetK2">2,050</span></span><span id="pctTxt">0%</span></div>
+          <div class="diffline" id="diffTxt">아직 비어 있음</div>
         </div>
       </div>
       <div class="macros">
@@ -515,10 +530,17 @@ tr.on td.hl{background:var(--tomato);color:#fff;border-radius:6px;font-weight:60
     <div class="card">
       <div class="sechead" style="margin:0 0 8px"><span class="num">05</span><h2 style="font-size:16px">5끼 기준 장보기</h2></div>
       <p style="margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)">한 칸이 5끼 분량입니다. 2로 올리면 10끼, 3이면 15끼 재료가 됩니다. 같은 재료는 자동으로 합산됩니다.</p>
-      <div id="picker"></div>
+      <details class="pickers" id="pickers">
+        <summary>
+          <svg class="arw" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 8 4 4 4-4"/></svg>
+          <span>식단 고르기</span>
+          <span class="pc" id="pickCount"></span>
+        </summary>
+        <div id="picker"></div>
+      </details>
     </div>
 
-    <div class="sechead"><span class="num">06</span><h2>장보기 목록</h2><span id="shopCount"></span></div>
+    <div class="sechead"><span class="num">06</span><h2>장보기 목록</h2><span id="shopCount"></span><button class="pickjump" data-act="openPicker">식단 고르기</button></div>
     <div class="card" id="shopList"></div>
 
     <div class="sechead"><span class="num">07</span><h2>고를 때 · 쌀 양 계산</h2><span>가이드 9쪽</span></div>
@@ -996,18 +1018,20 @@ function renderPlan(){
   document.getElementById('sumK').textContent = fmt(t.k);
   document.getElementById('targetK').textContent = fmt(target);
   document.getElementById('targetK2').textContent = fmt(target);
-  document.getElementById('targetMeta').innerHTML = esc(guideLabel()) + ' · 하루 ' + guideMeals() + '끼 '
-    + '<button data-act="tab" data-k="guide">바꾸기</button>';
+  document.getElementById('targetMeta').textContent = guideLabel() + ' · 하루 ' + guideMeals() + '끼';
 
   var pct = target > 0 ? Math.min(100, Math.round(t.k / target * 100)) : 0;
   document.getElementById('gaugeFill').style.width = pct + '%';
+  document.getElementById('pctTxt').textContent = pct + '%';
   var diff = t.k - target;
-  var diffTxt;
+  var diffTxt, over = false;
   if(t.n === 0) diffTxt = '아직 비어 있음';
-  else if(diff > 0) diffTxt = '목표보다 ' + fmt(diff) + 'kcal 많음';
+  else if(diff > 0){ diffTxt = '목표보다 ' + fmt(diff) + 'kcal 많음'; over = true; }
   else if(diff < 0) diffTxt = fmt(-diff) + 'kcal 남음';
-  else diffTxt = '목표와 같음';
-  document.getElementById('diffTxt').textContent = diffTxt;
+  else diffTxt = '목표와 맞음';
+  var dEl = document.getElementById('diffTxt');
+  dEl.textContent = diffTxt;
+  dEl.classList.toggle('over', over);
 
   /* 도넛: 탄·단·지 열량 비율 */
   var ck = t.c * 4, pk = t.p * 4, fk = t.f * 9;
@@ -1252,6 +1276,10 @@ function qtyOf(id){ return QTY[id] || 0; }
 
 function renderPicker(){
   var host = document.getElementById('picker');
+  var total = 0, sel = 0;
+  DISHES.forEach(function(d){ var q = qtyOf(d.id); if(q){ sel++; total += q * 5; } });
+  var pc = document.getElementById('pickCount');
+  if(pc) pc.textContent = sel ? sel + '개 · ' + total + '끼' : '';
   var html = '';
   CATS.forEach(function(c){
     if(c.k === 'all') return;
@@ -1580,6 +1608,12 @@ document.addEventListener('click', function(e){
     toast(nq * 5 + '끼 분량으로 담았어요 · 장보기 탭');
     return;
   }
+  if(act === 'openPicker'){
+    var pd = document.getElementById('pickers');
+    pd.open = true;
+    pd.scrollIntoView({behavior:'smooth', block:'start'});
+    return;
+  }
   if(act === 'chk'){
     var ck = el.getAttribute('data-k');
     var cur2 = get('chk.' + ck, false);
@@ -1642,6 +1676,12 @@ renderRecipes();
 renderPicker();
 renderShopList();
 renderGuide();
+
+/* 처음 열었을 때：아직 고른 식단이 없으면 고르기 목록을 펼쳐 둔다 */
+if(!Object.keys(QTY).length){
+  var pd0 = document.getElementById('pickers');
+  if(pd0) pd0.open = true;
+}
 
 /* 저장된 탭 복원 */
 if(state.tab && state.tab !== 'plan') switchTab(state.tab);
