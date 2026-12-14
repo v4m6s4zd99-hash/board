@@ -28,15 +28,15 @@
   }
 }
 /* part accents */
-.p-legs{--acc:#b06a08; --acc-soft:#f7e8d2}
-.p-arms{--acc:#bf3f2a; --acc-soft:#fae2dc}
-.p-back{--acc:#2565a8; --acc-soft:#dce8f5}
-.p-chest{--acc:#0a7d64; --acc-soft:#d8efe8}
+.p-legs{--acc:#b06a08; --acc-soft:#f7e8d2; --acc-tint:#fdf7ec}
+.p-arms{--acc:#bf3f2a; --acc-soft:#fae2dc; --acc-tint:#fdf2ef}
+.p-back{--acc:#2565a8; --acc-soft:#dce8f5; --acc-tint:#f0f6fc}
+.p-chest{--acc:#0a7d64; --acc-soft:#d8efe8; --acc-tint:#eef9f5}
 @media (prefers-color-scheme:dark){
-  .p-legs{--acc:#e9a63f; --acc-soft:#2a2318}
-  .p-arms{--acc:#ee7a62; --acc-soft:#2e1d19}
-  .p-back{--acc:#6ba7e6; --acc-soft:#16212d}
-  .p-chest{--acc:#3dbc9f; --acc-soft:#132420}
+  .p-legs{--acc:#e9a63f; --acc-soft:#2a2318; --acc-tint:#1f1b13}
+  .p-arms{--acc:#ee7a62; --acc-soft:#2e1d19; --acc-tint:#221714}
+  .p-back{--acc:#6ba7e6; --acc-soft:#16212d; --acc-tint:#141b23}
+  .p-chest{--acc:#3dbc9f; --acc-soft:#132420; --acc-tint:#12201c}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -65,6 +65,28 @@ h1{
 }
 .sub{margin:6px 0 0;font-size:12.5px;color:var(--muted);font-weight:500}
 .sub b{font-family:'JetBrains Mono',monospace;color:var(--ink);font-weight:700}
+.sub .sep{margin:0 6px;opacity:.5}
+.alldone{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.01em;
+  padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg);
+}
+.alldone[hidden]{display:none}
+/* 오늘 완료 진행 */
+.prog-row{display:flex;align-items:center;gap:9px;margin:10px 0 0}
+.prog{
+  position:relative;flex:1 1 auto;min-width:0;height:6px;border-radius:999px;
+  background:var(--line);overflow:hidden;
+}
+.prog i{
+  position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;
+  background:var(--ink);transition:width .35s cubic-bezier(.4,0,.2,1);
+}
+.prog-lbl{
+  flex:0 0 auto;font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em;
+}
+.prog-lbl .pw{font-family:Pretendard,sans-serif;font-size:11px;letter-spacing:0;margin-right:3px}
+.prog-lbl b{color:var(--ink);font-size:13px}
 .log-btn{
   display:flex;align-items:center;gap:5px;
   margin-top:2px; padding:8px 12px 8px 13px;
@@ -108,7 +130,9 @@ h1{
   font-family:'Black Han Sans',Pretendard,sans-serif;
   font-size:15px;color:var(--acc);letter-spacing:.01em;
 }
-.panel-head .pc{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.panel-head .pc{font-size:11.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.panel-head .pc .pw{font-family:Pretendard,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.02em;margin-right:3px;opacity:.85}
+.panel-head .pc b{color:var(--acc);font-size:12.5px}
 
 /* ---------- card ---------- */
 .card{
@@ -123,14 +147,33 @@ h1{
   background:var(--acc);opacity:.35;transition:opacity .2s,width .2s;
 }
 .card.done::before{opacity:1;width:4px}
-.card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card.done{background:var(--acc-tint)}
+.card-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}
 .card-head h2{font-size:15.5px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.card-title{flex:1 1 auto;min-width:0}
 .chip{
-  flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.01em;
+  flex:0 0 auto;display:none;font-size:10.5px;font-weight:700;letter-spacing:.01em;
   padding:3px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc);
-  white-space:nowrap;opacity:0;transition:opacity .2s;
+  white-space:nowrap;
 }
-.card.done .chip{opacity:1}
+.card.done .chip{display:inline-block}
+/* 오늘 완료 체크 (한 번 누르면 켜고 끈다) */
+.ck{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+  border:1.5px solid var(--line-strong);background:transparent;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .16s,border-color .16s,transform .1s;
+}
+.ck svg{
+  width:17px;height:17px;stroke:var(--muted);stroke-width:3.2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+  opacity:.22;transform:scale(.92);transition:opacity .14s,transform .14s,stroke .14s;
+}
+.ck:active{transform:scale(.9)}
+.card.done .ck{background:var(--acc);border-color:var(--acc)}
+.card.done .ck svg{opacity:1;transform:scale(1);stroke:var(--on-acc)}
+.ck.just svg{animation:tick .34s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tick{0%{transform:scale(.3)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
 .x-btn{
   flex:0 0 auto;width:24px;height:24px;border-radius:50%;
   background:var(--bg);color:var(--muted);font-size:14px;line-height:1;
@@ -228,7 +271,7 @@ h1{
   display:flex;align-items:center;gap:8px;margin:0 0 8px;padding:0 2px;
 }
 .day-head .d{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
-.day-head .w{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.day-head .w{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;white-space:nowrap}
 .day-head .today-tag{
   font-size:10px;font-weight:700;color:var(--on-acc);background:var(--ink);
   border-radius:999px;padding:2px 7px;
@@ -247,6 +290,8 @@ h1{
   font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;
   color:var(--muted);white-space:nowrap;
 }
+.row .val.doneonly{color:var(--acc);letter-spacing:0}
+.day-head .w b{color:var(--ink)}
 .row .del{
   flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center;
   color:var(--muted);
@@ -310,13 +355,17 @@ h1{
   <div class="top-row">
     <div>
       <h1>부위별 운동 기록</h1>
-      <p class="sub"><span id="dateLabel"></span> · 오늘 <b id="todayCount">0</b>개 기록</p>
+      <p class="sub"><span id="dateLabel"></span><span class="sub-extra" id="allDoneWrap" hidden><span class="sep">·</span><span class="alldone">오늘 전부 완료</span></span></p>
     </div>
     <button class="log-btn" id="openLog">
       전체 기록
       <span class="n" id="logCount">0</span>
       <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
+  </div>
+  <div class="prog-row">
+    <div class="prog" id="progBar" role="progressbar" aria-label="오늘 완료" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progFill"></i></div>
+    <span class="prog-lbl"><span class="pw">완료</span> <b id="doneCount">0</b>/<span id="doneTotal">13</span></span>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -416,9 +465,11 @@ h1{
 
   var K_REC = 'wl.rec.';   // wl.rec.<운동id>.<YYYY-MM-DD>  -> {w,r,s,t}
   var K_EX  = 'wl.ex.';    // wl.ex.<운동id>                -> {part,name,w,r,s,unit,c}
+  var K_DONE = 'wl.done.'; // wl.done.<운동id>.<YYYY-MM-DD> -> '1'(완료) | '0'(체크 해제)
 
   var custom = {};   // id -> {part,name,w,r,s,unit,c}
   var recs   = {};   // 운동id -> { 'YYYY-MM-DD': {w,r,s} }
+  var dones  = {};   // 운동id -> { 'YYYY-MM-DD': true|false }  (날짜별 완료 체크)
   var draft  = {};   // 운동id -> {w,r,s}  (지금 화면에 보이는 숫자)
 
   var $  = function(s,r){ return (r||document).querySelector(s); };
@@ -472,6 +523,15 @@ h1{
               recs[exId][date] = {w:Number(rr.w), r:Number(rr.r), s:Number(rr.s)};
             }
           } catch(e){}
+        } else if (k.indexOf(K_DONE) === 0){
+          var drest = k.slice(K_DONE.length);
+          var dcut = drest.lastIndexOf('.');
+          if (dcut < 0) continue;
+          var dEx = drest.slice(0, dcut), dDate = drest.slice(dcut+1);
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(dDate)) continue;
+          var dRaw = localStorage.getItem(k);
+          if (!dones[dEx]) dones[dEx] = {};
+          dones[dEx][dDate] = (dRaw === '1' || dRaw === 'true');
         }
       }
     } catch(e){}
@@ -513,6 +573,25 @@ h1{
   function todayRec(id){
     return recs[id] && recs[id][today()] ? recs[id][today()] : null;
   }
+  function recOn(id, date){
+    return (recs[id] && recs[id][date]) ? recs[id][date] : null;
+  }
+  /* 그 날 완료했는지 — 직접 체크한 값이 있으면 그것을 따르고,
+     체크한 적이 없는데 저장된 기록이 있으면 완료로 본다(예전 기록 그대로 인정) */
+  function doneOn(id, date){
+    var m = dones[id];
+    if (m && typeof m[date] === 'boolean') return m[date];
+    return !!recOn(id, date);
+  }
+  function isDone(id){ return doneOn(id, today()); }
+  function setDone(id, val){
+    var date = today();
+    try { localStorage.setItem(K_DONE + id + '.' + date, val ? '1' : '0'); }
+    catch(e){ return false; }
+    if (!dones[id]) dones[id] = {};
+    dones[id][date] = !!val;
+    return true;
+  }
   function recCount(){
     var n = 0;
     Object.keys(recs).forEach(function(id){ n += Object.keys(recs[id]).length; });
@@ -535,16 +614,20 @@ h1{
     var d = draft[ex.id];
     var t = todayRec(ex.id);
     var last = lastRec(ex.id);
+    var done = isDone(ex.id);
     var foot;
     if (t) foot = '<span class="k">오늘</span> '+fmt(t.w)+ex.unit+' · '+t.r+'×'+t.s;
     else if (last) foot = '<span class="k">최근</span> '+mdLabel(last.date)+' '+fmt(last.w)+ex.unit+' · '+last.r+'×'+last.s;
     else foot = '<span class="k">기본</span> '+fmt(ex.w)+ex.unit+' · '+ex.r+'×'+ex.s;
 
-    return '<article class="card '+partOf(ex.part).cls+(t?' done':'')+'" data-ex="'+ex.id+'">'+
+    return '<article class="card '+partOf(ex.part).cls+(done?' done':'')+'" data-ex="'+ex.id+'">'+
       '<div class="card-head">'+
-        '<h2>'+esc(ex.name)+'</h2>'+
+        '<div class="card-title"><h2>'+esc(ex.name)+'</h2></div>'+
+        '<span class="chip">완료</span>'+
         (ex.custom ? '<button class="x-btn" data-act="del-ex" aria-label="운동 삭제">×</button>' : '')+
-        '<span class="chip">오늘 완료</span>'+
+        '<button class="ck" data-act="check" role="switch" aria-checked="'+(done?'true':'false')+'" aria-label="'+esc(ex.name)+' 오늘 완료 체크">'+
+          '<svg viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.6L19 7"/></svg>'+
+        '</button>'+
       '</div>'+
       '<div class="steps">'+
         '<div class="step"><span class="lab">'+weightLabel(ex.unit)+' <i>kg</i></span>'+
@@ -575,46 +658,54 @@ h1{
     var host = $('#panels');
     host.innerHTML = PARTS.map(function(p){
       var list = exercises(p.id);
-      var doneN = list.filter(function(e){ return !!todayRec(e.id); }).length;
+      var doneN = list.filter(function(e){ return isDone(e.id); }).length;
       return '<section class="panel '+p.cls+(p.id===activePart?' on':'')+'" data-part="'+p.id+'">'+
         '<div class="panel-head"><span class="pn">'+p.name+'</span>'+
-          '<span class="pc">'+doneN+'/'+list.length+'</span></div>'+
+          '<span class="pc"><span class="pw">완료</span><b>'+doneN+'</b>/'+list.length+'</span></div>'+
         list.map(cardHTML).join('')+
         '<button class="add" data-act="add">＋ '+p.name+' 운동 추가</button>'+
       '</section>';
     }).join('');
-    Object.keys(draft).forEach(function(id){
-      var el = host.querySelector('[data-ex="'+id+'"] [data-f="w"]');
-    });
   }
 
   function syncCard(id){
     var ex = byId(id); if (!ex) return;
-    var t = todayRec(id), last = lastRec(id);
+    var t = todayRec(id), last = lastRec(id), done = isDone(id);
     var cards = $$('.card[data-ex="'+id+'"]');
     cards.forEach(function(c){
-      c.classList.toggle('done', !!t);
+      c.classList.toggle('done', done);
+      var ck = $('.ck', c);
+      if (ck) ck.setAttribute('aria-checked', done ? 'true' : 'false');
       var foot = $('.foot', c);
       if (t) foot.innerHTML = '<span class="k">오늘</span> '+fmt(t.w)+ex.unit+' · '+t.r+'×'+t.s;
       else if (last) foot.innerHTML = '<span class="k">최근</span> '+mdLabel(last.date)+' '+fmt(last.w)+ex.unit+' · '+last.r+'×'+last.s;
       else foot.innerHTML = '<span class="k">기본</span> '+fmt(ex.w)+ex.unit+' · '+ex.r+'×'+ex.s;
     });
-    // 부위별 개수 / 오늘 개수
     updateCounts();
   }
 
   function updateCounts(){
-    var n = 0;
-    allExercises().forEach(function(e){ if (todayRec(e.id)) n++; });
-    $('#todayCount').textContent = n;
+    var all = allExercises();
+    var dn = 0;
+    all.forEach(function(e){ if (isDone(e.id)) dn++; });
+    var total = all.length;
+    $('#doneCount').textContent = dn;
+    $('#doneTotal').textContent = total;
+    var pct = total ? Math.round(dn/total*100) : 0;
+    var fill = $('#progFill');
+    if (fill) fill.style.width = pct + '%';
+    var bar = $('#progBar');
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    var ad = $('#allDoneWrap');
+    if (ad) ad.hidden = !(total > 0 && dn === total);
     $('#logCount').textContent = recCount();
     PARTS.forEach(function(p){
       var list = exercises(p.id);
-      var doneN = list.filter(function(e){ return !!todayRec(e.id); }).length;
+      var doneN = list.filter(function(e){ return isDone(e.id); }).length;
       var panel = $('.panel[data-part="'+p.id+'"]');
       if (panel){
         var pc = $('.pc', panel);
-        if (pc) pc.textContent = doneN+'/'+list.length;
+        if (pc) pc.innerHTML = '<span class="pw">완료</span><b>'+doneN+'</b>/'+list.length;
       }
       var tab = $('.tab[data-part="'+p.id+'"]');
       if (tab) tab.classList.toggle('has-today', doneN > 0);
@@ -658,6 +749,7 @@ h1{
     var a = act.dataset.act;
 
     if (a === 'save'){ saveRecord(id, card, act); }
+    else if (a === 'check'){ toggleDone(id, card); }
     else if (a === 'del-ex'){ askDeleteExercise(card, id); }
   });
 
@@ -696,6 +788,7 @@ h1{
     if (!recs[id]) recs[id] = {};
     recs[id][date] = {w:w, r:r, s:s};
     draft[id] = {w:w, r:r, s:s};
+    if (!isDone(id)) setDone(id, true);   // 숫자를 저장하면 오늘 완료로도 체크
     syncCard(id);
     if (btn){
       btn.classList.remove('just');
@@ -703,6 +796,18 @@ h1{
       btn.classList.add('just');
       btn.textContent = '저장됨 ✓';
       setTimeout(function(){ if (btn.isConnected){ btn.classList.remove('just'); btn.textContent = '오늘 기록 저장'; } }, 1400);
+    }
+  }
+
+  function toggleDone(id, card){
+    var next = !isDone(id);
+    if (!setDone(id, next)) return;
+    syncCard(id);
+    var ck = card ? $('.ck', card) : null;
+    if (ck && next){
+      ck.classList.remove('just');
+      void ck.offsetWidth;
+      ck.classList.add('just');
     }
   }
 
@@ -787,40 +892,63 @@ h1{
   /* ---------- log sheet ---------- */
   function renderLog(){
     var body = $('#logBody');
-    var byDate = {};
+    var byDate = {};   // date -> {rec:{id:{w,r,s}}, done:{id:true}}
+    function slot(date){
+      if (!byDate[date]) byDate[date] = {rec:{}, done:{}};
+      return byDate[date];
+    }
     Object.keys(recs).forEach(function(id){
-      Object.keys(recs[id]).forEach(function(date){
-        if (!byDate[date]) byDate[date] = [];
-        byDate[date].push({id:id, w:recs[id][date].w, r:recs[id][date].r, s:recs[id][date].s});
+      Object.keys(recs[id]).forEach(function(date){ slot(date).rec[id] = recs[id][date]; });
+    });
+    Object.keys(dones).forEach(function(id){
+      Object.keys(dones[id]).forEach(function(date){
+        if (dones[id][date]) slot(date).done[id] = true;
       });
     });
     var dates = Object.keys(byDate).sort().reverse();
     if (!dates.length){
-      body.innerHTML = '<div class="empty"><b>아직 기록이 없어요</b>운동한 뒤 카드에서 숫자를 맞추고<br>한 번만 누르면 여기에 쌓여요.</div>';
+      body.innerHTML = '<div class="empty"><b>아직 기록이 없어요</b>운동한 뒤 카드 오른쪽 동그라미를 눌러<br>완료 체크하거나 숫자를 저장하면 여기에 쌓여요.</div>';
       return;
     }
     var t0 = today();
+    var order = allExercises().map(function(e){ return e.id; });
     body.innerHTML = dates.map(function(date){
-      var weight = 0;
-      var rows = byDate[date].map(function(it){
-        var ex = byId(it.id);
+      var day = byDate[date];
+      var ids = order.filter(function(id){ return day.rec[id] || day.done[id]; });
+      // 목록에서 지운 운동의 기록도 보이게
+      Object.keys(day.rec).forEach(function(id){ if (ids.indexOf(id) < 0) ids.push(id); });
+      Object.keys(day.done).forEach(function(id){ if (ids.indexOf(id) < 0) ids.push(id); });
+
+      var doneN = 0, recN = 0;
+      var rows = ids.map(function(id){
+        var ex = byId(id);
         if (!ex) return '';
         var p = partOf(ex.part);
-        return '<div class="row '+p.cls+'" data-ex="'+it.id+'" data-date="'+date+'">'+
+        var rec = day.rec[id];
+        if (doneOn(id, date)) doneN++;
+        if (rec) recN++;
+        var val = rec
+          ? '<span class="val">'+fmt(rec.w)+ex.unit+' · '+rec.r+'×'+rec.s+'</span>'
+          : '<span class="val doneonly">✓ 완료</span>';
+        return '<div class="row '+p.cls+'" data-ex="'+id+'" data-date="'+date+'">'+
           '<span class="pdot"></span>'+
           '<div class="main"><div class="ex">'+esc(ex.name)+'<small>'+p.name+'</small></div></div>'+
-          '<span class="val">'+fmt(it.w)+ex.unit+' · '+it.r+'×'+it.s+'</span>'+
+          val+
           '<button class="del" data-act="del-rec" aria-label="기록 삭제">'+
             '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
           '</button>'+
         '</div>';
       }).join('');
+      if (!rows) return '';
       return '<div class="day">'+
         '<div class="day-head"><span class="d">'+dateLabel(date)+'</span>'+
         (date === t0 ? '<span class="today-tag">오늘</span>' : '')+
-        '<span class="line"></span><span class="w">'+byDate[date].length+'개</span></div>'+
+        '<span class="line"></span><span class="w">완료 <b>'+doneN+'</b> · 기록 '+recN+'</span></div>'+
         rows+'</div>';
     }).join('');
+    if (!body.innerHTML.trim()){
+      body.innerHTML = '<div class="empty"><b>아직 기록이 없어요</b>운동한 뒤 카드 오른쪽 동그라미를 눌러<br>완료 체크하거나 숫자를 저장하면 여기에 쌓여요.</div>';
+    }
   }
 
   $('#logBody').addEventListener('click', function(e){
@@ -830,9 +958,11 @@ h1{
     var id = row.dataset.ex, date = row.dataset.date;
     if (row.classList.contains('confirm')) return;
     var ex = byId(id);
+    var hasRec = !!(recs[id] && recs[id][date]);
     row.classList.add('confirm');
     var keep = row.innerHTML;
-    row.innerHTML = '<span class="q">'+esc(ex ? ex.name : '')+' '+mdLabel(date)+' 기록을 지울까요?</span>'+
+    row.innerHTML = '<span class="q">'+esc(ex ? ex.name : '')+' '+mdLabel(date)+' '+
+      (hasRec ? '기록을' : '완료 체크를')+' 지울까요?</span>'+
       '<button class="no">취소</button><button class="yes">삭제</button>';
     $('.no', row).addEventListener('click', function(){
       row.classList.remove('confirm');
@@ -840,11 +970,14 @@ h1{
     });
     $('.yes', row).addEventListener('click', function(){
       try { localStorage.removeItem(K_REC + id + '.' + date); } catch(err){}
+      try { localStorage.removeItem(K_DONE + id + '.' + date); } catch(err){}
       if (recs[id]) delete recs[id][date];
-      // 오늘 지운 기록이면 카드도 되돌린다
-      if (date === today() && recs[id]){
+      if (dones[id]) delete dones[id][date];
+      // 오늘 지운 기록이면 카드 숫자도 되돌린다
+      if (date === today()){
         var lr = lastRec(id);
-        draft[id] = lr ? {w:lr.w, r:lr.r, s:lr.s} : (function(){ var x = byId(id); return {w:x.w, r:x.r, s:x.s}; })();
+        var bx = byId(id);
+        if (bx) draft[id] = lr ? {w:lr.w, r:lr.r, s:lr.s} : {w:bx.w, r:bx.r, s:bx.s};
       }
       renderLog(); updateCounts(); rebuildCards();
     });
