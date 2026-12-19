@@ -87,6 +87,53 @@ h1{
 }
 .prog-lbl .pw{font-family:Pretendard,sans-serif;font-size:11px;letter-spacing:0;margin-right:3px}
 .prog-lbl b{color:var(--ink);font-size:13px}
+
+/* ---------- top timer ---------- */
+.timer-bar{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:10px 0 0;padding:6px 8px 6px 12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  min-width:0;
+}
+.timer-bar.running{border-color:var(--ink)}
+.timer-bar.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer-left{display:flex;align-items:center;gap:8px;min-width:0}
+.timer-time{
+  font-family:'JetBrains Mono',monospace;
+  font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+.timer-tag{
+  font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+}
+.timer-bar.running .timer-tag{color:var(--ink)}
+.timer-bar.done .timer-tag{color:var(--bg);opacity:.9}
+.timer-btns{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.tbtn{
+  height:36px;min-width:48px;padding:0 11px;border-radius:9px;
+  border:1px solid var(--line-strong);background:var(--bg);
+  font-size:13px;font-weight:700;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.tbtn:active{transform:scale(.97)}
+.tbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer-bar.done .tbtn{background:rgba(255,255,255,.16);color:var(--bg);border-color:rgba(255,255,255,.28)}
+.tbtn-icon{
+  height:36px;min-width:36px;padding:0 9px;border-radius:9px;
+  border:1px solid var(--line);background:transparent;
+  font-size:12.5px;font-weight:700;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.tbtn-icon[hidden]{display:none}
+.timer-bar.done .tbtn-icon{color:var(--bg);border-color:rgba(255,255,255,.28)}
+.timer-prog{
+  position:absolute;left:0;right:0;bottom:0;height:2.5px;background:transparent;pointer-events:none;
+}
+.timer-prog i{
+  display:block;height:100%;width:0;background:var(--ink);transition:width .25s linear;
+}
+.timer-bar.done .timer-prog i{background:var(--bg)}
 .log-btn{
   display:flex;align-items:center;gap:5px;
   margin-top:2px; padding:8px 12px 8px 13px;
@@ -366,6 +413,19 @@ h1{
   <div class="prog-row">
     <div class="prog" id="progBar" role="progressbar" aria-label="오늘 완료" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progFill"></i></div>
     <span class="prog-lbl"><span class="pw">완료</span> <b id="doneCount">0</b>/<span id="doneTotal">13</span></span>
+  </div>
+  <div class="timer-bar" id="timerBar">
+    <div class="timer-left">
+      <span class="timer-time" id="timerDisp">00:00</span>
+      <span class="timer-tag" id="timerTag">타이머</span>
+    </div>
+    <div class="timer-btns">
+      <button type="button" class="tbtn" data-tsec="30">30초</button>
+      <button type="button" class="tbtn" data-tsec="60">1분</button>
+      <button type="button" class="tbtn-icon" id="timerPause" hidden>일시정지</button>
+      <button type="button" class="tbtn-icon" id="timerReset" hidden aria-label="타이머 초기화">초기화</button>
+    </div>
+    <div class="timer-prog"><i id="timerProg"></i></div>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </header>
@@ -995,6 +1055,112 @@ h1{
   });
   $$('[data-close]').forEach(function(b){
     b.addEventListener('click', function(){ $('#'+b.dataset.close).hidden = true; });
+  });
+
+  /* ---------- top timer ---------- */
+  var tTotal = 0, tLeft = 0, tEnd = 0, tId = null, tPaused = false, tState = 'idle';
+  function fmtTimer(sec){
+    var s = Math.max(0, Math.ceil(sec));
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+  function beepDone(){
+    try { if (navigator.vibrate) navigator.vibrate([180, 80, 180]); } catch(e){}
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      [0, 0.22].forEach(function(off){
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.15, ctx.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + off + 0.18);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.19);
+      });
+    } catch(e){}
+  }
+  function renderTimer(){
+    var bar = $('#timerBar'), disp = $('#timerDisp'), tag = $('#timerTag');
+    var pBtn = $('#timerPause'), rBtn = $('#timerReset'), prog = $('#timerProg');
+    bar.classList.toggle('running', tState === 'running');
+    bar.classList.toggle('done', tState === 'done');
+    $$('[data-tsec]', bar).forEach(function(b){
+      b.classList.toggle('on', tState !== 'idle' && Number(b.dataset.tsec) === tTotal);
+    });
+    if (tState === 'idle'){
+      disp.textContent = '00:00';
+      tag.textContent = '타이머';
+      pBtn.hidden = true; rBtn.hidden = true;
+      prog.style.width = '0%';
+    } else if (tState === 'running'){
+      disp.textContent = fmtTimer(tLeft);
+      tag.textContent = tTotal === 30 ? '30초 진행 중' : '1분 진행 중';
+      pBtn.hidden = false; pBtn.textContent = '일시정지';
+      rBtn.hidden = false;
+      prog.style.width = (tTotal > 0 ? Math.max(0, Math.min(100, (tLeft / tTotal) * 100)) : 0) + '%';
+    } else if (tState === 'paused'){
+      disp.textContent = fmtTimer(tLeft);
+      tag.textContent = '일시정지';
+      pBtn.hidden = false; pBtn.textContent = '계속';
+      rBtn.hidden = false;
+      prog.style.width = (tTotal > 0 ? Math.max(0, Math.min(100, (tLeft / tTotal) * 100)) : 0) + '%';
+    } else if (tState === 'done'){
+      disp.textContent = '00:00';
+      tag.textContent = '완료!';
+      pBtn.hidden = true;
+      rBtn.hidden = false;
+      prog.style.width = '0%';
+    }
+  }
+  function stopTimerTick(){
+    if (tId){ clearInterval(tId); tId = null; }
+  }
+  function tickTimer(){
+    var rem = (tEnd - Date.now()) / 1000;
+    if (rem <= 0){
+      stopTimerTick();
+      tLeft = 0; tState = 'done';
+      renderTimer();
+      beepDone();
+      return;
+    }
+    tLeft = rem;
+    renderTimer();
+  }
+  function startTimer(sec){
+    stopTimerTick();
+    tTotal = sec; tLeft = sec;
+    tEnd = Date.now() + sec * 1000;
+    tState = 'running'; tPaused = false;
+    renderTimer();
+    tId = setInterval(tickTimer, 200);
+  }
+  $('#timerBar').addEventListener('click', function(e){
+    var btn = e.target.closest('[data-tsec]');
+    if (btn){
+      startTimer(Number(btn.dataset.tsec));
+      return;
+    }
+    if (e.target.closest('#timerPause')){
+      if (tState === 'running'){
+        stopTimerTick();
+        tLeft = Math.max(0, (tEnd - Date.now()) / 1000);
+        tState = 'paused'; tPaused = true;
+        renderTimer();
+      } else if (tState === 'paused'){
+        tEnd = Date.now() + tLeft * 1000;
+        tState = 'running'; tPaused = false;
+        renderTimer();
+        tId = setInterval(tickTimer, 200);
+      }
+      return;
+    }
+    if (e.target.closest('#timerReset')){
+      stopTimerTick();
+      tTotal = 0; tLeft = 0; tState = 'idle'; tPaused = false;
+      renderTimer();
+    }
   });
 
   /* ---------- boot ---------- */
