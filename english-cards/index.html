@@ -246,6 +246,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   var K_SHUF = NS + 'pref:shuffle';
   var K_ORD  = NS + 'pref:order';
   var K_SEED_V2 = NS + 'seed_v2';
+  var K_SEED_V3 = NS + 'seed_v3';
 
   var DEFAULTS = [
     { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
@@ -257,7 +258,11 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     { id: 'seed7', ko: '아침에 알람 소리를 못 들어서 늦게 일어났어.', en: "I woke up late because I didn't hear my alarm." },
     { id: 'seed8', ko: '주말에 가족이랑 근처 공원에 산책하러 갈까 해.', en: "I'm thinking of going for a walk at a nearby park with my family this weekend." },
     { id: 'seed9', ko: '금요일이라서 퇴근하고 맛있는 치킨을 시켜 먹고 싶어.', en: "It's Friday, so I want to order some delicious chicken after work." },
-    { id: 'seed10', ko: '이번 주에 할 일이 많아서 정말 바빴어.', en: 'I had a lot of work to do, so I was really busy this week.' }
+    { id: 'seed10', ko: '이번 주에 할 일이 많아서 정말 바빴어.', en: 'I had a lot of work to do, so I was really busy this week.' },
+    { id: 'seed11', ko: '아이 크리스마스 선물을 사러 오늘 백화점에 가려고 해.', en: "I'm going to the department store today to buy a Christmas gift for my child." },
+    { id: 'seed12', ko: '오늘 저녁에 가족이랑 같이 볼 영화를 미리 골라 뒀어.', en: 'I already chose a movie to watch with my family tonight.' },
+    { id: 'seed13', ko: '버스를 놓칠 뻔해서 정류장까지 뛰어갔어.', en: 'I ran to the bus stop because I almost missed the bus.' },
+    { id: 'seed14', ko: '점심시간에 은행에 들러서 밀린 일을 좀 처리해야 해.', en: 'I have to stop by the bank at lunchtime and get some things done.' }
   ];
 
   var items = [];
@@ -310,13 +315,14 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     } catch (e) {}
   }
 
-  /* One-time: browsers seeded with 1~5 get 6~10 added once. */
-  function seedV2IfNeeded() {
+  /* One-time top-up: adds any missing DEFAULTS in [fromIndex, toIndex), then records flagKey. */
+  function seedAddedIfNeeded(flagKey, fromIndex, toIndex) {
     try {
-      if (localStorage.getItem(K_SEED_V2) === '1') return;
+      if (localStorage.getItem(flagKey) === '1') return;
       if (localStorage.getItem(K_INIT) !== '1') return;
       var added = [];
-      for (var j = 5; j < DEFAULTS.length; j++) {
+      var end = Math.min(toIndex, DEFAULTS.length);
+      for (var j = fromIndex; j < end; j++) {
         var d = DEFAULTS[j];
         if (localStorage.getItem(K_ITEM + d.id) === null) {
           localStorage.setItem(K_ITEM + d.id, JSON.stringify({ ko: d.ko, en: d.en, c: j + 1 }));
@@ -338,9 +344,13 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
           safeSet(K_ORD, JSON.stringify(o));
         }
       }
-      localStorage.setItem(K_SEED_V2, '1');
+      localStorage.setItem(flagKey, '1');
     } catch (e) {}
   }
+
+  /* Browsers seeded earlier get 6~10 once (v2) and 11~14 once (v3). */
+  function seedV2IfNeeded() { seedAddedIfNeeded(K_SEED_V2, 5, 10); }
+  function seedV3IfNeeded() { seedAddedIfNeeded(K_SEED_V3, 10, 14); }
 
   function loadAll() {
     items = [];
@@ -715,6 +725,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   /* ---------- boot ---------- */
   seedIfNeeded();
   seedV2IfNeeded();
+  seedV3IfNeeded();
   loadAll();
   render();
 })();
