@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>영어 문장 암기</title>
+<style>
+:root{
+  --ground:#F6F7F9;
+  --card:#FFFFFF;
+  --fill:#F3F4F6;
+  --text:#111214;
+  --quiet:#646A73;
+  --faint:#9AA0A8;
+  --key:#000000;
+  --on-key:#FFFFFF;
+  --red:#C8342E;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114;
+    --card:#1B1D22;
+    --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7;
+    --quiet:#B6BAC4;
+    --faint:#7E8490;
+    --key:#F4F5F7;
+    --on-key:#111214;
+    --red:#F0716A;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+h1,p{margin:0}
+.glyph{width:20px;height:20px;flex:none;display:block}
+
+/* ---------- header ---------- */
+.top{padding:16px 16px 10px}
+.top-inner{max-width:600px;margin:0 auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title-wrap{min-width:0}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.sub{margin-top:4px;font-size:13px;font-weight:500;color:var(--quiet)}
+.sub b{font-weight:700;color:var(--text)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.btn{
+  min-height:44px;padding:0 16px;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:transform .12s ease-out,opacity .12s ease-out;
+}
+.btn .glyph{width:18px;height:18px}
+.btn:active{transform:scale(.97)}
+.btn-key{background:var(--key);color:var(--on-key)}
+.btn-fill{background:var(--fill);color:var(--text)}
+.btn-danger{background:var(--red);color:var(--on-key)}
+#addBtn{padding:0 14px;font-size:14px}
+
+.chip{
+  min-height:44px;padding:0 14px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--fill);color:var(--text);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out;
+}
+.chip .glyph{width:18px;height:18px}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:600px;margin:0 auto;padding:4px 16px calc(40px + env(safe-area-inset-bottom))}
+
+/* ---------- add / edit form ---------- */
+.form-card{background:var(--card);border-radius:20px;padding:16px 16px 14px;margin-bottom:12px}
+.form-card[hidden]{display:none}
+.field{margin-bottom:12px}
+.field label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--quiet)}
+.field textarea{
+  display:block;width:100%;min-height:74px;resize:none;
+  padding:12px 14px;border:0;border-radius:12px;
+  background:var(--fill);color:var(--text);
+  font:inherit;font-size:16px;line-height:1.5;
+  appearance:none;-webkit-appearance:none;
+}
+.field textarea::placeholder{color:var(--faint)}
+.field textarea:focus{outline:2px solid var(--key);outline-offset:2px}
+.form-msg{margin:2px 0 10px;font-size:13px;font-weight:600;color:var(--red)}
+.form-msg[hidden]{display:none}
+.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+
+/* ---------- list ---------- */
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border-radius:20px;overflow:hidden}
+.card.editing{padding:16px 16px 14px}
+
+.reveal{
+  width:100%;display:flex;align-items:flex-start;gap:10px;
+  padding:18px 16px 8px 20px;text-align:left;border-radius:20px;
+  transition:transform .12s ease-out;
+}
+.reveal:active{transform:scale(.985)}
+.ko{
+  flex:1 1 auto;min-width:0;
+  font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.01em;
+  color:var(--text);
+}
+.chev{margin-top:5px;color:var(--quiet);transition:transform .2s ease-out}
+.card.shown .chev{transform:rotate(180deg)}
+
+.en{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .22s ease-out,opacity .18s ease-out;
+}
+.en-inner{overflow:hidden;min-height:0}
+.en-text{
+  padding:0 20px 4px;
+  font-size:15.5px;font-weight:500;line-height:1.55;letter-spacing:-.005em;
+  color:var(--text);
+}
+.card.shown .en{grid-template-rows:1fr;opacity:1}
+
+.foot{display:flex;align-items:center;gap:6px;padding:8px 12px 12px 14px}
+.spacer{flex:1 1 auto}
+.mem-btn{
+  min-height:44px;padding:0 14px 0 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--fill);color:var(--quiet);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out;
+}
+.mem-btn .glyph{width:18px;height:18px}
+.mem-btn:active{transform:scale(.97)}
+.mem-btn.on{background:var(--key);color:var(--on-key)}
+.ibtn{
+  width:44px;height:44px;border-radius:12px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--fill);color:var(--quiet);
+  transition:transform .12s ease-out;
+}
+.ibtn:active{transform:scale(.94)}
+
+.del-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px 12px 20px}
+.del-msg{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;color:var(--quiet)}
+.del-bar .btn{padding:0 14px}
+
+/* ---------- empty ---------- */
+.empty{padding:44px 16px;text-align:center;font-size:14.5px;font-weight:600;color:var(--quiet)}
+.empty[hidden]{display:none}
+.empty-sub{margin-top:6px;font-size:13px;font-weight:500}
+.empty b{font-weight:700;color:var(--text)}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="glyph-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="glyph-pencil" viewBox="0 0 24 24"><path d="M4 20l4.5-1L20 7.5 16.5 4 5 15.5 4 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="head">
+      <div class="title-wrap">
+        <h1>영어 문장 암기</h1>
+        <p class="sub" id="subCount">외운 문장 <b>0</b> / 0</p>
+      </div>
+      <button type="button" class="btn btn-key" id="addBtn" aria-expanded="false" aria-controls="addForm">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+        <span>문장 추가</span>
+      </button>
+    </div>
+    <div class="tools">
+      <button type="button" class="chip" id="allBtn" aria-pressed="false">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg>
+        <span>전체 영어 보기</span>
+      </button>
+      <button type="button" class="chip" id="shuffleBtn" aria-pressed="false">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-repeat"></use></svg>
+        <span>순서 섞기</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="addForm" class="form-card" hidden aria-label="새 문장 추가">
+    <div class="field">
+      <label for="addKo">한국어</label>
+      <textarea id="addKo" rows="2" placeholder="한국어 문장을 입력하세요" autocomplete="off" spellcheck="false"></textarea>
+    </div>
+    <div class="field">
+      <label for="addEn">영어</label>
+      <textarea id="addEn" rows="2" placeholder="영어 문장을 입력하세요" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+    </div>
+    <p class="form-msg" id="addMsg" role="alert" hidden></p>
+    <div class="form-actions">
+      <button type="button" class="btn btn-fill" id="addCancel">취소</button>
+      <button type="button" class="btn btn-key" id="addSubmit">추가</button>
+    </div>
+  </section>
+
+  <div id="empty" class="empty" hidden>
+    <p>아직 저장된 문장이 없어요.</p>
+    <p class="empty-sub">위의 <b>문장 추가</b>로 첫 문장을 넣어 보세요.</p>
+  </div>
+
+  <ul id="list" class="list"></ul>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var NS = 'engcard:';
+  var K_INIT = NS + 'init';
+  var K_ITEM = NS + 'item:';
+  var K_MEM  = NS + 'mem:';
+  var K_SHUF = NS + 'pref:shuffle';
+  var K_ORD  = NS + 'pref:order';
+
+  var DEFAULTS = [
+    { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
+    { id: 'seed2', ko: '점심시간에 회사 근처에서 팀원들이랑 맛있는 파스타를 먹을 거야.', en: "I'm going to eat delicious pasta with my team at a restaurant near the office for lunch." },
+    { id: 'seed3', ko: '퇴근하고 집에 가는 길에 마트에서 우유랑 과일을 좀 살 거야.', en: "I'm going to buy some milk and fruit at the grocery store on my way home after work." },
+    { id: 'seed4', ko: '요즘 밤에 잠을 잘 못 자서 오늘은 일찍 자려고 해.', en: "I'm going to go to bed early tonight because I haven't been sleeping well lately." },
+    { id: 'seed5', ko: '요즘 날씨가 건조해서 물을 자주 마시려고 노력해.', en: 'The weather is dry these days, so I try to drink water often.' }
+  ];
+
+  var items = [];
+  var mem = {};
+  var shown = {};
+  var shuffle = false;
+  var order = [];
+  var editingId = null;
+  var deletingId = null;
+  var addOpen = false;
+  var focusId = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function glyph(name, cls) {
+    return '<svg class="glyph' + (cls ? ' ' + cls : '') + '" aria-hidden="true"><use href="#glyph-' + name + '"></use></svg>';
+  }
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function newId() {
+    return 'it_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  /* ---------- storage ---------- */
+
+  function seedIfNeeded() {
+    try {
+      if (localStorage.getItem(K_INIT) === '1') return;
+      var hasItem = false;
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf(K_ITEM) === 0) { hasItem = true; break; }
+      }
+      if (!hasItem) {
+        for (var j = 0; j < DEFAULTS.length; j++) {
+          var d = DEFAULTS[j];
+          localStorage.setItem(K_ITEM + d.id, JSON.stringify({ ko: d.ko, en: d.en, c: j + 1 }));
+        }
+      }
+      localStorage.setItem(K_INIT, '1');
+    } catch (e) {}
+  }
+
+  function loadAll() {
+    items = [];
+    mem = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        if (k.indexOf(K_ITEM) === 0) {
+          var id = k.slice(K_ITEM.length);
+          try {
+            var v = JSON.parse(localStorage.getItem(k));
+            if (v && typeof v.ko === 'string' && typeof v.en === 'string') {
+              var c = (typeof v.c === 'number' && isFinite(v.c)) ? v.c : 9e15;
+              items.push({ id: id, ko: v.ko, en: v.en, c: c });
+            }
+          } catch (e) {}
+        } else if (k.indexOf(K_MEM) === 0) {
+          if (localStorage.getItem(k) === '1') mem[k.slice(K_MEM.length)] = true;
+        }
+      }
+    } catch (e) {}
+
+    shuffle = safeGet(K_SHUF) === '1';
+    order = [];
+    if (shuffle) {
+      try {
+        var o = JSON.parse(safeGet(K_ORD) || '[]');
+        if (Object.prototype.toString.call(o) === '[object Array]') {
+          for (var j = 0; j < o.length; j++) if (typeof o[j] === 'string') order.push(o[j]);
+        }
+      } catch (e) {}
+    }
+    sortItems();
+  }
+
+  function sortItems() {
+    var ordIdx = {};
+    if (shuffle && order.length) {
+      for (var i = 0; i < order.length; i++) {
+        if (!Object.prototype.hasOwnProperty.call(ordIdx, order[i])) ordIdx[order[i]] = i;
+      }
+    }
+    items.sort(function (a, b) {
+      var hasA = Object.prototype.hasOwnProperty.call(ordIdx, a.id);
+      var hasB = Object.prototype.hasOwnProperty.call(ordIdx, b.id);
+      if (hasA && hasB) return ordIdx[a.id] - ordIdx[b.id];
+      if (hasA) return -1;
+      if (hasB) return 1;
+      if (a.c !== b.c) return a.c - b.c;
+      return a.id < b.id ? -1 : (a.id > b.id ? 1 : 0);
+    });
+  }
+
+  /* ---------- render ---------- */
+
+  function memCount() {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) if (mem[items[i].id]) n++;
+    return n;
+  }
+
+  function allShown() {
+    if (!items.length) return false;
+    for (var i = 0; i < items.length; i++) if (!shown[items[i].id]) return false;
+    return true;
+  }
+
+  function updateHeader() {
+    var total = items.length;
+    $('subCount').innerHTML = '외운 문장 <b>' + memCount() + '</b> / ' + total;
+
+    var ab = $('allBtn');
+    var on = allShown();
+    ab.setAttribute('aria-pressed', on ? 'true' : 'false');
+    ab.querySelector('span').textContent = on ? '전체 영어 가리기' : '전체 영어 보기';
+    ab.disabled = total === 0;
+
+    var sb = $('shuffleBtn');
+    sb.setAttribute('aria-pressed', shuffle ? 'true' : 'false');
+    sb.querySelector('span').textContent = shuffle ? '원래 순서로' : '순서 섞기';
+    sb.disabled = total === 0;
+  }
+
+  function editHTML(it) {
+    var id = esc(it.id);
+    return '<li class="card editing" data-id="' + id + '">' +
+      '<div class="edit-form">' +
+        '<div class="field">' +
+          '<label for="eko-' + id + '">한국어</label>' +
+          '<textarea id="eko-' + id + '" data-field="ko" rows="2" autocomplete="off" spellcheck="false">' + esc(it.ko) + '</textarea>' +
+        '</div>' +
+        '<div class="field">' +
+          '<label for="een-' + id + '">영어</label>' +
+          '<textarea id="een-' + id + '" data-field="en" rows="2" autocomplete="off" autocapitalize="sentences" spellcheck="false">' + esc(it.en) + '</textarea>' +
+        '</div>' +
+        '<p class="form-msg" role="alert" hidden></p>' +
+        '<div class="form-actions">' +
+          '<button type="button" class="btn btn-fill" data-act="edit-cancel">취소</button>' +
+          '<button type="button" class="btn btn-key" data-act="edit-save">저장</button>' +
+        '</div>' +
+      '</div>' +
+    '</li>';
+  }
+
+  function cardHTML(it) {
+    if (editingId === it.id) return editHTML(it);
+
+    var idAttr = esc(it.id);
+    var on = !!shown[it.id];
+    var isMem = !!mem[it.id];
+
+    var html = '<li class="card' + (on ? ' shown' : '') + '" data-id="' + idAttr + '">' +
+      '<button type="button" class="reveal" data-act="reveal" aria-expanded="' + (on ? 'true' : 'false') + '" aria-controls="en-' + idAttr + '">' +
+        '<span class="ko">' + esc(it.ko) + '</span>' +
+        glyph('chevron-down', 'chev') +
+      '</button>' +
+      '<div class="en" id="en-' + idAttr + '" aria-hidden="' + (on ? 'false' : 'true') + '">' +
+        '<div class="en-inner"><p class="en-text">' + esc(it.en) + '</p></div>' +
+      '</div>';
+
+    if (deletingId === it.id) {
+      html += '<div class="del-bar">' +
+        '<span class="del-msg">이 문장을 삭제할까요?</span>' +
+        '<button type="button" class="btn btn-fill" data-act="del-cancel">취소</button>' +
+        '<button type="button" class="btn btn-danger" data-act="del-confirm">삭제</button>' +
+      '</div>';
+    } else {
+      html += '<div class="foot">' +
+        '<button type="button" class="mem-btn' + (isMem ? ' on' : '') + '" data-act="mem" aria-pressed="' + (isMem ? 'true' : 'false') + '">' +
+          glyph(isMem ? 'check-circle' : 'circle') +
+          '<span>외움</span>' +
+        '</button>' +
+        '<span class="spacer"></span>' +
+        '<button type="button" class="ibtn" data-act="edit" aria-label="문장 수정">' + glyph('pencil') + '</button>' +
+        '<button type="button" class="ibtn" data-act="del" aria-label="문장 삭제">' + glyph('trash') + '</button>' +
+      '</div>';
+    }
+
+    html += '</li>';
+    return html;
+  }
+
+  function render() {
+    var html = '';
+    for (var i = 0; i < items.length; i++) html += cardHTML(items[i]);
+    $('list').innerHTML = html;
+    $('empty').hidden = items.length > 0;
+    updateHeader();
+    if (focusId) {
+      var f = document.getElementById(focusId);
+      focusId = null;
+      if (f) {
+        f.focus();
+        try { f.setSelectionRange(f.value.length, f.value.length); } catch (e) {}
+      }
+    }
+  }
+
+  function cardById(id) {
+    var cards = $('list').querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute('data-id') === id) return cards[i];
+    return null;
+  }
+
+  function syncCardShown(card, id) {
+    if (!card || card.classList.contains('editing')) return;
+    var on = !!shown[id];
+    card.classList.toggle('shown', on);
+    var btn = card.querySelector('.reveal');
+    if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var en = card.querySelector('.en');
+    if (en) en.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+
+  /* ---------- actions ---------- */
+
+  function toggleAllShown() {
+    if (!items.length) return;
+    var next = !allShown();
+    for (var i = 0; i < items.length; i++) shown[items[i].id] = next;
+    var cards = $('list').querySelectorAll('.card');
+    for (var j = 0; j < cards.length; j++) syncCardShown(cards[j], cards[j].getAttribute('data-id'));
+    updateHeader();
+  }
+
+  function toggleMem(id) {
+    if (mem[id]) {
+      delete mem[id];
+      safeRemove(K_MEM + id);
+    } else {
+      mem[id] = true;
+      safeSet(K_MEM + id, '1');
+    }
+    render();
+  }
+
+  function confirmDelete(id) {
+    safeRemove(K_ITEM + id);
+    safeRemove(K_MEM + id);
+    delete mem[id];
+    delete shown[id];
+    var next = [];
+    for (var i = 0; i < items.length; i++) if (items[i].id !== id) next.push(items[i]);
+    items = next;
+    if (shuffle && order.length) {
+      order = order.filter(function (x) { return x !== id; });
+      safeSet(K_ORD, JSON.stringify(order));
+    }
+    deletingId = null;
+    render();
+  }
+
+  function showMsg(node, text) { if (!node) return; node.textContent = text; node.hidden = false; }
+  function hideMsg(node) { if (!node) return; node.textContent = ''; node.hidden = true; }
+
+  function saveEdit(card) {
+    if (!card) return;
+    var id = card.getAttribute('data-id');
+    var koEl = card.querySelector('[data-field="ko"]');
+    var enEl = card.querySelector('[data-field="en"]');
+    var msg = card.querySelector('.form-msg');
+    var ko = koEl ? koEl.value.trim() : '';
+    var en = enEl ? enEl.value.trim() : '';
+
+    if (!ko || !en) {
+      showMsg(msg, !ko ? '한국어 문장을 입력해 주세요.' : '영어 문장을 입력해 주세요.');
+      if (!ko && koEl) koEl.focus(); else if (enEl) enEl.focus();
+      return;
+    }
+
+    var it = null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) { it = items[i]; break; }
+    if (!it) { editingId = null; render(); return; }
+
+    if (!safeSet(K_ITEM + id, JSON.stringify({ ko: ko, en: en, c: it.c }))) {
+      showMsg(msg, '저장 공간이 부족해 저장하지 못했어요.');
+      return;
+    }
+    it.ko = ko;
+    it.en = en;
+    editingId = null;
+    render();
+  }
+
+  function openAdd() {
+    addOpen = true;
+    $('addForm').hidden = false;
+    $('addBtn').setAttribute('aria-expanded', 'true');
+    hideMsg($('addMsg'));
+    $('addKo').focus();
+  }
+
+  function closeAdd(clear) {
+    addOpen = false;
+    $('addForm').hidden = true;
+    $('addBtn').setAttribute('aria-expanded', 'false');
+    hideMsg($('addMsg'));
+    if (clear) { $('addKo').value = ''; $('addEn').value = ''; }
+  }
+
+  function submitAdd() {
+    var koEl = $('addKo'), enEl = $('addEn'), msg = $('addMsg');
+    var ko = koEl.value.trim(), en = enEl.value.trim();
+
+    if (!ko || !en) {
+      showMsg(msg, !ko ? '한국어 문장을 입력해 주세요.' : '영어 문장을 입력해 주세요.');
+      (!ko ? koEl : enEl).focus();
+      return;
+    }
+
+    var id = newId();
+    var c = Date.now();
+    if (!safeSet(K_ITEM + id, JSON.stringify({ ko: ko, en: en, c: c }))) {
+      showMsg(msg, '저장 공간이 부족해 저장하지 못했어요.');
+      return;
+    }
+
+    items.push({ id: id, ko: ko, en: en, c: c });
+    if (shuffle) { order.push(id); safeSet(K_ORD, JSON.stringify(order)); }
+    sortItems();
+    closeAdd(true);
+    render();
+
+    var card = cardById(id);
+    if (card && card.scrollIntoView) {
+      try { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch (e) { card.scrollIntoView(); }
+    }
+  }
+
+  function toggleShuffle() {
+    if (!items.length) return;
+    shuffle = !shuffle;
+    safeSet(K_SHUF, shuffle ? '1' : '0');
+    if (shuffle) {
+      var ids = [];
+      for (var i = 0; i < items.length; i++) ids.push(items[i].id);
+      for (var j = ids.length - 1; j > 0; j--) {
+        var k = Math.floor(Math.random() * (j + 1));
+        var tmp = ids[j]; ids[j] = ids[k]; ids[k] = tmp;
+      }
+      order = ids;
+      safeSet(K_ORD, JSON.stringify(order));
+    } else {
+      order = [];
+      safeRemove(K_ORD);
+    }
+    sortItems();
+    render();
+  }
+
+  /* ---------- events ---------- */
+
+  $('list').addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    var card = t.closest('.card');
+    var id = card ? card.getAttribute('data-id') : null;
+    if (!id) return;
+
+    if (act === 'reveal') {
+      shown[id] = !shown[id];
+      syncCardShown(card, id);
+      updateHeader();
+    } else if (act === 'mem') {
+      toggleMem(id);
+    } else if (act === 'edit') {
+      editingId = id;
+      deletingId = null;
+      focusId = 'eko-' + id;
+      render();
+    } else if (act === 'edit-cancel') {
+      editingId = null;
+      render();
+    } else if (act === 'edit-save') {
+      saveEdit(card);
+    } else if (act === 'del') {
+      deletingId = id;
+      editingId = null;
+      render();
+    } else if (act === 'del-cancel') {
+      deletingId = null;
+      render();
+    } else if (act === 'del-confirm') {
+      confirmDelete(id);
+    }
+  });
+
+  $('addBtn').addEventListener('click', function () {
+    if (addOpen) closeAdd(false); else openAdd();
+  });
+  $('addCancel').addEventListener('click', function () { closeAdd(true); });
+  $('addSubmit').addEventListener('click', submitAdd);
+  $('allBtn').addEventListener('click', toggleAllShown);
+  $('shuffleBtn').addEventListener('click', toggleShuffle);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return;
+    var t = e.target;
+    if (!t) return;
+    if (t.id === 'addKo' || t.id === 'addEn') {
+      e.preventDefault();
+      submitAdd();
+    } else if (t.closest && t.closest('.edit-form')) {
+      e.preventDefault();
+      saveEdit(t.closest('.card'));
+    }
+  });
+
+  /* ---------- boot ---------- */
+  seedIfNeeded();
+  loadAll();
+  render();
+})();
+</script>
+</body>
+</html>
