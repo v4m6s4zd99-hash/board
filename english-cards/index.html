@@ -245,13 +245,19 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   var K_MEM  = NS + 'mem:';
   var K_SHUF = NS + 'pref:shuffle';
   var K_ORD  = NS + 'pref:order';
+  var K_SEED_V2 = NS + 'seed_v2';
 
   var DEFAULTS = [
     { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
     { id: 'seed2', ko: '점심시간에 회사 근처에서 팀원들이랑 맛있는 파스타를 먹을 거야.', en: "I'm going to eat delicious pasta with my team at a restaurant near the office for lunch." },
     { id: 'seed3', ko: '퇴근하고 집에 가는 길에 마트에서 우유랑 과일을 좀 살 거야.', en: "I'm going to buy some milk and fruit at the grocery store on my way home after work." },
     { id: 'seed4', ko: '요즘 밤에 잠을 잘 못 자서 오늘은 일찍 자려고 해.', en: "I'm going to go to bed early tonight because I haven't been sleeping well lately." },
-    { id: 'seed5', ko: '요즘 날씨가 건조해서 물을 자주 마시려고 노력해.', en: 'The weather is dry these days, so I try to drink water often.' }
+    { id: 'seed5', ko: '요즘 날씨가 건조해서 물을 자주 마시려고 노력해.', en: 'The weather is dry these days, so I try to drink water often.' },
+    { id: 'seed6', ko: '오후에 비가 올 것 같아서 우산을 챙겨 나왔어.', en: "I brought an umbrella because I think it's going to rain this afternoon." },
+    { id: 'seed7', ko: '아침에 알람 소리를 못 들어서 늦게 일어났어.', en: "I woke up late because I didn't hear my alarm." },
+    { id: 'seed8', ko: '주말에 가족이랑 근처 공원에 산책하러 갈까 해.', en: "I'm thinking of going for a walk at a nearby park with my family this weekend." },
+    { id: 'seed9', ko: '금요일이라서 퇴근하고 맛있는 치킨을 시켜 먹고 싶어.', en: "It's Friday, so I want to order some delicious chicken after work." },
+    { id: 'seed10', ko: '이번 주에 할 일이 많아서 정말 바빴어.', en: 'I had a lot of work to do, so I was really busy this week.' }
   ];
 
   var items = [];
@@ -301,6 +307,38 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
         }
       }
       localStorage.setItem(K_INIT, '1');
+    } catch (e) {}
+  }
+
+  /* One-time: browsers seeded with 1~5 get 6~10 added once. */
+  function seedV2IfNeeded() {
+    try {
+      if (localStorage.getItem(K_SEED_V2) === '1') return;
+      if (localStorage.getItem(K_INIT) !== '1') return;
+      var added = [];
+      for (var j = 5; j < DEFAULTS.length; j++) {
+        var d = DEFAULTS[j];
+        if (localStorage.getItem(K_ITEM + d.id) === null) {
+          localStorage.setItem(K_ITEM + d.id, JSON.stringify({ ko: d.ko, en: d.en, c: j + 1 }));
+          added.push(d.id);
+        }
+      }
+      if (added.length && safeGet(K_SHUF) === '1') {
+        var o = [];
+        try {
+          var raw = JSON.parse(safeGet(K_ORD) || '[]');
+          if (Object.prototype.toString.call(raw) === '[object Array]') {
+            for (var i = 0; i < raw.length; i++) if (typeof raw[i] === 'string') o.push(raw[i]);
+          }
+        } catch (e) {}
+        if (o.length) {
+          for (var k = 0; k < added.length; k++) {
+            if (o.indexOf(added[k]) === -1) o.push(added[k]);
+          }
+          safeSet(K_ORD, JSON.stringify(o));
+        }
+      }
+      localStorage.setItem(K_SEED_V2, '1');
     } catch (e) {}
   }
 
@@ -676,6 +714,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
 
   /* ---------- boot ---------- */
   seedIfNeeded();
+  seedV2IfNeeded();
   loadAll();
   render();
 })();
