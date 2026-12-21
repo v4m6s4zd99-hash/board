@@ -253,6 +253,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   var K_ORD  = NS + 'pref:order';
   var K_SEED_V2 = NS + 'seed_v2';
   var K_SEED_V3 = NS + 'seed_v3';
+  var K_SEED_V4 = NS + 'seed_v4';
 
   var DEFAULTS = [
     { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
@@ -268,7 +269,9 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     { id: 'seed11', ko: '아이 크리스마스 선물을 사러 오늘 백화점에 가려고 해.', en: "I'm going to the department store today to buy a Christmas gift for my child." },
     { id: 'seed12', ko: '오늘 저녁에 가족이랑 같이 볼 영화를 미리 골라 뒀어.', en: 'I already chose a movie to watch with my family tonight.' },
     { id: 'seed13', ko: '버스를 놓칠 뻔해서 정류장까지 뛰어갔어.', en: 'I ran to the bus stop because I almost missed the bus.' },
-    { id: 'seed14', ko: '점심시간에 은행에 들러서 밀린 일을 좀 처리해야 해.', en: 'I have to stop by the bank at lunchtime and get some things done.' }
+    { id: 'seed14', ko: '점심시간에 은행에 들러서 밀린 일을 좀 처리해야 해.', en: 'I have to stop by the bank at lunchtime and get some things done.' },
+    { id: 'seed15', ko: '퇴근하고 나서 세탁소에 맡긴 겨울 코트를 찾으러 가야 해.', en: "I need to pick up my winter coat from the dry cleaner's after work." },
+    { id: 'seed16', ko: '미리 예약을 해 둬서 오래 기다리지 않고 바로 들어갔어.', en: "I made a reservation in advance, so I didn't have to wait long and went right in." }
   ];
 
   var items = [];
@@ -354,9 +357,10 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     } catch (e) {}
   }
 
-  /* Browsers seeded earlier get 6~10 once (v2) and 11~14 once (v3). */
+  /* Browsers seeded earlier get 6~10 once (v2), 11~14 once (v3), and 15~16 once (v4). */
   function seedV2IfNeeded() { seedAddedIfNeeded(K_SEED_V2, 5, 10); }
   function seedV3IfNeeded() { seedAddedIfNeeded(K_SEED_V3, 10, 14); }
+  function seedV4IfNeeded() { seedAddedIfNeeded(K_SEED_V4, 14, 16); }
 
   function loadAll() {
     items = [];
@@ -732,6 +736,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   seedIfNeeded();
   seedV2IfNeeded();
   seedV3IfNeeded();
+  seedV4IfNeeded();
   loadAll();
   render();
 })();
