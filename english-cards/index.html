@@ -262,6 +262,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   var K_SEED_V10 = NS + 'seed_v10';
   var K_SEED_V11 = NS + 'seed_v11';
   var K_SEED_V12 = NS + 'seed_v12';
+  var K_SEED_V13 = NS + 'seed_v13';
 
   var DEFAULTS = [
     { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
@@ -295,7 +296,9 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     { id: 'seed29', ko: '오늘은 한 해의 마지막 날이라서 가족이랑 같이 저녁을 먹을 거야.', en: "Today is the last day of the year, so I'm going to have dinner with my family." },
     { id: 'seed30', ko: '내년에는 아이랑 여행을 더 많이 다니고 싶어.', en: 'Next year, I want to go on more trips with my daughter.' },
     { id: 'seed31', ko: '올해는 정말 빨리 지나간 것 같아.', en: 'This year went by so fast.' },
-    { id: 'seed32', ko: '새해에는 매일 아침 일찍 일어나서 운동을 하려고 해.', en: "In the new year, I'm going to get up early every morning and exercise." }
+    { id: 'seed32', ko: '새해에는 매일 아침 일찍 일어나서 운동을 하려고 해.', en: "In the new year, I'm going to get up early every morning and exercise." },
+    { id: 'seed33', ko: '새해 첫날이라서 오늘 아침에 떡국을 먹을 거야.', en: "It's New Year's Day, so I'm going to have rice cake soup this morning." },
+    { id: 'seed34', ko: '어제 너무 늦게 자서 오늘 아침에 조금 피곤해.', en: "I went to bed too late last night, so I'm a little tired this morning." }
   ];
 
   var items = [];
@@ -381,7 +384,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     } catch (e) {}
   }
 
-  /* Browsers seeded earlier get 6~10 once (v2), 11~14 once (v3), 15~16 once (v4), 17~18 once (v5), 19~20 once (v6), 21~22 once (v7), 23~24 once (v8), 25~26 once (v9), 27~28 once (v10), 29~30 once (v11), and 31~32 once (v12). */
+  /* Browsers seeded earlier get 6~10 once (v2), 11~14 once (v3), 15~16 once (v4), 17~18 once (v5), 19~20 once (v6), 21~22 once (v7), 23~24 once (v8), 25~26 once (v9), 27~28 once (v10), 29~30 once (v11), 31~32 once (v12), and 33~34 once (v13). */
   function seedV2IfNeeded() { seedAddedIfNeeded(K_SEED_V2, 5, 10); }
   function seedV3IfNeeded() { seedAddedIfNeeded(K_SEED_V3, 10, 14); }
   function seedV4IfNeeded() { seedAddedIfNeeded(K_SEED_V4, 14, 16); }
@@ -393,6 +396,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   function seedV10IfNeeded() { seedAddedIfNeeded(K_SEED_V10, 26, 28); }
   function seedV11IfNeeded() { seedAddedIfNeeded(K_SEED_V11, 28, 30); }
   function seedV12IfNeeded() { seedAddedIfNeeded(K_SEED_V12, 30, 32); }
+  function seedV13IfNeeded() { seedAddedIfNeeded(K_SEED_V13, 32, 34); }
 
   function loadAll() {
     items = [];
@@ -777,6 +781,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   seedV10IfNeeded();
   seedV11IfNeeded();
   seedV12IfNeeded();
+  seedV13IfNeeded();
   loadAll();
   render();
 })();
