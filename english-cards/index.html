@@ -263,6 +263,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   var K_SEED_V11 = NS + 'seed_v11';
   var K_SEED_V12 = NS + 'seed_v12';
   var K_SEED_V13 = NS + 'seed_v13';
+  var K_SEED_V14 = NS + 'seed_v14';
 
   var DEFAULTS = [
     { id: 'seed1', ko: '오늘 아침에 날씨가 쌀쌀해서 따뜻한 코트를 꺼내 입었어.', en: 'The weather was chilly this morning, so I put on a warm coat.' },
@@ -298,7 +299,9 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     { id: 'seed31', ko: '올해는 정말 빨리 지나간 것 같아.', en: 'This year went by so fast.' },
     { id: 'seed32', ko: '새해에는 매일 아침 일찍 일어나서 운동을 하려고 해.', en: "In the new year, I'm going to get up early every morning and exercise." },
     { id: 'seed33', ko: '새해 첫날이라서 오늘 아침에 떡국을 먹을 거야.', en: "It's New Year's Day, so I'm going to have rice cake soup this morning." },
-    { id: 'seed34', ko: '어제 너무 늦게 자서 오늘 아침에 조금 피곤해.', en: "I went to bed too late last night, so I'm a little tired this morning." }
+    { id: 'seed34', ko: '어제 너무 늦게 자서 오늘 아침에 조금 피곤해.', en: "I went to bed too late last night, so I'm a little tired this morning." },
+    { id: 'seed35', ko: '오늘 오후에 아이랑 같이 영화관에 가서 새로 나온 영화를 볼 거야.', en: "This afternoon, I'm going to go to the movies with my daughter and watch a new movie." },
+    { id: 'seed36', ko: '마트에 갔는데 딸기가 싸서 한 팩 샀어.', en: 'I went to the mart, and the strawberries were cheap, so I bought a pack.' }
   ];
 
   var items = [];
@@ -384,7 +387,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
     } catch (e) {}
   }
 
-  /* Browsers seeded earlier get 6~10 once (v2), 11~14 once (v3), 15~16 once (v4), 17~18 once (v5), 19~20 once (v6), 21~22 once (v7), 23~24 once (v8), 25~26 once (v9), 27~28 once (v10), 29~30 once (v11), 31~32 once (v12), and 33~34 once (v13). */
+  /* Browsers seeded earlier get 6~10 once (v2), 11~14 once (v3), 15~16 once (v4), 17~18 once (v5), 19~20 once (v6), 21~22 once (v7), 23~24 once (v8), 25~26 once (v9), 27~28 once (v10), 29~30 once (v11), 31~32 once (v12), 33~34 once (v13), and 35~36 once (v14). */
   function seedV2IfNeeded() { seedAddedIfNeeded(K_SEED_V2, 5, 10); }
   function seedV3IfNeeded() { seedAddedIfNeeded(K_SEED_V3, 10, 14); }
   function seedV4IfNeeded() { seedAddedIfNeeded(K_SEED_V4, 14, 16); }
@@ -397,6 +400,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   function seedV11IfNeeded() { seedAddedIfNeeded(K_SEED_V11, 28, 30); }
   function seedV12IfNeeded() { seedAddedIfNeeded(K_SEED_V12, 30, 32); }
   function seedV13IfNeeded() { seedAddedIfNeeded(K_SEED_V13, 32, 34); }
+  function seedV14IfNeeded() { seedAddedIfNeeded(K_SEED_V14, 34, 36); }
 
   function loadAll() {
     items = [];
@@ -782,6 +786,7 @@ h1{font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.2;text-wra
   seedV11IfNeeded();
   seedV12IfNeeded();
   seedV13IfNeeded();
+  seedV14IfNeeded();
   loadAll();
   render();
 })();
